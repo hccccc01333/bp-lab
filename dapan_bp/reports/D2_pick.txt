@@ -1,0 +1,73 @@
+== 样本 == 2978 局 / 29780 行 pick；窗口 2026-10-18 → 2026-11-10；玩家哈希数 1175
+被 pick 的英雄数: 133 ；pick 率范围 0.0020–0.3506
+每英雄 pick 行数中位: 165
+
+== 样本 pick 率 vs 官方口径（0当真实）==
+ all_pick_rate    Pearson=-0.270 CI=(-0.4373, -0.0736) n=74 | Spearman=-0.269 n=74
+ peak_pick_rate   Pearson=0.262 CI=(0.0279, 0.4573) n=68 | Spearman=0.258 n=68
+ top_pick_rate    Pearson=-0.213 CI=(-0.4292, -0.0051) n=72 | Spearman=-0.224 n=72
+ match_pick_rate  Pearson=0.385 CI=(0.1072, 0.5914) n=43 | Spearman=0.311 n=43
+
+== 0当缺失 口径 ==
+ all_pick_rate    Pearson=-0.002 n=41
+ peak_pick_rate   Pearson=0.326 n=40
+ top_pick_rate    Pearson=-0.027 n=40
+ match_pick_rate  Pearson=0.385 n=43
+
+== 样本 pick 率 vs 官方 win 率（强度代理）==
+ all_win_rate     Pearson=-0.328 CI=(-0.5226, -0.1129) n=74 | Spearman=-0.342 n=74
+ peak_win_rate    Pearson=0.167 CI=(-0.0663, 0.3678) n=68 | Spearman=0.268 n=68
+ top_win_rate     Pearson=-0.226 CI=(-0.4561, 0.0028) n=72 | Spearman=-0.148 n=72
+ match_win_rate   Pearson=0.015 CI=(-0.2322, 0.2641) n=43 | Spearman=0.081 n=43
+
+== 样本 pick 率 vs 样本内实际胜率 ==
+ Pearson=0.170 n=92 CI=(-0.0126, 0.3157)
+
+== 偏相关：追强度 vs 追热度（控制其一）==
+ pick~win | pick_rate 偏相关: r=-0.1519 CI=(-0.3311, 0.0291) n=68
+ pick~pick_rate | win 偏相关: r=0.2525 CI=(0.0601, 0.4466) n=68
+ pick~ban_rate | pick_rate 偏相关: r=0.2153 CI=(-0.0895, 0.4867) n=68
+
+== 高手 vs 低手：pick 与强度/热度的相关 ==
+ <2200      n英雄=68 r(win)=0.230 r(pick_rate)=0.358
+ 2200-2280  n英雄=68 r(win)=0.187 r(pick_rate)=0.283
+ 2280-2340  n英雄=68 r(win)=0.141 r(pick_rate)=0.232
+ >=2340     n英雄=68 r(win)=0.116 r(pick_rate)=0.185
+
+== 熟练度代理：同一 player_hash 在多局重复选同一英雄 ==
+ 玩家数=1175；玩家-英雄组合=25096；重复组合=3871；重复 pick 行=8555 / 总 pick 行=29780 = 0.2873
+ 严格二项随机期望：重复英雄-玩家组合≈3314（观测 3871）
+ repeat_share vs peak_win_rate: r=0.070 n=68
+ repeat_share vs peak_pick_rate: r=0.165 n=68
+ repeat_share vs sample_pick: r=0.910 n=92
+ 重复 pick 最多的英雄: {577: np.int64(261), 519: np.int64(185), 135: np.int64(153), 518: np.int64(152), 584: np.int64(136), 312: np.int64(128), 502: np.int64(120), 515: np.int64(107), 179: np.int64(97), 194: np.int64(95)}
+ 同时有重复与首次 pick 的玩家数: 979
+ repeat=True n=8555 win=0.5219 CI=(0.5113,0.5325) 平均masterScore=2281.5
+ repeat=False n=18745 win=0.4900 CI=(0.4828,0.4972) 平均masterScore=2274.5
+ 同玩家内 repeat−new 胜率差: 均值=+0.0491 中位=+0.0000 正差占比=42.3% n玩家=979 (Wilcoxon p=1.87e-07)
+ 同玩家内 repeat−new masterScore 差: 均值=+0.1
+
+== 负结果追因：pick 相关为何弱？ban 挤压效应 ==
+ 样本 ban 率 top10 均值=0.610；pick 率 top10 均值=0.238
+ r(原始pick,peak_pick_rate)=0.262 → r(可用条件下pick,peak_pick_rate)=0.069 (n=68/68)
+ r(原始pick,peak_win_rate)=0.167 → r(可用条件下pick,peak_win_rate)=0.143 (n=68/68)
+ r(原始pick,peak_ban_rate)=0.267 → r(可用条件下pick,peak_ban_rate)=0.559 (n=68/68)
+ r(原始pick,match_pick_rate)=0.385 → r(可用条件下pick,match_pick_rate)=0.123 (n=43/43)
+ 0当缺失 r(可用条件下pick,peak_pick_rate)=-0.141 n=40
+ 0当缺失 r(可用条件下pick,peak_win_rate)=0.181 n=40
+
+== 熟练度代理 2：超额重复（扣除英雄热度带来的机械重复）==
+ 全英雄 observed repeat players=3335 expected=2930 excess=404
+ excess_repeat vs peak_win_rate: Pearson=-0.036 n=68 | Spearman=-0.002
+ excess_repeat vs peak_pick_rate: Pearson=-0.018 n=68 | Spearman=-0.017
+ excess_repeat vs peak_ban_rate: Pearson=0.031 n=68 | Spearman=-0.068
+ 超额重复最多的英雄: {518: np.float64(20.4), 585: np.float64(19.9), 577: np.float64(17.7), 179: np.float64(16.6), 584: np.float64(15.4), 312: np.float64(14.6), 194: np.float64(13.8), 108: np.float64(13.4), 186: np.float64(11.4), 138: np.float64(10.5)}
+
+== 熟练度代理 3：同英雄内 repeat vs new 的胜率（控制英雄固定效应）==
+ 可比英雄数=90；repeat胜率更高英雄数=62 (68.9%)；平均差=+0.0496
+ Wilcoxon 符号秩 p=2.391e-05
+
+== 早抢 vs 晚拿：pick 顺位与英雄强度 ==
+ (早pick率−晚pick率) vs peak_win_rate: r=0.081 n=94
+ (早pick率−晚pick率) vs peak_pick_rate: r=0.016 n=94
+ (早pick率−晚pick率) vs peak_ban_rate: r=0.478 n=94

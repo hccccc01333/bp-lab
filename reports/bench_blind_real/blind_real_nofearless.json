@@ -1,0 +1,307 @@
+{
+  "protocol": "prereg_s10b_blind_nofearless.md",
+  "batches": [
+    {
+      "batch_id": "2026110101-g7-camp1-10031",
+      "targets": [
+        312,
+        519,
+        525,
+        537,
+        581
+      ],
+      "algorithms": {
+        "blind_g7_batch": {
+          "top5_recall": 0.2,
+          "top10_recall": 0.4,
+          "mean_target_prob": 0.024943579772267317,
+          "nll": 5.055775744901789,
+          "hits5": [
+            312
+          ]
+        },
+        "recent_window_prior": {
+          "top5_recall": 0.2,
+          "top10_recall": 0.4,
+          "mean_target_prob": 0.024721649256211183,
+          "nll": 4.000623514707691,
+          "hits5": [
+            312
+          ]
+        },
+        "meta_prior": {
+          "top5_recall": 0.2,
+          "top10_recall": 0.4,
+          "mean_target_prob": 0.010023494297317248,
+          "nll": 4.6500899669566245,
+          "hits5": [
+            312
+          ]
+        },
+        "uniform_legal": {
+          "top5_recall": 0.0,
+          "top10_recall": 0.0,
+          "mean_target_prob": 0.007518796992481203,
+          "nll": 4.890349128221754,
+          "hits5": []
+        }
+      }
+    },
+    {
+      "batch_id": "2026110101-g7-camp2-10005",
+      "targets": [
+        312,
+        519,
+        525,
+        537,
+        581
+      ],
+      "algorithms": {
+        "blind_g7_batch": {
+          "top5_recall": 0.2,
+          "top10_recall": 0.4,
+          "mean_target_prob": 0.024943579772267317,
+          "nll": 5.055775744901789,
+          "hits5": [
+            312
+          ]
+        },
+        "recent_window_prior": {
+          "top5_recall": 0.2,
+          "top10_recall": 0.4,
+          "mean_target_prob": 0.024721649256211183,
+          "nll": 4.000623514707691,
+          "hits5": [
+            312
+          ]
+        },
+        "meta_prior": {
+          "top5_recall": 0.2,
+          "top10_recall": 0.4,
+          "mean_target_prob": 0.010023494297317248,
+          "nll": 4.6500899669566245,
+          "hits5": [
+            312
+          ]
+        },
+        "uniform_legal": {
+          "top5_recall": 0.0,
+          "top10_recall": 0.0,
+          "mean_target_prob": 0.007518796992481203,
+          "nll": 4.890349128221754,
+          "hits5": []
+        }
+      }
+    },
+    {
+      "batch_id": "2026110501-g7-camp1-10031",
+      "targets": [
+        312,
+        519,
+        525,
+        537,
+        581
+      ],
+      "algorithms": {
+        "blind_g7_batch": {
+          "top5_recall": 0.2,
+          "top10_recall": 0.4,
+          "mean_target_prob": 0.024943579772267317,
+          "nll": 5.055775744901789,
+          "hits5": [
+            312
+          ]
+        },
+        "recent_window_prior": {
+          "top5_recall": 0.2,
+          "top10_recall": 0.4,
+          "mean_target_prob": 0.025361956248504895,
+          "nll": 3.9980187467246324,
+          "hits5": [
+            312
+          ]
+        },
+        "meta_prior": {
+          "top5_recall": 0.2,
+          "top10_recall": 0.4,
+          "mean_target_prob": 0.010023494297317248,
+          "nll": 4.6500899669566245,
+          "hits5": [
+            312
+          ]
+        },
+        "uniform_legal": {
+          "top5_recall": 0.0,
+          "top10_recall": 0.0,
+          "mean_target_prob": 0.007518796992481203,
+          "nll": 4.890349128221754,
+          "hits5": []
+        }
+      }
+    },
+    {
+      "batch_id": "2026110501-g7-camp2-10002",
+      "targets": [
+        312,
+        503,
+        519,
+        525,
+        581
+      ],
+      "algorithms": {
+        "blind_g7_batch": {
+          "top5_recall": 0.2,
+          "top10_recall": 0.4,
+          "mean_target_prob": 0.02556251166456988,
+          "nll": 4.873500246279454,
+          "hits5": [
+            312
+          ]
+        },
+        "recent_window_prior": {
+          "top5_recall": 0.2,
+          "top10_recall": 0.6,
+          "mean_target_prob": 0.02847725508678068,
+          "nll": 3.8619904566747656,
+          "hits5": [
+            312
+          ]
+        },
+        "meta_prior": {
+          "top5_recall": 0.2,
+          "top10_recall": 0.4,
+          "mean_target_prob": 0.010610745503963858,
+          "nll": 4.581920036379346,
+          "hits5": [
+            312
+          ]
+        },
+        "uniform_legal": {
+          "top5_recall": 0.0,
+          "top10_recall": 0.0,
+          "mean_target_prob": 0.007518796992481203,
+          "nll": 4.890349128221754,
+          "hits5": []
+        }
+      }
+    },
+    {
+      "batch_id": "2026110801-g7-camp1-10017",
+      "targets": [
+        126,
+        128,
+        142,
+        175,
+        519
+      ],
+      "algorithms": {
+        "blind_g7_batch": {
+          "top5_recall": 0.2,
+          "top10_recall": 0.2,
+          "mean_target_prob": 0.017535937775821932,
+          "nll": 5.485911801257336,
+          "hits5": [
+            126
+          ]
+        },
+        "recent_window_prior": {
+          "top5_recall": 0.2,
+          "top10_recall": 0.4,
+          "mean_target_prob": 0.02230227855764953,
+          "nll": 3.930391297174188,
+          "hits5": [
+            128
+          ]
+        },
+        "meta_prior": {
+          "top5_recall": 0.2,
+          "top10_recall": 0.2,
+          "mean_target_prob": 0.008414407377630896,
+          "nll": 4.80087428659583,
+          "hits5": [
+            126
+          ]
+        },
+        "uniform_legal": {
+          "top5_recall": 0.0,
+          "top10_recall": 0.0,
+          "mean_target_prob": 0.007518796992481203,
+          "nll": 4.890349128221754,
+          "hits5": []
+        }
+      }
+    },
+    {
+      "batch_id": "2026110801-g7-camp2-10003",
+      "targets": [
+        312,
+        519,
+        525,
+        537,
+        581
+      ],
+      "algorithms": {
+        "blind_g7_batch": {
+          "top5_recall": 0.2,
+          "top10_recall": 0.4,
+          "mean_target_prob": 0.024943579772267317,
+          "nll": 5.055775744901789,
+          "hits5": [
+            312
+          ]
+        },
+        "recent_window_prior": {
+          "top5_recall": 0.2,
+          "top10_recall": 0.4,
+          "mean_target_prob": 0.025337789848346764,
+          "nll": 3.9933612816918833,
+          "hits5": [
+            312
+          ]
+        },
+        "meta_prior": {
+          "top5_recall": 0.2,
+          "top10_recall": 0.4,
+          "mean_target_prob": 0.010023494297317248,
+          "nll": 4.6500899669566245,
+          "hits5": [
+            312
+          ]
+        },
+        "uniform_legal": {
+          "top5_recall": 0.0,
+          "top10_recall": 0.0,
+          "mean_target_prob": 0.007518796992481203,
+          "nll": 4.890349128221754,
+          "hits5": []
+        }
+      }
+    }
+  ],
+  "summary": {
+    "blind_g7_batch": {
+      "top5_recall": 0.19999999999999998,
+      "top10_recall": 0.3666666666666667,
+      "mean_target_prob": 0.023812128088243515,
+      "nll": 5.097085837857324
+    },
+    "recent_window_prior": {
+      "top5_recall": 0.19999999999999998,
+      "top10_recall": 0.43333333333333335,
+      "mean_target_prob": 0.025153763042284033,
+      "nll": 3.9641681352801417
+    },
+    "meta_prior": {
+      "top5_recall": 0.19999999999999998,
+      "top10_recall": 0.3666666666666667,
+      "mean_target_prob": 0.009853188345143959,
+      "nll": 4.663859031800279
+    },
+    "uniform_legal": {
+      "top5_recall": 0.0,
+      "top10_recall": 0.0,
+      "mean_target_prob": 0.007518796992481203,
+      "nll": 4.890349128221754
+    }
+  }
+}

@@ -1,0 +1,321 @@
+{
+  "meta": {
+    "task": "D9 Audit 3 four-way consistency",
+    "lane_caliber": "D3 kpl_role hybrid (same as D3 reports)",
+    "direction": "+1 = first hero wins >50% (or official 'counters'); 0 ties excluded",
+    "primary_threshold": "KPL oriented n>=20, dapan oriented n>=10",
+    "conflicting_91m_entries_dropped": 0,
+    "source_pair_counts": {
+      "KPL": 834,
+      "91m": 390,
+      "official": 1050,
+      "dapan": 464
+    },
+    "n_kpl_games": 2178,
+    "n_dapan_games": "2976 labeled"
+  },
+  "primary": {
+    "KPL_vs_91m": {
+      "n": 151,
+      "agree": 65,
+      "rate": 0.4305,
+      "ci": [
+        0.3542,
+        0.5102
+      ],
+      "p_vs_050": 0.1033,
+      "reverse": 86,
+      "reverse_rate": 0.5695
+    },
+    "KPL_vs_official": {
+      "n": 36,
+      "agree": 20,
+      "rate": 0.5556,
+      "ci": [
+        0.3958,
+        0.7046
+      ],
+      "p_vs_050": 0.617719,
+      "reverse": 16,
+      "reverse_rate": 0.4444
+    },
+    "KPL_vs_dapan": {
+      "n": 172,
+      "agree": 94,
+      "rate": 0.5465,
+      "ci": [
+        0.4719,
+        0.6191
+      ],
+      "p_vs_050": 0.252662,
+      "reverse": 78,
+      "reverse_rate": 0.4535
+    },
+    "91m_vs_official": {
+      "n": 22,
+      "agree": 12,
+      "rate": 0.5455,
+      "ci": [
+        0.3466,
+        0.7308
+      ],
+      "p_vs_050": 0.831812,
+      "reverse": 10,
+      "reverse_rate": 0.4545
+    },
+    "91m_vs_dapan": {
+      "n": 74,
+      "agree": 45,
+      "rate": 0.6081,
+      "ci": [
+        0.4942,
+        0.7114
+      ],
+      "p_vs_050": 0.080507,
+      "reverse": 29,
+      "reverse_rate": 0.3919
+    },
+    "official_vs_dapan": {
+      "n": 32,
+      "agree": 12,
+      "rate": 0.375,
+      "ci": [
+        0.2293,
+        0.5475
+      ],
+      "p_vs_050": 0.215327,
+      "reverse": 20,
+      "reverse_rate": 0.625
+    }
+  },
+  "outlier_mean_agreement": {
+    "KPL": 0.5109,
+    "91m": 0.528,
+    "official": 0.492,
+    "dapan": 0.5099
+  },
+  "sensitivity": {
+    "KPLn50_dapanN20": {
+      "KPL_vs_91m": {
+        "n": 77,
+        "agree": 35,
+        "rate": 0.4545,
+        "ci": [
+          0.3481,
+          0.5653
+        ],
+        "p_vs_050": 0.494382,
+        "reverse": 42,
+        "reverse_rate": 0.5455
+      },
+      "KPL_vs_official": {
+        "n": 8,
+        "agree": 2,
+        "rate": 0.25,
+        "ci": [
+          0.0715,
+          0.5907
+        ],
+        "p_vs_050": 0.289062,
+        "reverse": 6,
+        "reverse_rate": 0.75
+      },
+      "KPL_vs_dapan": {
+        "n": 60,
+        "agree": 26,
+        "rate": 0.4333,
+        "ci": [
+          0.3157,
+          0.559
+        ],
+        "p_vs_050": 0.366294,
+        "reverse": 34,
+        "reverse_rate": 0.5667
+      },
+      "91m_vs_official": {
+        "n": 22,
+        "agree": 12,
+        "rate": 0.5455,
+        "ci": [
+          0.3466,
+          0.7308
+        ],
+        "p_vs_050": 0.831812,
+        "reverse": 10,
+        "reverse_rate": 0.4545
+      },
+      "91m_vs_dapan": {
+        "n": 29,
+        "agree": 18,
+        "rate": 0.6207,
+        "ci": [
+          0.44,
+          0.7731
+        ],
+        "p_vs_050": 0.264931,
+        "reverse": 11,
+        "reverse_rate": 0.3793
+      },
+      "official_vs_dapan": {
+        "n": 8,
+        "agree": 4,
+        "rate": 0.5,
+        "ci": [
+          0.2152,
+          0.7848
+        ],
+        "p_vs_050": 1.0,
+        "reverse": 4,
+        "reverse_rate": 0.5
+      }
+    },
+    "KPLn20_dapanN10": {
+      "KPL_vs_91m": {
+        "n": 151,
+        "agree": 65,
+        "rate": 0.4305,
+        "ci": [
+          0.3542,
+          0.5102
+        ],
+        "p_vs_050": 0.1033,
+        "reverse": 86,
+        "reverse_rate": 0.5695
+      },
+      "KPL_vs_official": {
+        "n": 36,
+        "agree": 20,
+        "rate": 0.5556,
+        "ci": [
+          0.3958,
+          0.7046
+        ],
+        "p_vs_050": 0.617719,
+        "reverse": 16,
+        "reverse_rate": 0.4444
+      },
+      "KPL_vs_dapan": {
+        "n": 172,
+        "agree": 94,
+        "rate": 0.5465,
+        "ci": [
+          0.4719,
+          0.6191
+        ],
+        "p_vs_050": 0.252662,
+        "reverse": 78,
+        "reverse_rate": 0.4535
+      },
+      "91m_vs_official": {
+        "n": 22,
+        "agree": 12,
+        "rate": 0.5455,
+        "ci": [
+          0.3466,
+          0.7308
+        ],
+        "p_vs_050": 0.831812,
+        "reverse": 10,
+        "reverse_rate": 0.4545
+      },
+      "91m_vs_dapan": {
+        "n": 74,
+        "agree": 45,
+        "rate": 0.6081,
+        "ci": [
+          0.4942,
+          0.7114
+        ],
+        "p_vs_050": 0.080507,
+        "reverse": 29,
+        "reverse_rate": 0.3919
+      },
+      "official_vs_dapan": {
+        "n": 32,
+        "agree": 12,
+        "rate": 0.375,
+        "ci": [
+          0.2293,
+          0.5475
+        ],
+        "p_vs_050": 0.215327,
+        "reverse": 20,
+        "reverse_rate": 0.625
+      }
+    },
+    "KPLn30_dapanN15": {
+      "KPL_vs_91m": {
+        "n": 121,
+        "agree": 57,
+        "rate": 0.4711,
+        "ci": [
+          0.3844,
+          0.5595
+        ],
+        "p_vs_050": 0.585626,
+        "reverse": 64,
+        "reverse_rate": 0.5289
+      },
+      "KPL_vs_official": {
+        "n": 24,
+        "agree": 12,
+        "rate": 0.5,
+        "ci": [
+          0.3143,
+          0.6857
+        ],
+        "p_vs_050": 1.0,
+        "reverse": 12,
+        "reverse_rate": 0.5
+      },
+      "KPL_vs_dapan": {
+        "n": 110,
+        "agree": 56,
+        "rate": 0.5091,
+        "ci": [
+          0.4169,
+          0.6006
+        ],
+        "p_vs_050": 0.924097,
+        "reverse": 54,
+        "reverse_rate": 0.4909
+      },
+      "91m_vs_official": {
+        "n": 22,
+        "agree": 12,
+        "rate": 0.5455,
+        "ci": [
+          0.3466,
+          0.7308
+        ],
+        "p_vs_050": 0.831812,
+        "reverse": 10,
+        "reverse_rate": 0.4545
+      },
+      "91m_vs_dapan": {
+        "n": 47,
+        "agree": 29,
+        "rate": 0.617,
+        "ci": [
+          0.4743,
+          0.7421
+        ],
+        "p_vs_050": 0.143865,
+        "reverse": 18,
+        "reverse_rate": 0.383
+      },
+      "official_vs_dapan": {
+        "n": 14,
+        "agree": 8,
+        "rate": 0.5714,
+        "ci": [
+          0.3259,
+          0.7862
+        ],
+        "p_vs_050": 0.790527,
+        "reverse": 6,
+        "reverse_rate": 0.4286
+      }
+    }
+  }
+}

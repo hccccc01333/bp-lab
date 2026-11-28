@@ -1,0 +1,27 @@
+{
+  "pick": {
+    "n_heroes": 133,
+    "pearson": 0.9679,
+    "spearman": 0.9674,
+    "n_games": {
+      "post": 1792,
+      "pre": 1186
+    }
+  },
+  "ban": {
+    "n_heroes": 120,
+    "pearson": 0.997,
+    "spearman": 0.9611,
+    "n_games": {
+      "post": 1792,
+      "pre": 1186
+    }
+  },
+  "score_dist_ks": {
+    "stat": 0.1956,
+    "p": 4.766999736209333e-22,
+    "n_pre": 1085,
+    "n_post": 1587,
+    "note": "post-11-05 masterScore distribution significantly broader"
+  }
+}

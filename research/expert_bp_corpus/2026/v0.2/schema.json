@@ -1,0 +1,38 @@
+{
+  "required": [
+    "case_id",
+    "source_id",
+    "source_url",
+    "event",
+    "match_date",
+    "match",
+    "game_index",
+    "team",
+    "heroes",
+    "action",
+    "reported_floor",
+    "decision_step",
+    "official_match_id",
+    "visible_state",
+    "reasoning_type",
+    "source_locator",
+    "analyst_hypothesis",
+    "counterfactual_candidates",
+    "validation_task",
+    "granularity",
+    "source_type",
+    "post_match",
+    "ground_truth",
+    "training_eligible",
+    "benchmark_eligible",
+    "status"
+  ],
+  "field_notes": {
+    "decision_step": "官方逐手索引，未对齐为null",
+    "visible_state": "仅用当时可见数据，未对齐为null",
+    "analyst_hypothesis": "第三方假设的简短转述",
+    "training_eligible": "当前全部false",
+    "source_locator": "原文段落定位",
+    "granularity": "decision_candidate/game_analysis/series_analysis"
+  }
+}

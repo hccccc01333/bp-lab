@@ -1,0 +1,41 @@
+{
+  "meta": {
+    "fresh_labeled_games": 2976,
+    "fresh_total_games": 4688,
+    "why_only_2976": "4688 fresh games lack TRUE team-win; target_won is account-view, cannot substitute",
+    "n_strong_2026": 114,
+    "n_with_fresh_obs": 113
+  },
+  "per_combo_n": {
+    "mean": 19.5,
+    "median": 16.0,
+    "q25": 7.0,
+    "q75": 30.0,
+    "min": 1,
+    "max": 105,
+    "frac_below_30": 0.7434
+  },
+  "aggregate_lift": {
+    "point": 0.0053,
+    "ci95": [
+      -0.0304,
+      0.0413
+    ],
+    "total_decisions": 2206
+  },
+  "corr_kpl_fresh": {
+    "r": -0.0925,
+    "p": 0.3299,
+    "ci95": [
+      -0.2726,
+      0.0939
+    ]
+  },
+  "power_delta_0.02": 0.1808,
+  "power_delta_0.03": 0.3462,
+  "power_delta_0.05": 0.741,
+  "power_delta_0.08": 0.9865,
+  "power_delta_0.1": 0.9994,
+  "detectable_lift_80pct": 0.0537,
+  "se_mean_lift": 0.019183
+}

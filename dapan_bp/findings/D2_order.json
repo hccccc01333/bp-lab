@@ -1,0 +1,166 @@
+{
+  "task": 6,
+  "sample_games": 2978,
+  "sample_rows": 59560,
+  "window": [
+    "2026-10-18",
+    "2026-11-10"
+  ],
+  "master_score": [
+    2003.0,
+    2497.0
+  ],
+  "template_fixed": true,
+  "max_variants": 1,
+  "games_matching_template": 2978,
+  "match_rate": 1.0,
+  "template": [
+    {
+      "global_order": 0,
+      "team": "blue",
+      "kind": "ban",
+      "order": 0,
+      "phase": "ban1"
+    },
+    {
+      "global_order": 1,
+      "team": "red",
+      "kind": "ban",
+      "order": 0,
+      "phase": "ban1"
+    },
+    {
+      "global_order": 2,
+      "team": "blue",
+      "kind": "ban",
+      "order": 1,
+      "phase": "ban1"
+    },
+    {
+      "global_order": 3,
+      "team": "red",
+      "kind": "ban",
+      "order": 1,
+      "phase": "ban1"
+    },
+    {
+      "global_order": 4,
+      "team": "blue",
+      "kind": "ban",
+      "order": 2,
+      "phase": "ban1"
+    },
+    {
+      "global_order": 5,
+      "team": "red",
+      "kind": "ban",
+      "order": 2,
+      "phase": "ban1"
+    },
+    {
+      "global_order": 6,
+      "team": "blue",
+      "kind": "pick",
+      "order": 0,
+      "phase": "pick1"
+    },
+    {
+      "global_order": 7,
+      "team": "red",
+      "kind": "pick",
+      "order": 0,
+      "phase": "pick1"
+    },
+    {
+      "global_order": 8,
+      "team": "red",
+      "kind": "pick",
+      "order": 1,
+      "phase": "pick1"
+    },
+    {
+      "global_order": 9,
+      "team": "blue",
+      "kind": "pick",
+      "order": 1,
+      "phase": "pick1"
+    },
+    {
+      "global_order": 10,
+      "team": "blue",
+      "kind": "pick",
+      "order": 2,
+      "phase": "pick1"
+    },
+    {
+      "global_order": 11,
+      "team": "red",
+      "kind": "pick",
+      "order": 2,
+      "phase": "pick1"
+    },
+    {
+      "global_order": 12,
+      "team": "red",
+      "kind": "ban",
+      "order": 3,
+      "phase": "ban2"
+    },
+    {
+      "global_order": 13,
+      "team": "blue",
+      "kind": "ban",
+      "order": 3,
+      "phase": "ban2"
+    },
+    {
+      "global_order": 14,
+      "team": "red",
+      "kind": "ban",
+      "order": 4,
+      "phase": "ban2"
+    },
+    {
+      "global_order": 15,
+      "team": "blue",
+      "kind": "ban",
+      "order": 4,
+      "phase": "ban2"
+    },
+    {
+      "global_order": 16,
+      "team": "red",
+      "kind": "pick",
+      "order": 3,
+      "phase": "pick2"
+    },
+    {
+      "global_order": 17,
+      "team": "blue",
+      "kind": "pick",
+      "order": 3,
+      "phase": "pick2"
+    },
+    {
+      "global_order": 18,
+      "team": "blue",
+      "kind": "pick",
+      "order": 4,
+      "phase": "pick2"
+    },
+    {
+      "global_order": 19,
+      "team": "red",
+      "kind": "pick",
+      "order": 4,
+      "phase": "pick2"
+    }
+  ],
+  "first_actor": {
+    "ban1": "blue",
+    "pick1": "blue",
+    "ban2": "red",
+    "pick2": "red"
+  },
+  "caveat": "KPL games.parquet 无逐手顺序字段，无法直接对比；去重依据 (gameSvr,gameSeq,global_order)，149 局原含 2-3 个重复 20 手块（同一 game 多个 source_user 上报），去重后 2978 局。"
+}

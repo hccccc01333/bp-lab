@@ -1,0 +1,1441 @@
+{
+  "protocol": {
+    "prereg": "docs/prereg_s10_blind_g7_real.md",
+    "n_batches": 6,
+    "algorithms": [
+      "blind_g7_batch",
+      "recent_window_prior",
+      "meta_prior",
+      "uniform_legal"
+    ],
+    "metrics": {
+      "top5_recall": "|top5(p) ∩ targets| / 5",
+      "top10_recall": "|top10(p) ∩ targets| / 5",
+      "mean_target_prob": "mean p over all 5 targets (out-of-support -> 0)",
+      "mean_nll_floored_all5": "-mean log(max(p, 1e-12)) over all 5 targets",
+      "mean_nll_legal_targets": "-mean log p over legal targets only; null if none"
+    },
+    "no_significance_claims": true,
+    "log_floor": 1e-12
+  },
+  "per_batch": [
+    {
+      "batch_id": "2026110101-g7-camp1-10031",
+      "match_id": "2026110101",
+      "camp": 1,
+      "team_id": "10031",
+      "target_hero_ids": [
+        312,
+        519,
+        525,
+        537,
+        581
+      ],
+      "n_targets": 5,
+      "n_legal_actions": 103,
+      "n_legal_targets": 1,
+      "max_achievable_top5_recall": 0.2,
+      "algorithms": {
+        "blind_g7_batch": {
+          "algorithm": "blind_g7_batch",
+          "top5_recall": 0.0,
+          "top10_recall": 0.2,
+          "mean_target_prob": 0.0015078060909466836,
+          "mean_nll_floored_all5": 23.082349231169967,
+          "mean_nll_legal_targets": 4.8876616921356595,
+          "n_legal_targets": 1,
+          "legal_target_top5_hit_rate": 0.0,
+          "top5_hit_ids": [],
+          "top10_hit_ids": [
+            525
+          ],
+          "top5_ids": [
+            171,
+            199,
+            157,
+            140,
+            511
+          ],
+          "top10_ids": [
+            171,
+            199,
+            157,
+            140,
+            511,
+            525,
+            111,
+            133,
+            152,
+            533
+          ],
+          "contract": {
+            "illegal_mass": 0.0,
+            "norm_error": 4.440892098500626e-16,
+            "min_legal_prob": 1.0825332271320613e-05,
+            "n_legal_actions": 103
+          },
+          "scorer_meta": {
+            "blind_g7_batch_applied": true,
+            "blind_g7_batch_mode": "batch_synergy",
+            "blind_g7_batch_lineup": [
+              171,
+              199,
+              140,
+              157,
+              511
+            ],
+            "blind_g7_batch_synergy": 0.7707657502521441,
+            "blind_g7_batch_remaining_slots": 5
+          }
+        },
+        "recent_window_prior": {
+          "algorithm": "recent_window_prior",
+          "top5_recall": 0.0,
+          "top10_recall": 0.2,
+          "mean_target_prob": 0.009167360578080992,
+          "mean_nll_floored_all5": 22.72135048353917,
+          "mean_nll_legal_targets": 3.0826679539816606,
+          "n_legal_targets": 1,
+          "legal_target_top5_hit_rate": 0.0,
+          "top5_hit_ids": [],
+          "top10_hit_ids": [
+            525
+          ],
+          "top5_ids": [
+            171,
+            140,
+            157,
+            502,
+            193
+          ],
+          "top10_ids": [
+            171,
+            140,
+            157,
+            502,
+            193,
+            525,
+            163,
+            199,
+            142,
+            517
+          ],
+          "contract": {
+            "illegal_mass": 0.0,
+            "norm_error": 0.0,
+            "min_legal_prob": 2.114052974799663e-05,
+            "n_legal_actions": 103
+          },
+          "scorer_meta": {
+            "blind_g7_batch_applied": true,
+            "blind_g7_batch_mode": "batch_synergy",
+            "blind_g7_batch_lineup": [
+              171,
+              199,
+              140,
+              157,
+              511
+            ],
+            "blind_g7_batch_synergy": 0.7707657502521441,
+            "blind_g7_batch_remaining_slots": 5
+          }
+        },
+        "meta_prior": {
+          "algorithm": "meta_prior",
+          "top5_recall": 0.2,
+          "top10_recall": 0.2,
+          "mean_target_prob": 0.0030925110241966846,
+          "mean_nll_floored_all5": 22.938683688033407,
+          "mean_nll_legal_targets": 4.169333976452848,
+          "n_legal_targets": 1,
+          "legal_target_top5_hit_rate": 1.0,
+          "top5_hit_ids": [
+            525
+          ],
+          "top10_hit_ids": [
+            525
+          ],
+          "top5_ids": [
+            199,
+            171,
+            525,
+            157,
+            111
+          ],
+          "top10_ids": [
+            199,
+            171,
+            525,
+            157,
+            111,
+            140,
+            133,
+            511,
+            152,
+            533
+          ],
+          "contract": {
+            "illegal_mass": 0.0,
+            "norm_error": 0.0,
+            "min_legal_prob": 0.007713688268037181,
+            "n_legal_actions": 103
+          },
+          "scorer_meta": {
+            "blind_g7_batch_applied": true,
+            "blind_g7_batch_mode": "batch_synergy",
+            "blind_g7_batch_lineup": [
+              171,
+              199,
+              140,
+              157,
+              511
+            ],
+            "blind_g7_batch_synergy": 0.7707657502521441,
+            "blind_g7_batch_remaining_slots": 5
+          }
+        },
+        "uniform_legal": {
+          "algorithm": "uniform_legal",
+          "top5_recall": 0.0,
+          "top10_recall": 0.0,
+          "mean_target_prob": 0.001941747572815534,
+          "mean_nll_floored_all5": 23.031762690388767,
+          "mean_nll_legal_targets": 4.634728988229636,
+          "n_legal_targets": 1,
+          "legal_target_top5_hit_rate": 0.0,
+          "top5_hit_ids": [],
+          "top10_hit_ids": [],
+          "top5_ids": [
+            108,
+            109,
+            111,
+            112,
+            113
+          ],
+          "top10_ids": [
+            108,
+            109,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118
+          ],
+          "contract": {
+            "illegal_mass": 0.0,
+            "norm_error": 2.220446049250313e-16,
+            "min_legal_prob": 0.009708737864077669,
+            "n_legal_actions": 103
+          },
+          "scorer_meta": {
+            "blind_g7_batch_applied": true,
+            "blind_g7_batch_mode": "batch_synergy",
+            "blind_g7_batch_lineup": [
+              171,
+              199,
+              140,
+              157,
+              511
+            ],
+            "blind_g7_batch_synergy": 0.7707657502521441,
+            "blind_g7_batch_remaining_slots": 5
+          }
+        }
+      }
+    },
+    {
+      "batch_id": "2026110101-g7-camp2-10005",
+      "match_id": "2026110101",
+      "camp": 2,
+      "team_id": "10005",
+      "target_hero_ids": [
+        312,
+        519,
+        525,
+        537,
+        581
+      ],
+      "n_targets": 5,
+      "n_legal_actions": 103,
+      "n_legal_targets": 1,
+      "max_achievable_top5_recall": 0.2,
+      "algorithms": {
+        "blind_g7_batch": {
+          "algorithm": "blind_g7_batch",
+          "top5_recall": 0.0,
+          "top10_recall": 0.2,
+          "mean_target_prob": 0.0015387620963939915,
+          "mean_nll_floored_all5": 23.078284714118894,
+          "mean_nll_legal_targets": 4.867339106880286,
+          "n_legal_targets": 1,
+          "legal_target_top5_hit_rate": 0.0,
+          "top5_hit_ids": [],
+          "top10_hit_ids": [
+            525
+          ],
+          "top5_ids": [
+            126,
+            199,
+            186,
+            518,
+            152
+          ],
+          "top10_ids": [
+            126,
+            199,
+            186,
+            518,
+            152,
+            525,
+            111,
+            133,
+            511,
+            548
+          ],
+          "contract": {
+            "illegal_mass": 0.0,
+            "norm_error": 2.220446049250313e-16,
+            "min_legal_prob": 1.1047581701649885e-05,
+            "n_legal_actions": 103
+          },
+          "scorer_meta": {
+            "blind_g7_batch_applied": true,
+            "blind_g7_batch_mode": "batch_synergy",
+            "blind_g7_batch_lineup": [
+              126,
+              199,
+              186,
+              518,
+              152
+            ],
+            "blind_g7_batch_synergy": 0.7674023419889748,
+            "blind_g7_batch_remaining_slots": 5
+          }
+        },
+        "recent_window_prior": {
+          "algorithm": "recent_window_prior",
+          "top5_recall": 0.0,
+          "top10_recall": 0.2,
+          "mean_target_prob": 0.008665429082655008,
+          "mean_nll_floored_all5": 22.73261207785213,
+          "mean_nll_legal_targets": 3.138975925546483,
+          "n_legal_targets": 1,
+          "legal_target_top5_hit_rate": 0.0,
+          "top5_hit_ids": [],
+          "top10_hit_ids": [
+            525
+          ],
+          "top5_ids": [
+            548,
+            128,
+            186,
+            577,
+            521
+          ],
+          "top10_ids": [
+            548,
+            128,
+            186,
+            577,
+            521,
+            518,
+            525,
+            126,
+            163,
+            199
+          ],
+          "contract": {
+            "illegal_mass": 0.0,
+            "norm_error": 1.1102230246251565e-16,
+            "min_legal_prob": 1.9983043073382756e-05,
+            "n_legal_actions": 103
+          },
+          "scorer_meta": {
+            "blind_g7_batch_applied": true,
+            "blind_g7_batch_mode": "batch_synergy",
+            "blind_g7_batch_lineup": [
+              126,
+              199,
+              186,
+              518,
+              152
+            ],
+            "blind_g7_batch_synergy": 0.7674023419889748,
+            "blind_g7_batch_remaining_slots": 5
+          }
+        },
+        "meta_prior": {
+          "algorithm": "meta_prior",
+          "top5_recall": 0.2,
+          "top10_recall": 0.2,
+          "mean_target_prob": 0.0030798616361780327,
+          "mean_nll_floored_all5": 22.939503431520926,
+          "mean_nll_legal_targets": 4.173432693890456,
+          "n_legal_targets": 1,
+          "legal_target_top5_hit_rate": 1.0,
+          "top5_hit_ids": [
+            525
+          ],
+          "top10_hit_ids": [
+            525
+          ],
+          "top5_ids": [
+            199,
+            186,
+            126,
+            525,
+            111
+          ],
+          "top10_ids": [
+            199,
+            186,
+            126,
+            525,
+            111,
+            133,
+            511,
+            518,
+            152,
+            548
+          ],
+          "contract": {
+            "illegal_mass": 0.0,
+            "norm_error": 1.1102230246251565e-16,
+            "min_legal_prob": 0.007682136743986376,
+            "n_legal_actions": 103
+          },
+          "scorer_meta": {
+            "blind_g7_batch_applied": true,
+            "blind_g7_batch_mode": "batch_synergy",
+            "blind_g7_batch_lineup": [
+              126,
+              199,
+              186,
+              518,
+              152
+            ],
+            "blind_g7_batch_synergy": 0.7674023419889748,
+            "blind_g7_batch_remaining_slots": 5
+          }
+        },
+        "uniform_legal": {
+          "algorithm": "uniform_legal",
+          "top5_recall": 0.0,
+          "top10_recall": 0.0,
+          "mean_target_prob": 0.001941747572815534,
+          "mean_nll_floored_all5": 23.031762690388767,
+          "mean_nll_legal_targets": 4.634728988229636,
+          "n_legal_targets": 1,
+          "legal_target_top5_hit_rate": 0.0,
+          "top5_hit_ids": [],
+          "top10_hit_ids": [],
+          "top5_ids": [
+            105,
+            108,
+            109,
+            110,
+            111
+          ],
+          "top10_ids": [
+            105,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116
+          ],
+          "contract": {
+            "illegal_mass": 0.0,
+            "norm_error": 2.220446049250313e-16,
+            "min_legal_prob": 0.009708737864077669,
+            "n_legal_actions": 103
+          },
+          "scorer_meta": {
+            "blind_g7_batch_applied": true,
+            "blind_g7_batch_mode": "batch_synergy",
+            "blind_g7_batch_lineup": [
+              126,
+              199,
+              186,
+              518,
+              152
+            ],
+            "blind_g7_batch_synergy": 0.7674023419889748,
+            "blind_g7_batch_remaining_slots": 5
+          }
+        }
+      }
+    },
+    {
+      "batch_id": "2026110501-g7-camp1-10031",
+      "match_id": "2026110501",
+      "camp": 1,
+      "team_id": "10031",
+      "target_hero_ids": [
+        312,
+        519,
+        525,
+        537,
+        581
+      ],
+      "n_targets": 5,
+      "n_legal_actions": 103,
+      "n_legal_targets": 1,
+      "max_achievable_top5_recall": 0.2,
+      "algorithms": {
+        "blind_g7_batch": {
+          "algorithm": "blind_g7_batch",
+          "top5_recall": 0.0,
+          "top10_recall": 0.0,
+          "mean_target_prob": 0.0004806555164384483,
+          "mean_nll_floored_all5": 23.31100125555202,
+          "mean_nll_legal_targets": 6.030921814045931,
+          "n_legal_targets": 1,
+          "legal_target_top5_hit_rate": 0.0,
+          "top5_hit_ids": [],
+          "top10_hit_ids": [],
+          "top5_ids": [
+            199,
+            511,
+            518,
+            152,
+            105
+          ],
+          "top10_ids": [
+            199,
+            511,
+            518,
+            152,
+            105,
+            111,
+            133,
+            123,
+            163,
+            132
+          ],
+          "contract": {
+            "illegal_mass": 0.0,
+            "norm_error": 2.220446049250313e-16,
+            "min_legal_prob": 1.0829720257219337e-05,
+            "n_legal_actions": 103
+          },
+          "scorer_meta": {
+            "blind_g7_batch_applied": true,
+            "blind_g7_batch_mode": "batch_synergy",
+            "blind_g7_batch_lineup": [
+              199,
+              152,
+              511,
+              518,
+              105
+            ],
+            "blind_g7_batch_synergy": 0.704914480455145,
+            "blind_g7_batch_remaining_slots": 5
+          }
+        },
+        "recent_window_prior": {
+          "algorithm": "recent_window_prior",
+          "top5_recall": 0.0,
+          "top10_recall": 0.0,
+          "mean_target_prob": 0.002204982932266677,
+          "mean_nll_floored_all5": 23.0063364123724,
+          "mean_nll_legal_targets": 4.507597598147812,
+          "n_legal_targets": 1,
+          "legal_target_top5_hit_rate": 0.0,
+          "top5_hit_ids": [],
+          "top10_hit_ids": [],
+          "top5_ids": [
+            194,
+            521,
+            196,
+            106,
+            502
+          ],
+          "top10_ids": [
+            194,
+            521,
+            196,
+            106,
+            502,
+            518,
+            163,
+            199,
+            517,
+            179
+          ],
+          "contract": {
+            "illegal_mass": 0.0,
+            "norm_error": 2.220446049250313e-16,
+            "min_legal_prob": 2.6062742022377257e-05,
+            "n_legal_actions": 103
+          },
+          "scorer_meta": {
+            "blind_g7_batch_applied": true,
+            "blind_g7_batch_mode": "batch_synergy",
+            "blind_g7_batch_lineup": [
+              199,
+              152,
+              511,
+              518,
+              105
+            ],
+            "blind_g7_batch_synergy": 0.704914480455145,
+            "blind_g7_batch_remaining_slots": 5
+          }
+        },
+        "meta_prior": {
+          "algorithm": "meta_prior",
+          "top5_recall": 0.0,
+          "top10_recall": 0.0,
+          "mean_target_prob": 0.00196829769958897,
+          "mean_nll_floored_all5": 23.029046554591197,
+          "mean_nll_legal_targets": 4.621148309241799,
+          "n_legal_targets": 1,
+          "legal_target_top5_hit_rate": 0.0,
+          "top5_hit_ids": [],
+          "top10_hit_ids": [],
+          "top5_ids": [
+            199,
+            111,
+            133,
+            511,
+            518
+          ],
+          "top10_ids": [
+            199,
+            111,
+            133,
+            511,
+            518,
+            152,
+            105,
+            123,
+            163,
+            132
+          ],
+          "contract": {
+            "illegal_mass": 0.0,
+            "norm_error": 0.0,
+            "min_legal_prob": 0.007890756019490852,
+            "n_legal_actions": 103
+          },
+          "scorer_meta": {
+            "blind_g7_batch_applied": true,
+            "blind_g7_batch_mode": "batch_synergy",
+            "blind_g7_batch_lineup": [
+              199,
+              152,
+              511,
+              518,
+              105
+            ],
+            "blind_g7_batch_synergy": 0.704914480455145,
+            "blind_g7_batch_remaining_slots": 5
+          }
+        },
+        "uniform_legal": {
+          "algorithm": "uniform_legal",
+          "top5_recall": 0.0,
+          "top10_recall": 0.0,
+          "mean_target_prob": 0.001941747572815534,
+          "mean_nll_floored_all5": 23.031762690388767,
+          "mean_nll_legal_targets": 4.634728988229636,
+          "n_legal_targets": 1,
+          "legal_target_top5_hit_rate": 0.0,
+          "top5_hit_ids": [],
+          "top10_hit_ids": [],
+          "top5_ids": [
+            105,
+            106,
+            108,
+            109,
+            111
+          ],
+          "top10_ids": [
+            105,
+            106,
+            108,
+            109,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116
+          ],
+          "contract": {
+            "illegal_mass": 0.0,
+            "norm_error": 2.220446049250313e-16,
+            "min_legal_prob": 0.009708737864077669,
+            "n_legal_actions": 103
+          },
+          "scorer_meta": {
+            "blind_g7_batch_applied": true,
+            "blind_g7_batch_mode": "batch_synergy",
+            "blind_g7_batch_lineup": [
+              199,
+              152,
+              511,
+              518,
+              105
+            ],
+            "blind_g7_batch_synergy": 0.704914480455145,
+            "blind_g7_batch_remaining_slots": 5
+          }
+        }
+      }
+    },
+    {
+      "batch_id": "2026110501-g7-camp2-10002",
+      "match_id": "2026110501",
+      "camp": 2,
+      "team_id": "10002",
+      "target_hero_ids": [
+        312,
+        503,
+        519,
+        525,
+        581
+      ],
+      "n_targets": 5,
+      "n_legal_actions": 103,
+      "n_legal_targets": 2,
+      "max_achievable_top5_recall": 0.4,
+      "algorithms": {
+        "blind_g7_batch": {
+          "algorithm": "blind_g7_batch",
+          "top5_recall": 0.2,
+          "top10_recall": 0.2,
+          "mean_target_prob": 0.02014426738739126,
+          "mean_nll_floored_all5": 18.2358328204241,
+          "mean_nll_legal_targets": 4.143050377167437,
+          "n_legal_targets": 2,
+          "legal_target_top5_hit_rate": 0.5,
+          "top5_hit_ids": [
+            525
+          ],
+          "top10_hit_ids": [
+            525
+          ],
+          "top5_ids": [
+            157,
+            199,
+            525,
+            511,
+            536
+          ],
+          "top10_ids": [
+            157,
+            199,
+            525,
+            511,
+            536,
+            111,
+            152,
+            548,
+            105,
+            533
+          ],
+          "contract": {
+            "illegal_mass": 0.0,
+            "norm_error": 4.440892098500626e-16,
+            "min_legal_prob": 1.1569044750724738e-05,
+            "n_legal_actions": 103
+          },
+          "scorer_meta": {
+            "blind_g7_batch_applied": true,
+            "blind_g7_batch_mode": "batch_synergy",
+            "blind_g7_batch_lineup": [
+              157,
+              199,
+              525,
+              511,
+              536
+            ],
+            "blind_g7_batch_synergy": 0.7478983961376715,
+            "blind_g7_batch_remaining_slots": 5
+          }
+        },
+        "recent_window_prior": {
+          "algorithm": "recent_window_prior",
+          "top5_recall": 0.0,
+          "top10_recall": 0.2,
+          "mean_target_prob": 0.009994240624009509,
+          "mean_nll_floored_all5": 18.15918425415488,
+          "mean_nll_legal_targets": 3.9514289614943796,
+          "n_legal_targets": 2,
+          "legal_target_top5_hit_rate": 0.0,
+          "top5_hit_ids": [],
+          "top10_hit_ids": [
+            525
+          ],
+          "top5_ids": [
+            548,
+            536,
+            107,
+            196,
+            157
+          ],
+          "top10_ids": [
+            548,
+            536,
+            107,
+            196,
+            157,
+            509,
+            193,
+            502,
+            525,
+            163
+          ],
+          "contract": {
+            "illegal_mass": 0.0,
+            "norm_error": 0.0,
+            "min_legal_prob": 2.1345786959003615e-05,
+            "n_legal_actions": 103
+          },
+          "scorer_meta": {
+            "blind_g7_batch_applied": true,
+            "blind_g7_batch_mode": "batch_synergy",
+            "blind_g7_batch_lineup": [
+              157,
+              199,
+              525,
+              511,
+              536
+            ],
+            "blind_g7_batch_synergy": 0.7478983961376715,
+            "blind_g7_batch_remaining_slots": 5
+          }
+        },
+        "meta_prior": {
+          "algorithm": "meta_prior",
+          "top5_recall": 0.2,
+          "top10_recall": 0.2,
+          "mean_target_prob": 0.005015618148933125,
+          "mean_nll_floored_all5": 18.341329738438475,
+          "mean_nll_legal_targets": 4.406792672203372,
+          "n_legal_targets": 2,
+          "legal_target_top5_hit_rate": 0.5,
+          "top5_hit_ids": [
+            525
+          ],
+          "top10_hit_ids": [
+            525
+          ],
+          "top5_ids": [
+            199,
+            525,
+            157,
+            111,
+            511
+          ],
+          "top10_ids": [
+            199,
+            525,
+            157,
+            111,
+            511,
+            152,
+            536,
+            548,
+            105,
+            533
+          ],
+          "contract": {
+            "illegal_mass": 0.0,
+            "norm_error": 0.0,
+            "min_legal_prob": 0.0077121165472215205,
+            "n_legal_actions": 103
+          },
+          "scorer_meta": {
+            "blind_g7_batch_applied": true,
+            "blind_g7_batch_mode": "batch_synergy",
+            "blind_g7_batch_lineup": [
+              157,
+              199,
+              525,
+              511,
+              536
+            ],
+            "blind_g7_batch_synergy": 0.7478983961376715,
+            "blind_g7_batch_remaining_slots": 5
+          }
+        },
+        "uniform_legal": {
+          "algorithm": "uniform_legal",
+          "top5_recall": 0.0,
+          "top10_recall": 0.0,
+          "mean_target_prob": 0.003883495145631068,
+          "mean_nll_floored_all5": 18.432504264848983,
+          "mean_nll_legal_targets": 4.634728988229636,
+          "n_legal_targets": 2,
+          "legal_target_top5_hit_rate": 0.0,
+          "top5_hit_ids": [],
+          "top10_hit_ids": [],
+          "top5_ids": [
+            105,
+            107,
+            108,
+            109,
+            110
+          ],
+          "top10_ids": [
+            105,
+            107,
+            108,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115
+          ],
+          "contract": {
+            "illegal_mass": 0.0,
+            "norm_error": 2.220446049250313e-16,
+            "min_legal_prob": 0.009708737864077669,
+            "n_legal_actions": 103
+          },
+          "scorer_meta": {
+            "blind_g7_batch_applied": true,
+            "blind_g7_batch_mode": "batch_synergy",
+            "blind_g7_batch_lineup": [
+              157,
+              199,
+              525,
+              511,
+              536
+            ],
+            "blind_g7_batch_synergy": 0.7478983961376715,
+            "blind_g7_batch_remaining_slots": 5
+          }
+        }
+      }
+    },
+    {
+      "batch_id": "2026110801-g7-camp1-10017",
+      "match_id": "2026110801",
+      "camp": 1,
+      "team_id": "10017",
+      "target_hero_ids": [
+        126,
+        128,
+        142,
+        175,
+        519
+      ],
+      "n_targets": 5,
+      "n_legal_actions": 103,
+      "n_legal_targets": 0,
+      "max_achievable_top5_recall": 0.0,
+      "algorithms": {
+        "blind_g7_batch": {
+          "algorithm": "blind_g7_batch",
+          "top5_recall": 0.0,
+          "top10_recall": 0.0,
+          "mean_target_prob": 0.0,
+          "mean_nll_floored_all5": 27.631021115928547,
+          "mean_nll_legal_targets": null,
+          "n_legal_targets": 0,
+          "legal_target_top5_hit_rate": null,
+          "top5_hit_ids": [],
+          "top10_hit_ids": [],
+          "top5_ids": [
+            199,
+            525,
+            531,
+            157,
+            536
+          ],
+          "top10_ids": [
+            199,
+            525,
+            531,
+            157,
+            536,
+            111,
+            511,
+            152,
+            533,
+            123
+          ],
+          "contract": {
+            "illegal_mass": 0.0,
+            "norm_error": 0.0,
+            "min_legal_prob": 1.021570944525561e-05,
+            "n_legal_actions": 103
+          },
+          "scorer_meta": {
+            "blind_g7_batch_applied": true,
+            "blind_g7_batch_mode": "batch_synergy",
+            "blind_g7_batch_lineup": [
+              199,
+              525,
+              531,
+              157,
+              536
+            ],
+            "blind_g7_batch_synergy": 0.7635569641766558,
+            "blind_g7_batch_remaining_slots": 5
+          }
+        },
+        "recent_window_prior": {
+          "algorithm": "recent_window_prior",
+          "top5_recall": 0.0,
+          "top10_recall": 0.0,
+          "mean_target_prob": 0.0,
+          "mean_nll_floored_all5": 27.631021115928547,
+          "mean_nll_legal_targets": null,
+          "n_legal_targets": 0,
+          "legal_target_top5_hit_rate": null,
+          "top5_hit_ids": [],
+          "top10_hit_ids": [],
+          "top5_ids": [
+            536,
+            577,
+            196,
+            157,
+            509
+          ],
+          "top10_ids": [
+            536,
+            577,
+            196,
+            157,
+            509,
+            531,
+            193,
+            525,
+            163,
+            155
+          ],
+          "contract": {
+            "illegal_mass": 0.0,
+            "norm_error": 1.1102230246251565e-16,
+            "min_legal_prob": 2.4242104408638696e-05,
+            "n_legal_actions": 103
+          },
+          "scorer_meta": {
+            "blind_g7_batch_applied": true,
+            "blind_g7_batch_mode": "batch_synergy",
+            "blind_g7_batch_lineup": [
+              199,
+              525,
+              531,
+              157,
+              536
+            ],
+            "blind_g7_batch_synergy": 0.7635569641766558,
+            "blind_g7_batch_remaining_slots": 5
+          }
+        },
+        "meta_prior": {
+          "algorithm": "meta_prior",
+          "top5_recall": 0.0,
+          "top10_recall": 0.0,
+          "mean_target_prob": 0.0,
+          "mean_nll_floored_all5": 27.631021115928547,
+          "mean_nll_legal_targets": null,
+          "n_legal_targets": 0,
+          "legal_target_top5_hit_rate": null,
+          "top5_hit_ids": [],
+          "top10_hit_ids": [],
+          "top5_ids": [
+            199,
+            525,
+            531,
+            157,
+            111
+          ],
+          "top10_ids": [
+            199,
+            525,
+            531,
+            157,
+            111,
+            511,
+            152,
+            536,
+            533,
+            123
+          ],
+          "contract": {
+            "illegal_mass": 0.0,
+            "norm_error": 0.0,
+            "min_legal_prob": 0.007778708683284436,
+            "n_legal_actions": 103
+          },
+          "scorer_meta": {
+            "blind_g7_batch_applied": true,
+            "blind_g7_batch_mode": "batch_synergy",
+            "blind_g7_batch_lineup": [
+              199,
+              525,
+              531,
+              157,
+              536
+            ],
+            "blind_g7_batch_synergy": 0.7635569641766558,
+            "blind_g7_batch_remaining_slots": 5
+          }
+        },
+        "uniform_legal": {
+          "algorithm": "uniform_legal",
+          "top5_recall": 0.0,
+          "top10_recall": 0.0,
+          "mean_target_prob": 0.0,
+          "mean_nll_floored_all5": 27.631021115928547,
+          "mean_nll_legal_targets": null,
+          "n_legal_targets": 0,
+          "legal_target_top5_hit_rate": null,
+          "top5_hit_ids": [],
+          "top10_hit_ids": [],
+          "top5_ids": [
+            108,
+            109,
+            111,
+            112,
+            113
+          ],
+          "top10_ids": [
+            108,
+            109,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117,
+            118
+          ],
+          "contract": {
+            "illegal_mass": 0.0,
+            "norm_error": 2.220446049250313e-16,
+            "min_legal_prob": 0.009708737864077669,
+            "n_legal_actions": 103
+          },
+          "scorer_meta": {
+            "blind_g7_batch_applied": true,
+            "blind_g7_batch_mode": "batch_synergy",
+            "blind_g7_batch_lineup": [
+              199,
+              525,
+              531,
+              157,
+              536
+            ],
+            "blind_g7_batch_synergy": 0.7635569641766558,
+            "blind_g7_batch_remaining_slots": 5
+          }
+        }
+      }
+    },
+    {
+      "batch_id": "2026110801-g7-camp2-10003",
+      "match_id": "2026110801",
+      "camp": 2,
+      "team_id": "10003",
+      "target_hero_ids": [
+        312,
+        519,
+        525,
+        537,
+        581
+      ],
+      "n_targets": 5,
+      "n_legal_actions": 103,
+      "n_legal_targets": 2,
+      "max_achievable_top5_recall": 0.4,
+      "algorithms": {
+        "blind_g7_batch": {
+          "algorithm": "blind_g7_batch",
+          "top5_recall": 0.2,
+          "top10_recall": 0.2,
+          "mean_target_prob": 0.02079636419181552,
+          "mean_nll_floored_all5": 18.11589294855029,
+          "mean_nll_legal_targets": 3.843200697482906,
+          "n_legal_targets": 2,
+          "legal_target_top5_hit_rate": 0.5,
+          "top5_hit_ids": [
+            525
+          ],
+          "top10_hit_ids": [
+            525
+          ],
+          "top5_ids": [
+            157,
+            525,
+            531,
+            111,
+            503
+          ],
+          "top10_ids": [
+            157,
+            525,
+            531,
+            111,
+            503,
+            133,
+            511,
+            518,
+            152,
+            105
+          ],
+          "contract": {
+            "illegal_mass": 0.0,
+            "norm_error": 0.0,
+            "min_legal_prob": 1.1711437570792444e-05,
+            "n_legal_actions": 103
+          },
+          "scorer_meta": {
+            "blind_g7_batch_applied": true,
+            "blind_g7_batch_mode": "batch_synergy",
+            "blind_g7_batch_lineup": [
+              157,
+              525,
+              531,
+              111,
+              503
+            ],
+            "blind_g7_batch_synergy": 0.7305665492504444,
+            "blind_g7_batch_remaining_slots": 5
+          }
+        },
+        "recent_window_prior": {
+          "algorithm": "recent_window_prior",
+          "top5_recall": 0.2,
+          "top10_recall": 0.4,
+          "mean_target_prob": 0.022947545383259566,
+          "mean_nll_floored_all5": 17.741532409355244,
+          "mean_nll_legal_targets": 2.907299349495288,
+          "n_legal_targets": 2,
+          "legal_target_top5_hit_rate": 0.5,
+          "top5_hit_ids": [
+            519
+          ],
+          "top10_hit_ids": [
+            519,
+            525
+          ],
+          "top5_ids": [
+            194,
+            519,
+            503,
+            521,
+            157
+          ],
+          "top10_ids": [
+            194,
+            519,
+            503,
+            521,
+            157,
+            531,
+            193,
+            518,
+            502,
+            525
+          ],
+          "contract": {
+            "illegal_mass": 0.0,
+            "norm_error": 2.220446049250313e-16,
+            "min_legal_prob": 2.17117304875451e-05,
+            "n_legal_actions": 103
+          },
+          "scorer_meta": {
+            "blind_g7_batch_applied": true,
+            "blind_g7_batch_mode": "batch_synergy",
+            "blind_g7_batch_lineup": [
+              157,
+              525,
+              531,
+              111,
+              503
+            ],
+            "blind_g7_batch_synergy": 0.7305665492504444,
+            "blind_g7_batch_remaining_slots": 5
+          }
+        },
+        "meta_prior": {
+          "algorithm": "meta_prior",
+          "top5_recall": 0.2,
+          "top10_recall": 0.2,
+          "mean_target_prob": 0.005363940551738246,
+          "mean_nll_floored_all5": 18.30786073643851,
+          "mean_nll_legal_targets": 4.323120167203452,
+          "n_legal_targets": 2,
+          "legal_target_top5_hit_rate": 0.5,
+          "top5_hit_ids": [
+            525
+          ],
+          "top10_hit_ids": [
+            525
+          ],
+          "top5_ids": [
+            525,
+            531,
+            157,
+            111,
+            133
+          ],
+          "top10_ids": [
+            525,
+            531,
+            157,
+            111,
+            133,
+            503,
+            511,
+            518,
+            152,
+            105
+          ],
+          "contract": {
+            "illegal_mass": 0.0,
+            "norm_error": 2.220446049250313e-16,
+            "min_legal_prob": 0.007692075707011887,
+            "n_legal_actions": 103
+          },
+          "scorer_meta": {
+            "blind_g7_batch_applied": true,
+            "blind_g7_batch_mode": "batch_synergy",
+            "blind_g7_batch_lineup": [
+              157,
+              525,
+              531,
+              111,
+              503
+            ],
+            "blind_g7_batch_synergy": 0.7305665492504444,
+            "blind_g7_batch_remaining_slots": 5
+          }
+        },
+        "uniform_legal": {
+          "algorithm": "uniform_legal",
+          "top5_recall": 0.0,
+          "top10_recall": 0.0,
+          "mean_target_prob": 0.003883495145631068,
+          "mean_nll_floored_all5": 18.432504264848983,
+          "mean_nll_legal_targets": 4.634728988229636,
+          "n_legal_targets": 2,
+          "legal_target_top5_hit_rate": 0.0,
+          "top5_hit_ids": [],
+          "top10_hit_ids": [],
+          "top5_ids": [
+            105,
+            109,
+            110,
+            111,
+            112
+          ],
+          "top10_ids": [
+            105,
+            109,
+            110,
+            111,
+            112,
+            113,
+            114,
+            115,
+            116,
+            117
+          ],
+          "contract": {
+            "illegal_mass": 0.0,
+            "norm_error": 2.220446049250313e-16,
+            "min_legal_prob": 0.009708737864077669,
+            "n_legal_actions": 103
+          },
+          "scorer_meta": {
+            "blind_g7_batch_applied": true,
+            "blind_g7_batch_mode": "batch_synergy",
+            "blind_g7_batch_lineup": [
+              157,
+              525,
+              531,
+              111,
+              503
+            ],
+            "blind_g7_batch_synergy": 0.7305665492504444,
+            "blind_g7_batch_remaining_slots": 5
+          }
+        }
+      }
+    }
+  ],
+  "summary": {
+    "blind_g7_batch": {
+      "n_batches": 6,
+      "mean_top5_recall": 0.06666666666666667,
+      "mean_top10_recall": 0.13333333333333333,
+      "mean_target_prob": 0.007411309213830983,
+      "mean_nll_floored_all5": 22.242397014290635,
+      "mean_nll_legal_targets": 4.754434737542445,
+      "n_batches_with_legal_targets": 5,
+      "mean_legal_target_top5_hit_rate": 0.2
+    },
+    "recent_window_prior": {
+      "n_batches": 6,
+      "mean_top5_recall": 0.03333333333333333,
+      "mean_top10_recall": 0.16666666666666666,
+      "mean_target_prob": 0.008829926433378626,
+      "mean_nll_floored_all5": 21.998672792200395,
+      "mean_nll_legal_targets": 3.517593957733125,
+      "n_batches_with_legal_targets": 5,
+      "mean_legal_target_top5_hit_rate": 0.1
+    },
+    "meta_prior": {
+      "n_batches": 6,
+      "mean_top5_recall": 0.13333333333333333,
+      "mean_top10_recall": 0.13333333333333333,
+      "mean_target_prob": 0.0030867048434391766,
+      "mean_nll_floored_all5": 22.19790754415851,
+      "mean_nll_legal_targets": 4.338765563798386,
+      "n_batches_with_legal_targets": 5,
+      "mean_legal_target_top5_hit_rate": 0.6
+    },
+    "uniform_legal": {
+      "n_batches": 6,
+      "mean_top5_recall": 0.0,
+      "mean_top10_recall": 0.0,
+      "mean_target_prob": 0.002265372168284789,
+      "mean_nll_floored_all5": 22.26521961946547,
+      "mean_nll_legal_targets": 4.634728988229636,
+      "n_batches_with_legal_targets": 5,
+      "mean_legal_target_top5_hit_rate": 0.0
+    },
+    "_structural_ceiling": {
+      "mean_max_achievable_top5_recall": 0.2333333333333333,
+      "n_target_instances": 30,
+      "n_legal_target_instances": 7
+    }
+  },
+  "verification": {
+    "n_distributions_checked": 24,
+    "max_illegal_mass": 0.0,
+    "max_abs_norm_error": 4.440892098500626e-16,
+    "min_legal_probability": 1.021570944525561e-05,
+    "targets_outside_legal_support": "23/30",
+    "opponent_picks_modelled": false,
+    "legal_set_rule": "hero table minus acting TEAM's heroes from prior 6 battles",
+    "side_labels": "camp1=blue, camp2=red; order is a labelling device only"
+  },
+  "limitations": [
+    "n=6 batches from 3 matches of one event: NO significance test, CI, p-value or winner claim; results are descriptive only.",
+    "The prereg legal rule (hero table minus the team's prior-6-game used pool) excludes most real g7 targets: 23 of 30 target-hero instances are outside legal support, so top-5 recall is bounded above by 7/30 = 0.2333 on average.",
+    "NLL over all 5 targets uses an explicit log floor of 1e-12 because out-of-support targets have p=0; it is a floored diagnostic, not a proper likelihood.",
+    "The opponent's simultaneous five picks are NOT modelled: the legal mask excludes only the acting team's own used pool, mirrors are allowed, and the state hides opponent picks.",
+    "blind_g7_batch maximises a hand-weighted meta/role synergy proxy, not a credible win model; recent_window_prior/meta_prior are descriptive frequencies. No win-rate, decision-quality or deployment claim follows.",
+    "Targets are the reconstructed final five-hero SET from battle_player_list; within-batch order is meaningless and is not used."
+  ]
+}

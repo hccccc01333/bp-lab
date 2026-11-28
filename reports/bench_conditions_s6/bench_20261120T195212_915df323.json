@@ -1,0 +1,1829 @@
+{
+  "manifest": {
+    "protocol_version": "kplbp-bench/0.1.0",
+    "created_at": "2026-11-20T11:52:43.435540+00:00",
+    "data_cutoff": "2026-10-27",
+    "seeds": [
+      42
+    ],
+    "cli": {
+      "sample": "300",
+      "seeds": "[42]",
+      "split": "test",
+      "bo": "0",
+      "ban_count": "0",
+      "no_global_bp": "False",
+      "blind_game7": "False",
+      "info_mode": "full",
+      "horizon": "single_hand",
+      "synthetic": "False",
+      "algorithms": "['uniform_legal', 'masked_bc', 'listnet_hero_id']",
+      "recent_window_days": "60",
+      "train_fraction": "1.0",
+      "listnet_temperature": "2.0",
+      "n_boot": "1000",
+      "ci": "0.95",
+      "baseline": "uniform_legal",
+      "out_dir": "reports\\bench_conditions_s6"
+    },
+    "split_windows": {
+      "train": [
+        null,
+        "2026-09-01"
+      ],
+      "val": [
+        "2026-09-01",
+        "2026-10-01"
+      ],
+      "test": [
+        "2026-10-01",
+        "2026-11-01"
+      ],
+      "forward": [
+        "2026-11-01",
+        null
+      ]
+    },
+    "as_of_policy": {
+      "snapshot_lag_days": 2,
+      "rule": "91m-style snapshot date <= decision date - 2 days; same-day games excluded from frequency priors",
+      "source": "reports/research_conclusions_202611.md §1"
+    },
+    "reconstruction": "picks/bans are final sets; order rebuilt from build_sequence template",
+    "tasks": {
+      "n_decisions": 300,
+      "n_series": 41,
+      "n_leagues": 1,
+      "by_phase": {
+        "ban": 157,
+        "pick": 143
+      },
+      "by_split": {
+        "test": 300
+      },
+      "by_bo": {
+        "5": 268,
+        "7": 32
+      },
+      "by_ban_count": {
+        "5": 300
+      },
+      "n_algorithms": 3,
+      "n_games_considered": 165,
+      "n_games_skipped": 0,
+      "skip_reasons": {}
+    },
+    "algorithms": [
+      {
+        "name": "uniform_legal",
+        "description": "Uniform distribution over the legal action set",
+        "surrogate": false,
+        "reused_asset": "",
+        "caveats": ""
+      },
+      {
+        "name": "masked_bc",
+        "description": "Action-masked behavioral cloning: pointwise BCE with the SAME features, architecture, data, seed and schedule as listnet_hero_id (only the loss differs)",
+        "surrogate": false,
+        "reused_asset": "ctx.builder.games via TaskBuilder.build + ctx.window_counts(frequency_cube)",
+        "caveats": "Controlled baseline for listnet_hero_id, not a deploy model. Inference reuses the harness legal_probs softmax over the sigmoid-trained logits so the post-processing is identical in both arms. Same offline label reconstruction and >=2d training lag caveats apply."
+      },
+      {
+        "name": "listnet_hero_id",
+        "description": "ListNet top-one listwise CE imitation with learned hero-ID embeddings and conditional draft context (small CPU torch model)",
+        "surrogate": false,
+        "reused_asset": "ctx.builder.games via TaskBuilder.build + ctx.window_counts(frequency_cube)",
+        "caveats": "NOT the deployed SelectorAssist/v9 selector: no player, relation, 91m or patch features and no temperature fit. Offline labels are reconstructed from final pick/ban sets (build_sequence slot order), not human timestamps. Trained once on rows <= as_of-2d and before the train cutoff; no online updates. Controlled pair with masked_bc: only the loss differs."
+      }
+    ],
+    "baseline": "uniform_legal",
+    "diagnostics": {
+      "ilp_status_counts": {
+        "not_applicable": 300
+      }
+    },
+    "negative_results": {
+      "claim_scope": "measuring instrument / pipeline check only; no scientific conclusion from smoke runs",
+      "prior_findings": {
+        "imitation_top3_range": [
+          0.35,
+          0.5
+        ],
+        "win_rate_auc_best": 0.61,
+        "value_search_ope_positive_evidence": false,
+        "trajectory_ips": {
+          "ess_range": [
+            1,
+            2
+          ],
+          "n_decisions": 165,
+          "collapsed": true
+        },
+        "source": "reports/research_conclusions_202611.md"
+      },
+      "this_run_claims_positive_result": false,
+      "proxies_explicitly_labelled": [
+        "coach_imitation_surrogate (NOT the deploy selector)",
+        "series_dp_marginal (DP exact, per-game p is a proxy)",
+        "ilp_lineup (descriptive coefficients, no causal value claim)",
+        "listnet_hero_id / masked_bc / behavior_transformer (research surrogates, NOT the deploy selector)",
+        "rm_plus_reduced / cfr_plus_reduced / dcfr_reduced / qre_logit (MECHANISM TEST ONLY: meta-rate proxy payoff)",
+        "pimc_determinization / gumbel_mcts_lite / one_step_rosmo (MECHANISM TEST ONLY: proxy value failed credibility gate)",
+        "discrete_iql / discrete_cql / td3_bc_discrete / masked_ppo / masked_ppo_bc_warm (MECHANISM TEST ONLY: proxy reward, no credible value model, no OPE)"
+      ]
+    },
+    "warnings": [
+      "seed=42: sampled 300/3300 decisions with seed=42"
+    ],
+    "runtime": {
+      "total_seconds": 31.422,
+      "per_seed_seconds": {
+        "42": 30.953
+      },
+      "cpu_only": true
+    }
+  },
+  "summary": {
+    "overall": {
+      "listnet_hero_id": {
+        "n": 300.0,
+        "top1": 0.06,
+        "top3": 0.11333333333333333,
+        "top5": 0.18666666666666668,
+        "nll": 4.738564258913402,
+        "brier": 0.9911334625455951,
+        "ece": 0.05089197644703472,
+        "entropy": 4.749735736405798,
+        "illegal_mask_violations": 0.0,
+        "latency_ms_mean": 50.98755398998037,
+        "latency_ms_p95": 3.9272199734114115
+      },
+      "masked_bc": {
+        "n": 300.0,
+        "top1": 0.04666666666666667,
+        "top3": 0.09666666666666666,
+        "top5": 0.15333333333333332,
+        "nll": 4.473773913347074,
+        "brier": 0.9830677205946099,
+        "ece": 0.049097990931433494,
+        "entropy": 4.219880587808655,
+        "illegal_mask_violations": 0.0,
+        "latency_ms_mean": 48.292185332005225,
+        "latency_ms_p95": 3.6109100095927715
+      },
+      "uniform_legal": {
+        "n": 300.0,
+        "top1": 0.0,
+        "top3": 0.06,
+        "top5": 0.06666666666666667,
+        "nll": 4.749783480958613,
+        "brier": 0.9913278781456529,
+        "ece": 0.008672121854346928,
+        "entropy": 4.749783480958613,
+        "illegal_mask_violations": 0.0,
+        "latency_ms_mean": 0.09109201064954202,
+        "latency_ms_p95": 0.10939990170300007
+      }
+    },
+    "strata": {
+      "phase=ban": {
+        "listnet_hero_id": {
+          "n": 157.0,
+          "top1": 0.08917197452229299,
+          "top3": 0.16560509554140126,
+          "top5": 0.22929936305732485,
+          "nll": 4.750815547531516,
+          "brier": 0.9912011193038962,
+          "ece": 0.08010651171462643,
+          "entropy": 4.76700429246361,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 95.3717375734738,
+          "latency_ms_p95": 4.338919976726174
+        },
+        "masked_bc": {
+          "n": 157.0,
+          "top1": 0.07643312101910828,
+          "top3": 0.12738853503184713,
+          "top5": 0.17834394904458598,
+          "nll": 4.290766327849124,
+          "brier": 0.9754456233837624,
+          "ece": 0.03953361437532156,
+          "entropy": 4.168695743358083,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 89.93512102266311,
+          "latency_ms_p95": 3.5133599303662764
+        },
+        "uniform_legal": {
+          "n": 157.0,
+          "top1": 0.0,
+          "top3": 0.07006369426751592,
+          "top5": 0.07006369426751592,
+          "nll": 4.7670662532641765,
+          "brier": 0.9914785961885352,
+          "ece": 0.008521403811464882,
+          "entropy": 4.7670662532641765,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 0.0931662551845145,
+          "latency_ms_p95": 0.11027990840375418
+        }
+      },
+      "phase=pick": {
+        "listnet_hero_id": {
+          "n": 143.0,
+          "top1": 0.027972027972027972,
+          "top3": 0.055944055944055944,
+          "top5": 0.13986013986013987,
+          "nll": 4.725113543437569,
+          "brier": 0.9910591820487192,
+          "ece": 0.018817276887510944,
+          "entropy": 4.730776552482186,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 2.2580657199910887,
+          "latency_ms_p95": 3.32826990634203
+        },
+        "masked_bc": {
+          "n": 143.0,
+          "top1": 0.013986013986013986,
+          "top3": 0.06293706293706294,
+          "top5": 0.1258741258741259,
+          "nll": 4.674698325397271,
+          "brier": 0.9914360371128128,
+          "ece": 0.059598740017514445,
+          "entropy": 4.276076535911729,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 2.572318874429781,
+          "latency_ms_p95": 3.6190598737448454
+        },
+        "uniform_legal": {
+          "n": 143.0,
+          "top1": 0.0,
+          "top3": 0.04895104895104895,
+          "top5": 0.06293706293706294,
+          "nll": 4.73080868898677,
+          "brier": 0.9911624044901812,
+          "ece": 0.008837595509818823,
+          "entropy": 4.73080868898677,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 0.08881469322303376,
+          "latency_ms_p95": 0.10890001431107521
+        }
+      },
+      "game_index=1": {
+        "listnet_hero_id": {
+          "n": 68.0,
+          "top1": 0.058823529411764705,
+          "top3": 0.10294117647058823,
+          "top5": 0.19117647058823528,
+          "nll": 4.797000808248001,
+          "brier": 0.991629844762481,
+          "ece": NaN,
+          "entropy": 4.810153290570658,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 2.233847058104242,
+          "latency_ms_p95": 3.6779499147087336
+        },
+        "masked_bc": {
+          "n": 68.0,
+          "top1": 0.058823529411764705,
+          "top3": 0.11764705882352941,
+          "top5": 0.16176470588235295,
+          "nll": 4.513079227573611,
+          "brier": 0.9762412807329028,
+          "ece": NaN,
+          "entropy": 4.233256996632344,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 2.4874029331840575,
+          "latency_ms_p95": 3.3953348873183127
+        },
+        "uniform_legal": {
+          "n": 68.0,
+          "top1": 0.0,
+          "top3": 0.08823529411764706,
+          "top5": 0.08823529411764706,
+          "nll": 4.810190896089454,
+          "brier": 0.9918443037769916,
+          "ece": NaN,
+          "entropy": 4.810190896089453,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 0.09058238527573206,
+          "latency_ms_p95": 0.10657011298462749
+        }
+      },
+      "game_index=2": {
+        "listnet_hero_id": {
+          "n": 68.0,
+          "top1": 0.058823529411764705,
+          "top3": 0.11764705882352941,
+          "top5": 0.14705882352941177,
+          "nll": 4.767925835501033,
+          "brier": 0.99140293175661,
+          "ece": NaN,
+          "entropy": 4.778788056787216,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 216.12339850295993,
+          "latency_ms_p95": 3.903334925416857
+        },
+        "masked_bc": {
+          "n": 68.0,
+          "top1": 0.04411764705882353,
+          "top3": 0.11764705882352941,
+          "top5": 0.17647058823529413,
+          "nll": 4.423766766060111,
+          "brier": 0.9819114984559666,
+          "ece": NaN,
+          "entropy": 4.251087537381286,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 203.37560291484218,
+          "latency_ms_p95": 3.1438549864105876
+        },
+        "uniform_legal": {
+          "n": 68.0,
+          "top1": 0.0,
+          "top3": 0.07352941176470588,
+          "top5": 0.07352941176470588,
+          "nll": 4.778827218773828,
+          "brier": 0.9915864716246974,
+          "ece": NaN,
+          "entropy": 4.778827218773828,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 0.09563529302420862,
+          "latency_ms_p95": 0.1143850153312087
+        }
+      },
+      "game_index=3": {
+        "listnet_hero_id": {
+          "n": 77.0,
+          "top1": 0.07792207792207792,
+          "top3": 0.1038961038961039,
+          "top5": 0.2077922077922078,
+          "nll": 4.7316242702907125,
+          "brier": 0.9910973656739197,
+          "ece": NaN,
+          "entropy": 4.740816455983234,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 2.5533155792138795,
+          "latency_ms_p95": 4.300920153036714
+        },
+        "masked_bc": {
+          "n": 77.0,
+          "top1": 0.03896103896103896,
+          "top3": 0.07792207792207792,
+          "top5": 0.14285714285714285,
+          "nll": 4.426371624562925,
+          "brier": 0.9884168691220948,
+          "ece": NaN,
+          "entropy": 4.210580348342041,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 2.6906805427430514,
+          "latency_ms_p95": 3.7894200533628464
+        },
+        "uniform_legal": {
+          "n": 77.0,
+          "top1": 0.0,
+          "top3": 0.03896103896103896,
+          "top5": 0.05194805194805195,
+          "nll": 4.740868844077074,
+          "brier": 0.9912591727125417,
+          "ece": NaN,
+          "entropy": 4.740868844077073,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 0.09102208612414149,
+          "latency_ms_p95": 0.11928007006645207
+        }
+      },
+      "game_index=4": {
+        "listnet_hero_id": {
+          "n": 47.0,
+          "top1": 0.0425531914893617,
+          "top3": 0.14893617021276595,
+          "top5": 0.23404255319148937,
+          "nll": 4.6911494063091395,
+          "brier": 0.9906976391055173,
+          "ece": NaN,
+          "entropy": 4.70388944667253,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 2.205206373547937,
+          "latency_ms_p95": 3.116389969363808
+        },
+        "masked_bc": {
+          "n": 47.0,
+          "top1": 0.0425531914893617,
+          "top3": 0.06382978723404255,
+          "top5": 0.14893617021276595,
+          "nll": 4.645613496442627,
+          "brier": 0.983884164893177,
+          "ece": NaN,
+          "entropy": 4.20346993362792,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 2.465700007420271,
+          "latency_ms_p95": 4.043519916012883
+        },
+        "uniform_legal": {
+          "n": 47.0,
+          "top1": 0.0,
+          "top3": 0.0851063829787234,
+          "top5": 0.10638297872340426,
+          "nll": 4.703946969562725,
+          "brier": 0.990931710062621,
+          "ece": NaN,
+          "entropy": 4.703946969562725,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 0.08977659819449516,
+          "latency_ms_p95": 0.11205992195755242
+        }
+      },
+      "game_index=5": {
+        "listnet_hero_id": {
+          "n": 36.0,
+          "top1": 0.05555555555555555,
+          "top3": 0.08333333333333333,
+          "top5": 0.1111111111111111,
+          "nll": 4.662766716196558,
+          "brier": 0.9904600526804015,
+          "ece": NaN,
+          "entropy": 4.672536816937953,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 3.8781166658736765,
+          "latency_ms_p95": 4.165199992712587
+        },
+        "masked_bc": {
+          "n": 36.0,
+          "top1": 0.05555555555555555,
+          "top3": 0.08333333333333333,
+          "top5": 0.08333333333333333,
+          "nll": 4.405974807182122,
+          "brier": 0.9863252240586409,
+          "ece": NaN,
+          "entropy": 4.182543364874217,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 4.408208329954909,
+          "latency_ms_p95": 3.252950089517981
+        },
+        "uniform_legal": {
+          "n": 36.0,
+          "top1": 0.0,
+          "top3": 0.0,
+          "top5": 0.0,
+          "nll": 4.67259560612498,
+          "brier": 0.9906449084628162,
+          "ece": NaN,
+          "entropy": 4.67259560612498,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 0.08672223581622045,
+          "latency_ms_p95": 0.10387494694441557
+        }
+      },
+      "game_index=6": {
+        "listnet_hero_id": {
+          "n": 4.0,
+          "top1": 0.0,
+          "top3": 0.25,
+          "top5": 0.5,
+          "nll": 4.618893301773944,
+          "brier": 0.9899904672587051,
+          "ece": NaN,
+          "entropy": 4.633928196829924,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 2.0278249285183847,
+          "latency_ms_p95": 2.336769923567772
+        },
+        "masked_bc": {
+          "n": 4.0,
+          "top1": 0.0,
+          "top3": 0.25,
+          "top5": 0.5,
+          "nll": 4.159275988580987,
+          "brier": 0.976891113762038,
+          "ece": NaN,
+          "entropy": 4.16985329783707,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 1.8013499793596566,
+          "latency_ms_p95": 2.1300499327480793
+        },
+        "uniform_legal": {
+          "n": 4.0,
+          "top1": 0.0,
+          "top3": 0.0,
+          "top5": 0.0,
+          "nll": 4.633990523249652,
+          "brier": 0.9902768349776907,
+          "ece": NaN,
+          "entropy": 4.633990523249651,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 0.0786499585956335,
+          "latency_ms_p95": 0.08682486368343234
+        }
+      },
+      "bo=5": {
+        "listnet_hero_id": {
+          "n": 268.0,
+          "top1": 0.06343283582089553,
+          "top3": 0.11567164179104478,
+          "top5": 0.1865671641791045,
+          "nll": 4.741016011417633,
+          "brier": 0.9911533315768465,
+          "ece": NaN,
+          "entropy": 4.7525895423071525,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 56.84248730279644,
+          "latency_ms_p95": 4.013169952668248
+        },
+        "masked_bc": {
+          "n": 268.0,
+          "top1": 0.048507462686567165,
+          "top3": 0.10074626865671642,
+          "top5": 0.14925373134328357,
+          "nll": 4.480941280852538,
+          "brier": 0.9822417451692264,
+          "ece": NaN,
+          "entropy": 4.219912614222863,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 53.82954552092019,
+          "latency_ms_p95": 3.726484987419095
+        },
+        "uniform_legal": {
+          "n": 268.0,
+          "top1": 0.0,
+          "top3": 0.06716417910447761,
+          "top5": 0.07462686567164178,
+          "nll": 4.75263739974443,
+          "brier": 0.9913540026508123,
+          "ece": NaN,
+          "entropy": 4.75263739974443,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 0.09192799829613807,
+          "latency_ms_p95": 0.10932990116998553
+        }
+      },
+      "bo=7": {
+        "listnet_hero_id": {
+          "n": 32.0,
+          "top1": 0.03125,
+          "top3": 0.09375,
+          "top5": 0.1875,
+          "nll": 4.718030831690469,
+          "brier": 0.9909670594088663,
+          "ece": NaN,
+          "entropy": 4.725835111981949,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 1.9524874951457605,
+          "latency_ms_p95": 2.418979909271002
+        },
+        "masked_bc": {
+          "n": 32.0,
+          "top1": 0.03125,
+          "top3": 0.0625,
+          "top5": 0.1875,
+          "nll": 4.413747210488809,
+          "brier": 0.9899852647821968,
+          "ece": NaN,
+          "entropy": 4.219612366589658,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 1.916793749842327,
+          "latency_ms_p95": 2.271000074688345
+        },
+        "uniform_legal": {
+          "n": 32.0,
+          "top1": 0.0,
+          "top3": 0.0,
+          "top5": 0.0,
+          "nll": 4.725881911127393,
+          "brier": 0.9911090854149438,
+          "ece": NaN,
+          "entropy": 4.725881911127393,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 0.08409061410930008,
+          "latency_ms_p95": 0.10828002123162149
+        }
+      },
+      "hand_index=0": {
+        "listnet_hero_id": {
+          "n": 15.0,
+          "top1": 0.0,
+          "top3": 0.13333333333333333,
+          "top5": 0.3333333333333333,
+          "nll": 4.785999820596678,
+          "brier": 0.9915319316272637,
+          "ece": NaN,
+          "entropy": 4.799301388969142,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 2.184173340598742,
+          "latency_ms_p95": 3.491559927351772
+        },
+        "masked_bc": {
+          "n": 15.0,
+          "top1": 0.0,
+          "top3": 0.13333333333333333,
+          "top5": 0.13333333333333333,
+          "nll": 4.202013357187047,
+          "brier": 1.0001837966885563,
+          "ece": NaN,
+          "entropy": 3.8912995077873993,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 2.1160067059099674,
+          "latency_ms_p95": 2.586400066502392
+        },
+        "uniform_legal": {
+          "n": 15.0,
+          "top1": 0.0,
+          "top3": 0.06666666666666667,
+          "top5": 0.06666666666666667,
+          "nll": 4.799441542898289,
+          "brier": 0.9917505559091123,
+          "ece": NaN,
+          "entropy": 4.799441542898289,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 0.0861200038343668,
+          "latency_ms_p95": 0.09961994364857674
+        }
+      },
+      "hand_index=1": {
+        "listnet_hero_id": {
+          "n": 13.0,
+          "top1": 0.5384615384615384,
+          "top3": 0.5384615384615384,
+          "top5": 0.7692307692307693,
+          "nll": 4.7255458715482614,
+          "brier": 0.9902936219495917,
+          "ece": NaN,
+          "entropy": 4.819368411017172,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 2.0677076939206858,
+          "latency_ms_p95": 2.6588799431920043
+        },
+        "masked_bc": {
+          "n": 13.0,
+          "top1": 0.5384615384615384,
+          "top3": 0.5384615384615384,
+          "top5": 0.6153846153846154,
+          "nll": 2.6896754047761835,
+          "brier": 0.8334802674592612,
+          "ece": NaN,
+          "entropy": 3.8817826741910175,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 2.139130768437798,
+          "latency_ms_p95": 2.5566598866134878
+        },
+        "uniform_legal": {
+          "n": 13.0,
+          "top1": 0.0,
+          "top3": 0.0,
+          "top5": 0.0,
+          "nll": 4.819547374147798,
+          "brier": 0.9919181647607428,
+          "ece": NaN,
+          "entropy": 4.819547374147799,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 0.12196924609060471,
+          "latency_ms_p95": 0.28538005426526003
+        }
+      },
+      "hand_index=2": {
+        "listnet_hero_id": {
+          "n": 14.0,
+          "top1": 0.0,
+          "top3": 0.07142857142857142,
+          "top5": 0.07142857142857142,
+          "nll": 4.827365681438991,
+          "brier": 0.9919432679756649,
+          "ece": NaN,
+          "entropy": 4.832779067578008,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 1041.8410714482889,
+          "latency_ms_p95": 5099.356530013023
+        },
+        "masked_bc": {
+          "n": 14.0,
+          "top1": 0.07142857142857142,
+          "top3": 0.07142857142857142,
+          "top5": 0.07142857142857142,
+          "nll": 4.776684692756021,
+          "brier": 1.0112349756013526,
+          "ece": NaN,
+          "entropy": 3.9793091081953347,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 979.7059285920113,
+          "latency_ms_p95": 4792.385645117606
+        },
+        "uniform_legal": {
+          "n": 14.0,
+          "top1": 0.0,
+          "top3": 0.21428571428571427,
+          "top5": 0.21428571428571427,
+          "nll": 4.832866544404526,
+          "brier": 0.9920317118621105,
+          "ece": NaN,
+          "entropy": 4.832866544404526,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 0.09976428866918598,
+          "latency_ms_p95": 0.16107001574710011
+        }
+      },
+      "hand_index=3": {
+        "listnet_hero_id": {
+          "n": 19.0,
+          "top1": 0.10526315789473684,
+          "top3": 0.3157894736842105,
+          "top5": 0.3684210526315789,
+          "nll": 4.7757693833081145,
+          "brier": 0.9913024948090462,
+          "ece": NaN,
+          "entropy": 4.806522026350504,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 2.2778947421006466,
+          "latency_ms_p95": 3.682649927213788
+        },
+        "masked_bc": {
+          "n": 19.0,
+          "top1": 0.10526315789473684,
+          "top3": 0.10526315789473684,
+          "top5": 0.2631578947368421,
+          "nll": 3.636653596801638,
+          "brier": 0.9490861759092329,
+          "ece": NaN,
+          "entropy": 4.054287277085945,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 2.1361736703271927,
+          "latency_ms_p95": 3.22730995249003
+        },
+        "uniform_legal": {
+          "n": 19.0,
+          "top1": 0.0,
+          "top3": 0.0,
+          "top5": 0.0,
+          "nll": 4.806626861755075,
+          "brier": 0.9918141598568866,
+          "ece": NaN,
+          "entropy": 4.806626861755075,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 0.0917368789056414,
+          "latency_ms_p95": 0.10981007944792498
+        }
+      },
+      "hand_index=4": {
+        "listnet_hero_id": {
+          "n": 11.0,
+          "top1": 0.09090909090909091,
+          "top3": 0.09090909090909091,
+          "top5": 0.45454545454545453,
+          "nll": 4.78048387482738,
+          "brier": 0.991383481866905,
+          "ece": NaN,
+          "entropy": 4.802476448997044,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 2.096036322076212,
+          "latency_ms_p95": 2.8305499581620097
+        },
+        "masked_bc": {
+          "n": 11.0,
+          "top1": 0.09090909090909091,
+          "top3": 0.18181818181818182,
+          "top5": 0.45454545454545453,
+          "nll": 3.745134174191617,
+          "brier": 0.953793945154893,
+          "ece": NaN,
+          "entropy": 4.158394683649373,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 2.1386000073768874,
+          "latency_ms_p95": 2.789249992929399
+        },
+        "uniform_legal": {
+          "n": 11.0,
+          "top1": 0.0,
+          "top3": 0.09090909090909091,
+          "top5": 0.09090909090909091,
+          "nll": 4.802520029081169,
+          "brier": 0.9917782920636384,
+          "ece": NaN,
+          "entropy": 4.802520029081169,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 0.0892090822824023,
+          "latency_ms_p95": 0.10609999299049377
+        }
+      },
+      "hand_index=5": {
+        "listnet_hero_id": {
+          "n": 13.0,
+          "top1": 0.0,
+          "top3": 0.0,
+          "top5": 0.07692307692307693,
+          "nll": 4.774340973309398,
+          "brier": 0.9915200849470609,
+          "ece": NaN,
+          "entropy": 4.777488718882273,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 2.451299976270932,
+          "latency_ms_p95": 4.186320025473828
+        },
+        "masked_bc": {
+          "n": 13.0,
+          "top1": 0.0,
+          "top3": 0.0,
+          "top5": 0.07692307692307693,
+          "nll": 5.063522930364817,
+          "brier": 1.0039876797317513,
+          "ece": NaN,
+          "entropy": 4.187748760145523,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 2.929799957200885,
+          "latency_ms_p95": 6.139059970155355
+        },
+        "uniform_legal": {
+          "n": 13.0,
+          "top1": 0.0,
+          "top3": 0.07692307692307693,
+          "top5": 0.07692307692307693,
+          "nll": 4.7775369912222505,
+          "brier": 0.9915754570279705,
+          "ece": NaN,
+          "entropy": 4.7775369912222505,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 0.08590001827822281,
+          "latency_ms_p95": 0.10273996740579604
+        }
+      },
+      "hand_index=6": {
+        "listnet_hero_id": {
+          "n": 16.0,
+          "top1": 0.0,
+          "top3": 0.0625,
+          "top5": 0.0625,
+          "nll": 4.744558678288371,
+          "brier": 0.99127247584715,
+          "ece": NaN,
+          "entropy": 4.7454023451214695,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 2.3368562251562253,
+          "latency_ms_p95": 3.232149872928858
+        },
+        "masked_bc": {
+          "n": 16.0,
+          "top1": 0.0,
+          "top3": 0.0625,
+          "top5": 0.0625,
+          "nll": 5.026862534601141,
+          "brier": 1.003532027956075,
+          "ece": NaN,
+          "entropy": 4.205012124630305,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 2.0734375284519047,
+          "latency_ms_p95": 2.8863749466836452
+        },
+        "uniform_legal": {
+          "n": 16.0,
+          "top1": 0.0,
+          "top3": 0.1875,
+          "top5": 0.1875,
+          "nll": 4.745443965155946,
+          "brier": 0.9912895786337783,
+          "ece": NaN,
+          "entropy": 4.745443965155945,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 0.08613753016106784,
+          "latency_ms_p95": 0.1062500523403287
+        }
+      },
+      "hand_index=7": {
+        "listnet_hero_id": {
+          "n": 12.0,
+          "top1": 0.0,
+          "top3": 0.08333333333333333,
+          "top5": 0.25,
+          "nll": 4.759008516240632,
+          "brier": 0.9913607498770266,
+          "ece": NaN,
+          "entropy": 4.765570068590765,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 2.2596416529268026,
+          "latency_ms_p95": 3.1553798355162135
+        },
+        "masked_bc": {
+          "n": 12.0,
+          "top1": 0.0,
+          "top3": 0.16666666666666666,
+          "top5": 0.25,
+          "nll": 4.517382891193583,
+          "brier": 0.9869640771560961,
+          "ece": NaN,
+          "entropy": 4.236835338525114,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 2.3583833050603666,
+          "latency_ms_p95": 3.34780482808128
+        },
+        "uniform_legal": {
+          "n": 12.0,
+          "top1": 0.0,
+          "top3": 0.08333333333333333,
+          "top5": 0.08333333333333333,
+          "nll": 4.765599920360503,
+          "brier": 0.9914751593588114,
+          "ece": NaN,
+          "entropy": 4.765599920360503,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 0.09230832802131772,
+          "latency_ms_p95": 0.11756502790376543
+        }
+      },
+      "hand_index=8": {
+        "listnet_hero_id": {
+          "n": 11.0,
+          "top1": 0.0,
+          "top3": 0.09090909090909091,
+          "top5": 0.18181818181818182,
+          "nll": 4.761421656869657,
+          "brier": 0.9913826606382119,
+          "ece": NaN,
+          "entropy": 4.766886981041313,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 2.1878545892170886,
+          "latency_ms_p95": 3.5534000489860773
+        },
+        "masked_bc": {
+          "n": 11.0,
+          "top1": 0.0,
+          "top3": 0.09090909090909091,
+          "top5": 0.09090909090909091,
+          "nll": 4.7075199794943705,
+          "brier": 0.9950114987303749,
+          "ece": NaN,
+          "entropy": 4.264780995728259,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 2.1107454191554678,
+          "latency_ms_p95": 2.8242499101907015
+        },
+        "uniform_legal": {
+          "n": 11.0,
+          "top1": 0.0,
+          "top3": 0.0,
+          "top5": 0.0,
+          "nll": 4.766912957517726,
+          "brier": 0.9914808733596456,
+          "ece": NaN,
+          "entropy": 4.766912957517725,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 0.08854549378156662,
+          "latency_ms_p95": 0.1046500401571393
+        }
+      },
+      "hand_index=9": {
+        "listnet_hero_id": {
+          "n": 15.0,
+          "top1": 0.0,
+          "top3": 0.0,
+          "top5": 0.0,
+          "nll": 4.746165116494606,
+          "brier": 0.9912894152894018,
+          "ece": NaN,
+          "entropy": 4.74757958332133,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 2.0776599645614624,
+          "latency_ms_p95": 2.8008799534291025
+        },
+        "masked_bc": {
+          "n": 15.0,
+          "top1": 0.0,
+          "top3": 0.0,
+          "top5": 0.06666666666666667,
+          "nll": 5.034448672976921,
+          "brier": 1.000764273682282,
+          "ece": NaN,
+          "entropy": 4.271318862433007,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 3.813320010279616,
+          "latency_ms_p95": 10.28594004455951
+        },
+        "uniform_legal": {
+          "n": 15.0,
+          "top1": 0.0,
+          "top3": 0.0,
+          "top5": 0.0,
+          "nll": 4.747606748317939,
+          "brier": 0.9913155079782261,
+          "ece": NaN,
+          "entropy": 4.7476067483179385,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 0.08907335189481576,
+          "latency_ms_p95": 0.10312013328075409
+        }
+      },
+      "hand_index=10": {
+        "listnet_hero_id": {
+          "n": 16.0,
+          "top1": 0.125,
+          "top3": 0.125,
+          "top5": 0.125,
+          "nll": 4.739841274985788,
+          "brier": 0.9912105030107256,
+          "ece": NaN,
+          "entropy": 4.744058118678624,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 2.4756875209277496,
+          "latency_ms_p95": 4.371924966108054
+        },
+        "masked_bc": {
+          "n": 16.0,
+          "top1": 0.0625,
+          "top3": 0.0625,
+          "top5": 0.125,
+          "nll": 4.6671751233628385,
+          "brier": 0.9917750019668885,
+          "ece": NaN,
+          "entropy": 4.299937946740048,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 2.36288747692015,
+          "latency_ms_p95": 3.725074988324195
+        },
+        "uniform_legal": {
+          "n": 16.0,
+          "top1": 0.0,
+          "top3": 0.0,
+          "top5": 0.0,
+          "nll": 4.7440819884444485,
+          "brier": 0.9912845841193926,
+          "ece": NaN,
+          "entropy": 4.744081988444448,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 0.09893123933579773,
+          "latency_ms_p95": 0.15142495976760983
+        }
+      },
+      "hand_index=11": {
+        "listnet_hero_id": {
+          "n": 16.0,
+          "top1": 0.0,
+          "top3": 0.0,
+          "top5": 0.125,
+          "nll": 4.728176616546544,
+          "brier": 0.9911229477771517,
+          "ece": NaN,
+          "entropy": 4.730981290394819,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 2.807474957080558,
+          "latency_ms_p95": 5.377699912060052
+        },
+        "masked_bc": {
+          "n": 16.0,
+          "top1": 0.0,
+          "top3": 0.0625,
+          "top5": 0.125,
+          "nll": 4.637037824005999,
+          "brier": 0.9933174986774457,
+          "ece": NaN,
+          "entropy": 4.299937337942534,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 2.1410063054645434,
+          "latency_ms_p95": 2.8308749897405505
+        },
+        "uniform_legal": {
+          "n": 16.0,
+          "top1": 0.0,
+          "top3": 0.0,
+          "top5": 0.0,
+          "nll": 4.731003498097487,
+          "brier": 0.9911704501262713,
+          "ece": NaN,
+          "entropy": 4.731003498097486,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 0.09202501678373665,
+          "latency_ms_p95": 0.11342490324750543
+        }
+      },
+      "hand_index=12": {
+        "listnet_hero_id": {
+          "n": 22.0,
+          "top1": 0.09090909090909091,
+          "top3": 0.13636363636363635,
+          "top5": 0.13636363636363635,
+          "nll": 4.737014906444382,
+          "brier": 0.9911719105832483,
+          "ece": NaN,
+          "entropy": 4.74267142117774,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 4.9847408980977805,
+          "latency_ms_p95": 4.89948997274041
+        },
+        "masked_bc": {
+          "n": 22.0,
+          "top1": 0.045454545454545456,
+          "top3": 0.13636363636363635,
+          "top5": 0.13636363636363635,
+          "nll": 4.637032549128462,
+          "brier": 0.9883685839467055,
+          "ece": NaN,
+          "entropy": 4.303784109193864,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 5.8498954167589545,
+          "latency_ms_p95": 2.914899867027998
+        },
+        "uniform_legal": {
+          "n": 22.0,
+          "top1": 0.0,
+          "top3": 0.09090909090909091,
+          "top5": 0.09090909090909091,
+          "nll": 4.74269337826979,
+          "brier": 0.9912753989315075,
+          "ece": NaN,
+          "entropy": 4.742693378269788,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 0.0841500216417692,
+          "latency_ms_p95": 0.10304497554898262
+        }
+      },
+      "hand_index=13": {
+        "listnet_hero_id": {
+          "n": 14.0,
+          "top1": 0.0,
+          "top3": 0.0,
+          "top5": 0.07142857142857142,
+          "nll": 4.733270568057369,
+          "brier": 0.9911489487074269,
+          "ece": NaN,
+          "entropy": 4.738213583746588,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 2.270235663412937,
+          "latency_ms_p95": 3.1018399167805906
+        },
+        "masked_bc": {
+          "n": 14.0,
+          "top1": 0.0,
+          "top3": 0.07142857142857142,
+          "top5": 0.07142857142857142,
+          "nll": 4.331239740524131,
+          "brier": 0.9875046225005957,
+          "ece": NaN,
+          "entropy": 4.311231310335591,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 2.762299995603306,
+          "latency_ms_p95": 5.436704901512711
+        },
+        "uniform_legal": {
+          "n": 14.0,
+          "top1": 0.0,
+          "top3": 0.14285714285714285,
+          "top5": 0.14285714285714285,
+          "nll": 4.738233162638375,
+          "brier": 0.9912361515672835,
+          "ece": NaN,
+          "entropy": 4.738233162638374,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 0.08877859051738467,
+          "latency_ms_p95": 0.10855497093871236
+        }
+      },
+      "hand_index=14": {
+        "listnet_hero_id": {
+          "n": 17.0,
+          "top1": 0.058823529411764705,
+          "top3": 0.29411764705882354,
+          "top5": 0.29411764705882354,
+          "nll": 4.729822478772265,
+          "brier": 0.991088747634923,
+          "ece": NaN,
+          "entropy": 4.73868930113059,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 2.1442117525593325,
+          "latency_ms_p95": 3.2862400170415635
+        },
+        "masked_bc": {
+          "n": 17.0,
+          "top1": 0.0,
+          "top3": 0.11764705882352941,
+          "top5": 0.23529411764705882,
+          "nll": 4.262470986853445,
+          "brier": 0.9850353611250827,
+          "ece": NaN,
+          "entropy": 4.300077212565466,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 2.269511782180737,
+          "latency_ms_p95": 3.2308801077306253
+        },
+        "uniform_legal": {
+          "n": 17.0,
+          "top1": 0.0,
+          "top3": 0.0,
+          "top5": 0.0,
+          "nll": 4.738710173837068,
+          "brier": 0.991244969403098,
+          "ece": NaN,
+          "entropy": 4.738710173837067,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 0.08786471067544292,
+          "latency_ms_p95": 0.10605989955365656
+        }
+      },
+      "hand_index=15": {
+        "listnet_hero_id": {
+          "n": 11.0,
+          "top1": 0.0,
+          "top3": 0.0,
+          "top5": 0.0,
+          "nll": 4.72343865474046,
+          "brier": 0.991101389162882,
+          "ece": NaN,
+          "entropy": 4.723948017228814,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 2.0213818219913677,
+          "latency_ms_p95": 2.6314500719308853
+        },
+        "masked_bc": {
+          "n": 11.0,
+          "top1": 0.0,
+          "top3": 0.0,
+          "top5": 0.0,
+          "nll": 5.063894766547914,
+          "brier": 1.0037073392714548,
+          "ece": NaN,
+          "entropy": 4.288270239187243,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 2.3437272757291794,
+          "latency_ms_p95": 3.4325498854741454
+        },
+        "uniform_legal": {
+          "n": 11.0,
+          "top1": 0.0,
+          "top3": 0.2727272727272727,
+          "top5": 0.2727272727272727,
+          "nll": 4.723969220117869,
+          "brier": 0.9911111083186235,
+          "ece": NaN,
+          "entropy": 4.723969220117867,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 0.087890922176567,
+          "latency_ms_p95": 0.1086000120267272
+        }
+      },
+      "hand_index=16": {
+        "listnet_hero_id": {
+          "n": 13.0,
+          "top1": 0.07692307692307693,
+          "top3": 0.07692307692307693,
+          "top5": 0.15384615384615385,
+          "nll": 4.702401005849225,
+          "brier": 0.9908742595081687,
+          "ece": NaN,
+          "entropy": 4.707459496145014,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 2.1251538195289097,
+          "latency_ms_p95": 2.6248800102621312
+        },
+        "masked_bc": {
+          "n": 13.0,
+          "top1": 0.07692307692307693,
+          "top3": 0.07692307692307693,
+          "top5": 0.15384615384615385,
+          "nll": 4.4981364150859955,
+          "brier": 0.9864416764370758,
+          "ece": NaN,
+          "entropy": 4.314915181720867,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 2.264346193092374,
+          "latency_ms_p95": 3.7953400518745184
+        },
+        "uniform_legal": {
+          "n": 13.0,
+          "top1": 0.0,
+          "top3": 0.07692307692307693,
+          "top5": 0.07692307692307693,
+          "nll": 4.707484222385631,
+          "brier": 0.990966621603246,
+          "ece": NaN,
+          "entropy": 4.70748422238563,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 0.0875923209465467,
+          "latency_ms_p95": 0.11362000368535519
+        }
+      },
+      "hand_index=17": {
+        "listnet_hero_id": {
+          "n": 16.0,
+          "top1": 0.0625,
+          "top3": 0.0625,
+          "top5": 0.25,
+          "nll": 4.68312985546363,
+          "brier": 0.9906712854023669,
+          "ece": NaN,
+          "entropy": 4.6903795195422875,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 2.1823812421644107,
+          "latency_ms_p95": 2.7383751003071666
+        },
+        "masked_bc": {
+          "n": 16.0,
+          "top1": 0.0,
+          "top3": 0.0625,
+          "top5": 0.0625,
+          "nll": 4.574744010472056,
+          "brier": 0.9897077369817874,
+          "ece": NaN,
+          "entropy": 4.338724030322631,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 2.1040437422925606,
+          "latency_ms_p95": 2.561250061262399
+        },
+        "uniform_legal": {
+          "n": 16.0,
+          "top1": 0.0,
+          "top3": 0.0,
+          "top5": 0.0625,
+          "nll": 4.690407970292325,
+          "brier": 0.9908084914037893,
+          "ece": NaN,
+          "entropy": 4.690407970292325,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 0.09390625928062946,
+          "latency_ms_p95": 0.11725001968443394
+        }
+      },
+      "hand_index=18": {
+        "listnet_hero_id": {
+          "n": 22.0,
+          "top1": 0.0,
+          "top3": 0.045454545454545456,
+          "top5": 0.045454545454545456,
+          "nll": 4.673580673701687,
+          "brier": 0.9906056849425279,
+          "ece": NaN,
+          "entropy": 4.678413314532155,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 2.335386350750923,
+          "latency_ms_p95": 3.6416849121451373
+        },
+        "masked_bc": {
+          "n": 22.0,
+          "top1": 0.0,
+          "top3": 0.045454545454545456,
+          "top5": 0.09090909090909091,
+          "nll": 4.665580801964567,
+          "brier": 0.9913968301685588,
+          "ece": NaN,
+          "entropy": 4.342579370323731,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 2.255245450545441,
+          "latency_ms_p95": 3.564114985056221
+        },
+        "uniform_legal": {
+          "n": 22.0,
+          "top1": 0.0,
+          "top3": 0.0,
+          "top5": 0.0,
+          "nll": 4.6784417384668355,
+          "brier": 0.9906955600052505,
+          "ece": NaN,
+          "entropy": 4.678441738466836,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 0.09117270184850151,
+          "latency_ms_p95": 0.10879500769078732
+        }
+      },
+      "hand_index=19": {
+        "listnet_hero_id": {
+          "n": 14.0,
+          "top1": 0.07142857142857142,
+          "top3": 0.07142857142857142,
+          "top5": 0.07142857142857142,
+          "nll": 4.683589987861944,
+          "brier": 0.9907009650642402,
+          "ece": NaN,
+          "entropy": 4.688256082281383,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 2.451414292279099,
+          "latency_ms_p95": 3.603085083886981
+        },
+        "masked_bc": {
+          "n": 14.0,
+          "top1": 0.0,
+          "top3": 0.0,
+          "top5": 0.07142857142857142,
+          "nll": 4.657663299788195,
+          "brier": 0.9932365900270054,
+          "ece": NaN,
+          "entropy": 4.367217806628195,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 3.6870999527829036,
+          "latency_ms_p95": 9.204779844731087
+        },
+        "uniform_legal": {
+          "n": 14.0,
+          "top1": 0.0,
+          "top3": 0.0,
+          "top5": 0.07142857142857142,
+          "nll": 4.688282458077142,
+          "brier": 0.990787144824161,
+          "ece": NaN,
+          "entropy": 4.688282458077142,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 0.08282143556113754,
+          "latency_ms_p95": 0.09501990862190723
+        }
+      },
+      "side=blue": {
+        "listnet_hero_id": {
+          "n": 142.0,
+          "top1": 0.014084507042253521,
+          "top3": 0.056338028169014086,
+          "top5": 0.16901408450704225,
+          "nll": 4.739897686064783,
+          "brier": 0.9911772862989611,
+          "ece": 0.004967580624356451,
+          "entropy": 4.7469264124986665,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 104.77472393294718,
+          "latency_ms_p95": 4.069265024736524
+        },
+        "masked_bc": {
+          "n": 142.0,
+          "top1": 0.014084507042253521,
+          "top3": 0.08450704225352113,
+          "top5": 0.1267605633802817,
+          "nll": 4.5314300157429095,
+          "brier": 0.9918694006944276,
+          "ece": 0.06442542380443904,
+          "entropy": 4.217326166775519,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 98.6243373301195,
+          "latency_ms_p95": 3.3748348592780526
+        },
+        "uniform_legal": {
+          "n": 142.0,
+          "top1": 0.0,
+          "top3": 0.07746478873239436,
+          "top5": 0.08450704225352113,
+          "nll": 4.746971437329527,
+          "brier": 0.9913010474275452,
+          "ece": 0.008698952572454982,
+          "entropy": 4.746971437329527,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 0.09114014535722598,
+          "latency_ms_p95": 0.10938990162685513
+        }
+      },
+      "side=red": {
+        "listnet_hero_id": {
+          "n": 158.0,
+          "top1": 0.10126582278481013,
+          "top3": 0.16455696202531644,
+          "top5": 0.20253164556962025,
+          "nll": 4.737365862359629,
+          "brier": 0.9910940766406717,
+          "ece": 0.09216580054083418,
+          "entropy": 4.752260571816004,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 2.6471860665545055,
+          "latency_ms_p95": 3.6756249144673347
+        },
+        "masked_bc": {
+          "n": 158.0,
+          "top1": 0.0759493670886076,
+          "top3": 0.10759493670886076,
+          "top5": 0.17721518987341772,
+          "nll": 4.421956403598918,
+          "brier": 0.9751573498719887,
+          "ece": 0.07323131653848518,
+          "entropy": 4.222176333294131,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 3.056960118510112,
+          "latency_ms_p95": 3.838780033402146
+        },
+        "uniform_legal": {
+          "n": 158.0,
+          "top1": 0.0,
+          "top3": 0.04430379746835443,
+          "top5": 0.05063291139240506,
+          "nll": 4.752310760675893,
+          "brier": 0.9913519918290159,
+          "ece": 0.008648008170983993,
+          "entropy": 4.752310760675893,
+          "illegal_mask_violations": 0.0,
+          "latency_ms_mean": 0.09104875034263617,
+          "latency_ms_p95": 0.10659497929736973
+        }
+      }
+    },
+    "n_decisions": 300,
+    "n_series": 41,
+    "n_leagues": 1
+  },
+  "multi_seed": {
+    "listnet_hero_id.brier": {
+      "mean": 0.9911334625455951,
+      "sd": 0.0,
+      "min": 0.9911334625455951,
+      "max": 0.9911334625455951,
+      "n_seeds": 1
+    },
+    "listnet_hero_id.ece": {
+      "mean": 0.05089197644703472,
+      "sd": 0.0,
+      "min": 0.05089197644703472,
+      "max": 0.05089197644703472,
+      "n_seeds": 1
+    },
+    "listnet_hero_id.entropy": {
+      "mean": 4.749735736405798,
+      "sd": 0.0,
+      "min": 4.749735736405798,
+      "max": 4.749735736405798,
+      "n_seeds": 1
+    },
+    "listnet_hero_id.illegal_mask_violations": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n_seeds": 1
+    },
+    "listnet_hero_id.latency_ms_mean": {
+      "mean": 50.98755398998037,
+      "sd": 0.0,
+      "min": 50.98755398998037,
+      "max": 50.98755398998037,
+      "n_seeds": 1
+    },
+    "listnet_hero_id.latency_ms_p95": {
+      "mean": 3.9272199734114115,
+      "sd": 0.0,
+      "min": 3.9272199734114115,
+      "max": 3.9272199734114115,
+      "n_seeds": 1
+    },
+    "listnet_hero_id.n": {
+      "mean": 300.0,
+      "sd": 0.0,
+      "min": 300.0,
+      "max": 300.0,
+      "n_seeds": 1
+    },
+    "listnet_hero_id.nll": {
+      "mean": 4.738564258913402,
+      "sd": 0.0,
+      "min": 4.738564258913402,
+      "max": 4.738564258913402,
+      "n_seeds": 1
+    },
+    "listnet_hero_id.top1": {
+      "mean": 0.06,
+      "sd": 0.0,
+      "min": 0.06,
+      "max": 0.06,
+      "n_seeds": 1
+    },
+    "listnet_hero_id.top3": {
+      "mean": 0.11333333333333333,
+      "sd": 0.0,
+      "min": 0.11333333333333333,
+      "max": 0.11333333333333333,
+      "n_seeds": 1
+    },
+    "listnet_hero_id.top5": {
+      "mean": 0.18666666666666668,
+      "sd": 0.0,
+      "min": 0.18666666666666668,
+      "max": 0.18666666666666668,
+      "n_seeds": 1
+    },
+    "masked_bc.brier": {
+      "mean": 0.9830677205946099,
+      "sd": 0.0,
+      "min": 0.9830677205946099,
+      "max": 0.9830677205946099,
+      "n_seeds": 1
+    },
+    "masked_bc.ece": {
+      "mean": 0.049097990931433494,
+      "sd": 0.0,
+      "min": 0.049097990931433494,
+      "max": 0.049097990931433494,
+      "n_seeds": 1
+    },
+    "masked_bc.entropy": {
+      "mean": 4.219880587808655,
+      "sd": 0.0,
+      "min": 4.219880587808655,
+      "max": 4.219880587808655,
+      "n_seeds": 1
+    },
+    "masked_bc.illegal_mask_violations": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n_seeds": 1
+    },
+    "masked_bc.latency_ms_mean": {
+      "mean": 48.292185332005225,
+      "sd": 0.0,
+      "min": 48.292185332005225,
+      "max": 48.292185332005225,
+      "n_seeds": 1
+    },
+    "masked_bc.latency_ms_p95": {
+      "mean": 3.6109100095927715,
+      "sd": 0.0,
+      "min": 3.6109100095927715,
+      "max": 3.6109100095927715,
+      "n_seeds": 1
+    },
+    "masked_bc.n": {
+      "mean": 300.0,
+      "sd": 0.0,
+      "min": 300.0,
+      "max": 300.0,
+      "n_seeds": 1
+    },
+    "masked_bc.nll": {
+      "mean": 4.473773913347074,
+      "sd": 0.0,
+      "min": 4.473773913347074,
+      "max": 4.473773913347074,
+      "n_seeds": 1
+    },
+    "masked_bc.top1": {
+      "mean": 0.04666666666666667,
+      "sd": 0.0,
+      "min": 0.04666666666666667,
+      "max": 0.04666666666666667,
+      "n_seeds": 1
+    },
+    "masked_bc.top3": {
+      "mean": 0.09666666666666666,
+      "sd": 0.0,
+      "min": 0.09666666666666666,
+      "max": 0.09666666666666666,
+      "n_seeds": 1
+    },
+    "masked_bc.top5": {
+      "mean": 0.15333333333333332,
+      "sd": 0.0,
+      "min": 0.15333333333333332,
+      "max": 0.15333333333333332,
+      "n_seeds": 1
+    },
+    "uniform_legal.brier": {
+      "mean": 0.9913278781456529,
+      "sd": 0.0,
+      "min": 0.9913278781456529,
+      "max": 0.9913278781456529,
+      "n_seeds": 1
+    },
+    "uniform_legal.ece": {
+      "mean": 0.008672121854346928,
+      "sd": 0.0,
+      "min": 0.008672121854346928,
+      "max": 0.008672121854346928,
+      "n_seeds": 1
+    },
+    "uniform_legal.entropy": {
+      "mean": 4.749783480958613,
+      "sd": 0.0,
+      "min": 4.749783480958613,
+      "max": 4.749783480958613,
+      "n_seeds": 1
+    },
+    "uniform_legal.illegal_mask_violations": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n_seeds": 1
+    },
+    "uniform_legal.latency_ms_mean": {
+      "mean": 0.09109201064954202,
+      "sd": 0.0,
+      "min": 0.09109201064954202,
+      "max": 0.09109201064954202,
+      "n_seeds": 1
+    },
+    "uniform_legal.latency_ms_p95": {
+      "mean": 0.10939990170300007,
+      "sd": 0.0,
+      "min": 0.10939990170300007,
+      "max": 0.10939990170300007,
+      "n_seeds": 1
+    },
+    "uniform_legal.n": {
+      "mean": 300.0,
+      "sd": 0.0,
+      "min": 300.0,
+      "max": 300.0,
+      "n_seeds": 1
+    },
+    "uniform_legal.nll": {
+      "mean": 4.749783480958613,
+      "sd": 0.0,
+      "min": 4.749783480958613,
+      "max": 4.749783480958613,
+      "n_seeds": 1
+    },
+    "uniform_legal.top1": {
+      "mean": 0.0,
+      "sd": 0.0,
+      "min": 0.0,
+      "max": 0.0,
+      "n_seeds": 1
+    },
+    "uniform_legal.top3": {
+      "mean": 0.06,
+      "sd": 0.0,
+      "min": 0.06,
+      "max": 0.06,
+      "n_seeds": 1
+    },
+    "uniform_legal.top5": {
+      "mean": 0.06666666666666667,
+      "sd": 0.0,
+      "min": 0.06666666666666667,
+      "max": 0.06666666666666667,
+      "n_seeds": 1
+    }
+  },
+  "paired_comparisons": {
+    "42": {
+      "cluster_source": "series",
+      "n_clusters": 41,
+      "masked_bc": {
+        "top3": {
+          "vs": "uniform_legal",
+          "delta": 0.0369173748298569,
+          "ci": [
+            -0.0028620242940544122,
+            0.07605059594478532
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 41,
+          "sign_test": {
+            "positive": 16,
+            "negative": 7,
+            "ties": 18,
+            "p": 0.0931396484375,
+            "alternative": "two-sided"
+          }
+        },
+        "nll": {
+          "vs": "uniform_legal",
+          "delta": -0.3122330831151203,
+          "ci": [
+            -0.4303529468121623,
+            -0.1908997678308405
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 41,
+          "sign_test": {
+            "positive": 9,
+            "negative": 32,
+            "ties": 0,
+            "p": 0.000430857042374555,
+            "alternative": "two-sided"
+          }
+        },
+        "top3_wilson": {
+          "p": 0.09666666666666666,
+          "low": 0.06814985592393716,
+          "high": 0.13538251094090295,
+          "n": 300
+        }
+      },
+      "listnet_hero_id": {
+        "top3": {
+          "vs": "uniform_legal",
+          "delta": 0.05756461376977876,
+          "ci": [
+            0.01406165142445631,
+            0.09967474558758632
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 41,
+          "sign_test": {
+            "positive": 17,
+            "negative": 5,
+            "ties": 19,
+            "p": 0.01690053939819336,
+            "alternative": "two-sided"
+          }
+        },
+        "nll": {
+          "vs": "uniform_legal",
+          "delta": -0.011491440090466654,
+          "ci": [
+            -0.01485111643816388,
+            -0.008533787526378072
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 41,
+          "sign_test": {
+            "positive": 2,
+            "negative": 39,
+            "ties": 0,
+            "p": 7.839844329282641e-10,
+            "alternative": "two-sided"
+          }
+        },
+        "top3_wilson": {
+          "p": 0.11333333333333333,
+          "low": 0.082244014467736,
+          "high": 0.15420023806384625,
+          "n": 300
+        }
+      }
+    }
+  }
+}

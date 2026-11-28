@@ -1,0 +1,2301 @@
+{
+  "meta": {
+    "experiment": "D15 three-layer BP recommendation prototype",
+    "generated_by": "scripts/d15_three_layer_bp.py",
+    "seed": 2026,
+    "n_train_games": 887,
+    "n_test_games": 592,
+    "split_date": "2026-07-02",
+    "hero_universe": 115,
+    "task": "given visible ban/pick prefix, recommend next pick; evaluate agreement with coach",
+    "estimand": {
+      "name": "strict_snake_prefix_next_pick",
+      "target": "coach's next pick among legal heroes",
+      "visible_state": "all bans + own earlier picks + opponent picks before this snake slot",
+      "unit": "game x side x pick slot",
+      "opponent_visible_counts": {
+        "blue": [
+          0,
+          2,
+          2,
+          4,
+          4
+        ],
+        "red": [
+          1,
+          1,
+          3,
+          3,
+          5
+        ]
+      }
+    },
+    "caveats": [
+      "KPL games.parquet has no explicit per-hand order; list order assumed = BP order (D11 caveat).",
+      "D11/MAIN: ALL opponent picks visible at every own pick step (optimistic state); prefix_audit uses d14_features.strict_opp_visible and quantifies the inflation of a realistic visible prefix.",
+      "P0 correction: the old prefix builder used oppicks[:i+1] for both sides, mis-stating 5/10 pick slots per game (blue 3/5, red 2/5); its Top1 19.32%, Top3 37.92%, and +0.86pp delta are withdrawn and superseded by this rerun.",
+      "dapan_prior snapshot is 2026-11-05, AFTER the 7-10月 holdout window; disclosed as-post-hoc; rank stability vs 11-04 snapshot rho=0.973 (D10-01 ban is static).",
+      "official counter table captured 2026-11-18 (post-hoc); static game-mechanics knowledge; D3/D9 showed its direction is ~random vs real matchups.",
+      "hero universe built from all 2026 games (D11 parity); mild lookahead.",
+      "no win/elo/target_won/masterScore used in any layer; this is NOT a win predictor."
+    ],
+    "layer_weights": {
+      "pair": 0.05,
+      "lane": 0.03,
+      "counter": 0.1,
+      "note": "a-priori, not tuned on holdout; sensitivity reported"
+    }
+  },
+  "d11_reproduction": {
+    "d11_top1": 0.2019,
+    "our_top1": 0.2019,
+    "d11_top3": 0.3889,
+    "our_top3": 0.3889,
+    "n_decisions": 5920
+  },
+  "metrics_A": {
+    "baseline_pop": {
+      "top1": 0.0508,
+      "top3": 0.1649,
+      "top1_ci": [
+        0.0446,
+        0.0576
+      ],
+      "top3_ci": [
+        0.1534,
+        0.176
+      ],
+      "n_decisions": 5920
+    },
+    "clone_only": {
+      "top1": 0.2019,
+      "top3": 0.3889,
+      "top1_ci": [
+        0.1904,
+        0.2132
+      ],
+      "top3_ci": [
+        0.3735,
+        0.4037
+      ],
+      "n_decisions": 5920
+    },
+    "clone_plus_combo_lane": {
+      "top1": 0.1995,
+      "top3": 0.3882,
+      "top1_ci": [
+        0.1885,
+        0.2105
+      ],
+      "top3_ci": [
+        0.3733,
+        0.403
+      ],
+      "n_decisions": 5920
+    },
+    "clone_plus_counter": {
+      "top1": 0.1992,
+      "top3": 0.3829,
+      "top1_ci": [
+        0.1878,
+        0.2103
+      ],
+      "top3_ci": [
+        0.3682,
+        0.3976
+      ],
+      "n_decisions": 5920
+    }
+  },
+  "prefix_visibility_audit": {
+    "top1": 0.189,
+    "top3": 0.3696,
+    "top1_ci": [
+      0.178,
+      0.2002
+    ],
+    "top3_ci": [
+      0.3549,
+      0.3831
+    ],
+    "n_decisions": 5920,
+    "estimand": {
+      "name": "strict_snake_prefix_next_pick",
+      "target": "coach's next pick among legal heroes",
+      "visible_state": "all bans + own earlier picks + opponent picks before this snake slot",
+      "unit": "game x side x pick slot",
+      "opponent_visible_counts": {
+        "blue": [
+          0,
+          2,
+          2,
+          4,
+          4
+        ],
+        "red": [
+          1,
+          1,
+          3,
+          3,
+          5
+        ]
+      }
+    },
+    "supersedes": {
+      "top1": 0.1932,
+      "top3": 0.3792,
+      "clone_only_minus_prefix_top1_pp": 0.86,
+      "status": "withdrawn",
+      "reason": "old oppicks[:i+1] slice was not snake visibility"
+    },
+    "incorrect_slots_per_game": {
+      "blue": "3/5",
+      "red": "2/5",
+      "total": "5/10"
+    }
+  },
+  "paired_deltas": {
+    "clone_plus_combo_lane_minus_clone_only": {
+      "delta_top1": -0.0024,
+      "delta_top1_ci": [
+        -0.0057,
+        0.001
+      ],
+      "delta_top3": -0.0007,
+      "delta_top3_ci": [
+        -0.0046,
+        0.0034
+      ]
+    },
+    "clone_plus_counter_minus_clone_plus_combo_lane": {
+      "delta_top1": -0.0003,
+      "delta_top1_ci": [
+        -0.0025,
+        0.0019
+      ],
+      "delta_top3": -0.0052,
+      "delta_top3_ci": [
+        -0.0088,
+        -0.0017
+      ]
+    },
+    "clone_only_minus_baseline_pop": {
+      "delta_top1": 0.151,
+      "delta_top1_ci": [
+        0.1397,
+        0.1625
+      ],
+      "delta_top3": 0.224,
+      "delta_top3_ci": [
+        0.211,
+        0.2363
+      ]
+    },
+    "clone_only_minus_prefix_audit": {
+      "delta_top1": 0.0128,
+      "delta_top1_ci": [
+        0.0069,
+        0.0186
+      ],
+      "delta_top3": 0.0193,
+      "delta_top3_ci": [
+        0.013,
+        0.0252
+      ]
+    }
+  },
+  "counter_weight_sensitivity": {
+    "0.0": {
+      "top1": 0.1995,
+      "top3": 0.3882
+    },
+    "0.05": {
+      "top1": 0.1995,
+      "top3": 0.388
+    },
+    "0.1": {
+      "top1": 0.1992,
+      "top3": 0.3829
+    },
+    "0.2": {
+      "top1": 0.1905,
+      "top3": 0.3647
+    },
+    "0.4": {
+      "top1": 0.1532,
+      "top3": 0.2845
+    }
+  },
+  "metrics_B": {
+    "jaccard_vs_coach": {
+      "mean": 0.1648,
+      "ci": [
+        0.155,
+        0.1742
+      ],
+      "n": 1184,
+      "n_games": 592
+    },
+    "combo_coverage_rec": {
+      "mean": 0.7972,
+      "ci": [
+        0.7859,
+        0.8083
+      ],
+      "n": 1184,
+      "n_games": 592
+    },
+    "combo_coverage_coach": {
+      "mean": 0.3132,
+      "ci": [
+        0.3004,
+        0.326
+      ],
+      "n": 1184,
+      "n_games": 592
+    },
+    "combo_pair_overlap": {
+      "mean": 0.072,
+      "ci": [
+        0.064,
+        0.08
+      ],
+      "n": 1184,
+      "n_games": 592
+    },
+    "random_jaccard_baseline": {
+      "mean": 0.0285,
+      "ci": [
+        0.0283,
+        0.0286
+      ],
+      "n": 1184,
+      "n_games": 592
+    }
+  },
+  "metrics_C": {
+    "opp_lineup_countered_frac": {
+      "mean": 0.0939,
+      "ci": [
+        0.0858,
+        0.102
+      ],
+      "n": 1184,
+      "n_games": 592
+    },
+    "my_picks_countering_frac": {
+      "mean": 0.091,
+      "ci": [
+        0.0833,
+        0.099
+      ],
+      "n": 1184,
+      "n_games": 592
+    },
+    "random_counter_cov_baseline": {
+      "mean": 0.1223,
+      "ci": [
+        0.1206,
+        0.1242
+      ],
+      "n": 1184,
+      "n_games": 592
+    },
+    "analytic_chance_coverage": 0.1289,
+    "analytic_any_edge_chance": 0.4985,
+    "counter_table_edges_total": 531,
+    "counter_table_edges_in_universe": 357,
+    "counter_density_per_pair": 0.02723
+  },
+  "counter_preference_probe": {
+    "coach_pick_counters_frac": 0.0797,
+    "coach_pick_ci": [
+      0.0725,
+      0.0873
+    ],
+    "candidate_pool_counters_frac": 0.1191,
+    "candidate_pool_ci": [
+      0.117,
+      0.1212
+    ],
+    "note": "D8-03: official counter signal direction was reversed; coaches do NOT systematically pick counters (probe rate <= pool rate)"
+  },
+  "ban_layer": {
+    "dapan_only": {
+      "coverage_at10": 0.2533,
+      "ci": [
+        0.2459,
+        0.261
+      ],
+      "n_games": 592,
+      "chance_at10": 0.087
+    },
+    "kpl_only": {
+      "coverage_at10": 0.3953,
+      "ci": [
+        0.3867,
+        0.4038
+      ],
+      "n_games": 592,
+      "chance_at10": 0.087
+    },
+    "fusion_notier": {
+      "coverage_at10": 0.2828,
+      "ci": [
+        0.2742,
+        0.2912
+      ],
+      "n_games": 592,
+      "chance_at10": 0.087
+    },
+    "fusion": {
+      "coverage_at10": 0.2867,
+      "ci": [
+        0.2782,
+        0.2952
+      ],
+      "n_games": 592,
+      "chance_at10": 0.087
+    }
+  },
+  "ban_layer_audit": {
+    "dapan_prior_snapshot": "20261105",
+    "second_snapshot": "20261104",
+    "ban_rate_rank_rho": 0.9734,
+    "prior_ban_coverage": "37/115",
+    "tier_coverage": "37/115",
+    "combo_lib_pairs": 214,
+    "pair_min_n": 20
+  },
+  "holdout_examples": [
+    {
+      "game_idx": 59,
+      "date": "2026-07-10",
+      "stage": "cgs2",
+      "blue_team": "KSG",
+      "red_team": "北京WB",
+      "bans_blue": [
+        "鲁班大师",
+        "少司缘",
+        "大司命",
+        "夏侯惇",
+        "元流之子(坦克)"
+      ],
+      "bans_red": [
+        "海月",
+        "盾山",
+        "杨戬",
+        "狂铁",
+        "镜"
+      ],
+      "picks_blue": [
+        "敖隐",
+        "沈梦溪",
+        "张飞",
+        "白起",
+        "暃"
+      ],
+      "picks_red": [
+        "小乔",
+        "马超",
+        "后羿",
+        "影",
+        "庄周"
+      ],
+      "ban_top10": [
+        "少司缘",
+        "盾山",
+        "海月",
+        "敖隐",
+        "墨子",
+        "哪吒",
+        "赵云",
+        "司空震",
+        "钟馗",
+        "小乔"
+      ],
+      "ban_hits": [
+        "少司缘",
+        "盾山",
+        "海月"
+      ],
+      "steps": [
+        {
+          "side": "blue",
+          "step": 1,
+          "my_visible": [],
+          "top3_clone": [
+            "敖隐",
+            "苏烈",
+            "沈梦溪"
+          ],
+          "top3_plus": [
+            "敖隐",
+            "苏烈",
+            "沈梦溪"
+          ],
+          "top3_counter": [
+            "敖隐",
+            "苏烈",
+            "沈梦溪"
+          ],
+          "actual": "敖隐",
+          "hit_top1": true,
+          "hit_top3": true
+        },
+        {
+          "side": "blue",
+          "step": 2,
+          "my_visible": [
+            "敖隐"
+          ],
+          "top3_clone": [
+            "沈梦溪",
+            "苏烈",
+            "夏洛特"
+          ],
+          "top3_plus": [
+            "沈梦溪",
+            "苏烈",
+            "夏洛特"
+          ],
+          "top3_counter": [
+            "沈梦溪",
+            "夏洛特",
+            "苏烈"
+          ],
+          "actual": "沈梦溪",
+          "hit_top1": true,
+          "hit_top3": true
+        },
+        {
+          "side": "blue",
+          "step": 3,
+          "my_visible": [
+            "敖隐",
+            "沈梦溪"
+          ],
+          "top3_clone": [
+            "苏烈",
+            "张飞",
+            "夏洛特"
+          ],
+          "top3_plus": [
+            "苏烈",
+            "张飞",
+            "夏洛特"
+          ],
+          "top3_counter": [
+            "苏烈",
+            "张飞",
+            "夏洛特"
+          ],
+          "actual": "张飞",
+          "hit_top1": false,
+          "hit_top3": true
+        },
+        {
+          "side": "blue",
+          "step": 4,
+          "my_visible": [
+            "敖隐",
+            "沈梦溪",
+            "张飞"
+          ],
+          "top3_clone": [
+            "夏洛特",
+            "曹操",
+            "司空震"
+          ],
+          "top3_plus": [
+            "夏洛特",
+            "曹操",
+            "司空震"
+          ],
+          "top3_counter": [
+            "夏洛特",
+            "司空震",
+            "曹操"
+          ],
+          "actual": "白起",
+          "hit_top1": false,
+          "hit_top3": false
+        },
+        {
+          "side": "blue",
+          "step": 5,
+          "my_visible": [
+            "敖隐",
+            "沈梦溪",
+            "张飞",
+            "白起"
+          ],
+          "top3_clone": [
+            "橘右京",
+            "宫本武藏",
+            "裴擒虎"
+          ],
+          "top3_plus": [
+            "橘右京",
+            "宫本武藏",
+            "裴擒虎"
+          ],
+          "top3_counter": [
+            "宫本武藏",
+            "橘右京",
+            "赵云"
+          ],
+          "actual": "暃",
+          "hit_top1": false,
+          "hit_top3": false
+        },
+        {
+          "side": "red",
+          "step": 1,
+          "my_visible": [],
+          "top3_clone": [
+            "苏烈",
+            "戈娅",
+            "蚩奼"
+          ],
+          "top3_plus": [
+            "苏烈",
+            "戈娅",
+            "蚩奼"
+          ],
+          "top3_counter": [
+            "苏烈",
+            "戈娅",
+            "蚩奼"
+          ],
+          "actual": "小乔",
+          "hit_top1": false,
+          "hit_top3": false
+        },
+        {
+          "side": "red",
+          "step": 2,
+          "my_visible": [
+            "小乔"
+          ],
+          "top3_clone": [
+            "钟馗",
+            "蚩奼",
+            "苏烈"
+          ],
+          "top3_plus": [
+            "钟馗",
+            "蚩奼",
+            "戈娅"
+          ],
+          "top3_counter": [
+            "钟馗",
+            "蚩奼",
+            "戈娅"
+          ],
+          "actual": "马超",
+          "hit_top1": false,
+          "hit_top3": false
+        },
+        {
+          "side": "red",
+          "step": 3,
+          "my_visible": [
+            "小乔",
+            "马超"
+          ],
+          "top3_clone": [
+            "戈娅",
+            "蚩奼",
+            "钟馗"
+          ],
+          "top3_plus": [
+            "戈娅",
+            "蚩奼",
+            "钟馗"
+          ],
+          "top3_counter": [
+            "戈娅",
+            "蚩奼",
+            "钟馗"
+          ],
+          "actual": "后羿",
+          "hit_top1": false,
+          "hit_top3": false
+        },
+        {
+          "side": "red",
+          "step": 4,
+          "my_visible": [
+            "小乔",
+            "马超",
+            "后羿"
+          ],
+          "top3_clone": [
+            "橘右京",
+            "蚩奼",
+            "铠"
+          ],
+          "top3_plus": [
+            "橘右京",
+            "蚩奼",
+            "钟馗"
+          ],
+          "top3_counter": [
+            "橘右京",
+            "蚩奼",
+            "庄周"
+          ],
+          "actual": "影",
+          "hit_top1": false,
+          "hit_top3": false
+        },
+        {
+          "side": "red",
+          "step": 5,
+          "my_visible": [
+            "小乔",
+            "马超",
+            "后羿",
+            "影"
+          ],
+          "top3_clone": [
+            "铠",
+            "朵莉亚",
+            "橘右京"
+          ],
+          "top3_plus": [
+            "铠",
+            "蚩奼",
+            "钟馗"
+          ],
+          "top3_counter": [
+            "铠",
+            "庄周",
+            "蚩奼"
+          ],
+          "actual": "庄周",
+          "hit_top1": false,
+          "hit_top3": true
+        }
+      ],
+      "recs": {
+        "blue": {
+          "recommended": [
+            "敖隐",
+            "沈梦溪",
+            "苏烈",
+            "夏洛特",
+            "哪吒"
+          ],
+          "actual": [
+            "敖隐",
+            "沈梦溪",
+            "张飞",
+            "白起",
+            "暃"
+          ],
+          "opponent": [
+            "小乔",
+            "马超",
+            "后羿",
+            "影",
+            "庄周"
+          ],
+          "jaccard": 0.25,
+          "pair_cov_rec": 0.6,
+          "counter_cov_opp": 0.2
+        },
+        "red": {
+          "recommended": [
+            "苏烈",
+            "蚩奼",
+            "小乔",
+            "夏洛特",
+            "橘右京"
+          ],
+          "actual": [
+            "小乔",
+            "马超",
+            "后羿",
+            "影",
+            "庄周"
+          ],
+          "opponent": [
+            "敖隐",
+            "沈梦溪",
+            "张飞",
+            "白起",
+            "暃"
+          ],
+          "jaccard": 0.1111111111111111,
+          "pair_cov_rec": 1.0,
+          "counter_cov_opp": 0.0
+        }
+      }
+    },
+    {
+      "game_idx": 177,
+      "date": "2026-07-23",
+      "stage": "cgs2",
+      "blue_team": "SYG",
+      "red_team": "上海EDG.M",
+      "bans_blue": [
+        "海月",
+        "盾山",
+        "心魔六耳",
+        "武则天",
+        "小乔"
+      ],
+      "bans_red": [
+        "鲁班大师",
+        "张良",
+        "裴擒虎",
+        "大司命",
+        "橘右京"
+      ],
+      "picks_blue": [
+        "少司缘",
+        "关羽",
+        "戈娅",
+        "嫦娥",
+        "云缨"
+      ],
+      "picks_red": [
+        "苏烈",
+        "苍",
+        "哪吒",
+        "安琪拉",
+        "司空震"
+      ],
+      "ban_top10": [
+        "少司缘",
+        "盾山",
+        "海月",
+        "敖隐",
+        "墨子",
+        "哪吒",
+        "赵云",
+        "司空震",
+        "钟馗",
+        "小乔"
+      ],
+      "ban_hits": [
+        "盾山",
+        "海月",
+        "小乔"
+      ],
+      "steps": [
+        {
+          "side": "blue",
+          "step": 1,
+          "my_visible": [],
+          "top3_clone": [
+            "敖隐",
+            "沈梦溪",
+            "少司缘"
+          ],
+          "top3_plus": [
+            "敖隐",
+            "沈梦溪",
+            "少司缘"
+          ],
+          "top3_counter": [
+            "敖隐",
+            "沈梦溪",
+            "少司缘"
+          ],
+          "actual": "少司缘",
+          "hit_top1": false,
+          "hit_top3": true
+        },
+        {
+          "side": "blue",
+          "step": 2,
+          "my_visible": [
+            "少司缘"
+          ],
+          "top3_clone": [
+            "戈娅",
+            "公孙离",
+            "狂铁"
+          ],
+          "top3_plus": [
+            "戈娅",
+            "公孙离",
+            "狂铁"
+          ],
+          "top3_counter": [
+            "戈娅",
+            "公孙离",
+            "狂铁"
+          ],
+          "actual": "关羽",
+          "hit_top1": false,
+          "hit_top3": false
+        },
+        {
+          "side": "blue",
+          "step": 3,
+          "my_visible": [
+            "少司缘",
+            "关羽"
+          ],
+          "top3_clone": [
+            "戈娅",
+            "敖隐",
+            "沈梦溪"
+          ],
+          "top3_plus": [
+            "戈娅",
+            "敖隐",
+            "沈梦溪"
+          ],
+          "top3_counter": [
+            "戈娅",
+            "公孙离",
+            "敖隐"
+          ],
+          "actual": "戈娅",
+          "hit_top1": true,
+          "hit_top3": true
+        },
+        {
+          "side": "blue",
+          "step": 4,
+          "my_visible": [
+            "少司缘",
+            "关羽",
+            "戈娅"
+          ],
+          "top3_clone": [
+            "沈梦溪",
+            "夏侯惇",
+            "云缨"
+          ],
+          "top3_plus": [
+            "沈梦溪",
+            "夏侯惇",
+            "云缨"
+          ],
+          "top3_counter": [
+            "沈梦溪",
+            "不知火舞",
+            "夏侯惇"
+          ],
+          "actual": "嫦娥",
+          "hit_top1": false,
+          "hit_top3": false
+        },
+        {
+          "side": "blue",
+          "step": 5,
+          "my_visible": [
+            "少司缘",
+            "关羽",
+            "戈娅",
+            "嫦娥"
+          ],
+          "top3_clone": [
+            "夏侯惇",
+            "云缨",
+            "铠"
+          ],
+          "top3_plus": [
+            "夏侯惇",
+            "云缨",
+            "铠"
+          ],
+          "top3_counter": [
+            "夏侯惇",
+            "云缨",
+            "铠"
+          ],
+          "actual": "云缨",
+          "hit_top1": false,
+          "hit_top3": true
+        },
+        {
+          "side": "red",
+          "step": 1,
+          "my_visible": [],
+          "top3_clone": [
+            "苏烈",
+            "沈梦溪",
+            "敖隐"
+          ],
+          "top3_plus": [
+            "苏烈",
+            "沈梦溪",
+            "敖隐"
+          ],
+          "top3_counter": [
+            "苏烈",
+            "沈梦溪",
+            "敖隐"
+          ],
+          "actual": "苏烈",
+          "hit_top1": true,
+          "hit_top3": true
+        },
+        {
+          "side": "red",
+          "step": 2,
+          "my_visible": [
+            "苏烈"
+          ],
+          "top3_clone": [
+            "沈梦溪",
+            "蚩奼",
+            "苍"
+          ],
+          "top3_plus": [
+            "沈梦溪",
+            "蚩奼",
+            "狂铁"
+          ],
+          "top3_counter": [
+            "沈梦溪",
+            "蚩奼",
+            "敖隐"
+          ],
+          "actual": "苍",
+          "hit_top1": false,
+          "hit_top3": false
+        },
+        {
+          "side": "red",
+          "step": 3,
+          "my_visible": [
+            "苏烈",
+            "苍"
+          ],
+          "top3_clone": [
+            "沈梦溪",
+            "狂铁",
+            "阿古朵"
+          ],
+          "top3_plus": [
+            "沈梦溪",
+            "狂铁",
+            "阿古朵"
+          ],
+          "top3_counter": [
+            "沈梦溪",
+            "狂铁",
+            "阿古朵"
+          ],
+          "actual": "哪吒",
+          "hit_top1": false,
+          "hit_top3": false
+        },
+        {
+          "side": "red",
+          "step": 4,
+          "my_visible": [
+            "苏烈",
+            "苍",
+            "哪吒"
+          ],
+          "top3_clone": [
+            "狂铁",
+            "夏洛特",
+            "曹操"
+          ],
+          "top3_plus": [
+            "狂铁",
+            "沈梦溪",
+            "夏洛特"
+          ],
+          "top3_counter": [
+            "狂铁",
+            "沈梦溪",
+            "夏洛特"
+          ],
+          "actual": "安琪拉",
+          "hit_top1": false,
+          "hit_top3": false
+        },
+        {
+          "side": "red",
+          "step": 5,
+          "my_visible": [
+            "苏烈",
+            "苍",
+            "哪吒",
+            "安琪拉"
+          ],
+          "top3_clone": [
+            "狂铁",
+            "司空震",
+            "夏洛特"
+          ],
+          "top3_plus": [
+            "狂铁",
+            "司空震",
+            "夏洛特"
+          ],
+          "top3_counter": [
+            "狂铁",
+            "司空震",
+            "夏洛特"
+          ],
+          "actual": "司空震",
+          "hit_top1": false,
+          "hit_top3": true
+        }
+      ],
+      "recs": {
+        "blue": {
+          "recommended": [
+            "敖隐",
+            "沈梦溪",
+            "张飞",
+            "夏洛特",
+            "宫本武藏"
+          ],
+          "actual": [
+            "少司缘",
+            "关羽",
+            "戈娅",
+            "嫦娥",
+            "云缨"
+          ],
+          "opponent": [
+            "苏烈",
+            "苍",
+            "哪吒",
+            "安琪拉",
+            "司空震"
+          ],
+          "jaccard": 0.0,
+          "pair_cov_rec": 0.6,
+          "counter_cov_opp": 0.0
+        },
+        "red": {
+          "recommended": [
+            "苏烈",
+            "沈梦溪",
+            "蚩奼",
+            "夏洛特",
+            "阿古朵"
+          ],
+          "actual": [
+            "苏烈",
+            "苍",
+            "哪吒",
+            "安琪拉",
+            "司空震"
+          ],
+          "opponent": [
+            "少司缘",
+            "关羽",
+            "戈娅",
+            "嫦娥",
+            "云缨"
+          ],
+          "jaccard": 0.1111111111111111,
+          "pair_cov_rec": 1.0,
+          "counter_cov_opp": 0.0
+        }
+      }
+    },
+    {
+      "game_idx": 296,
+      "date": "2026-08-15",
+      "stage": "cgs3",
+      "blue_team": "北京JDG",
+      "red_team": "广州TTG",
+      "bans_blue": [
+        "鲁班大师",
+        "盾山",
+        "少司缘",
+        "墨子",
+        "大禹"
+      ],
+      "bans_red": [
+        "苏烈",
+        "张飞",
+        "沈梦溪",
+        "蚩奼",
+        "安琪拉"
+      ],
+      "picks_blue": [
+        "裴擒虎",
+        "项羽",
+        "赵怀真",
+        "苍",
+        "女娲"
+      ],
+      "picks_red": [
+        "关羽",
+        "海月",
+        "阿古朵",
+        "廉颇",
+        "艾琳"
+      ],
+      "ban_top10": [
+        "少司缘",
+        "盾山",
+        "海月",
+        "敖隐",
+        "墨子",
+        "哪吒",
+        "赵云",
+        "司空震",
+        "钟馗",
+        "小乔"
+      ],
+      "ban_hits": [
+        "少司缘",
+        "盾山",
+        "墨子"
+      ],
+      "steps": [
+        {
+          "side": "blue",
+          "step": 1,
+          "my_visible": [],
+          "top3_clone": [
+            "戈娅",
+            "敖隐",
+            "狂铁"
+          ],
+          "top3_plus": [
+            "戈娅",
+            "敖隐",
+            "狂铁"
+          ],
+          "top3_counter": [
+            "敖隐",
+            "戈娅",
+            "狂铁"
+          ],
+          "actual": "裴擒虎",
+          "hit_top1": false,
+          "hit_top3": false
+        },
+        {
+          "side": "blue",
+          "step": 2,
+          "my_visible": [
+            "裴擒虎"
+          ],
+          "top3_clone": [
+            "敖隐",
+            "狂铁",
+            "戈娅"
+          ],
+          "top3_plus": [
+            "敖隐",
+            "狂铁",
+            "戈娅"
+          ],
+          "top3_counter": [
+            "敖隐",
+            "狂铁",
+            "伽罗"
+          ],
+          "actual": "项羽",
+          "hit_top1": false,
+          "hit_top3": false
+        },
+        {
+          "side": "blue",
+          "step": 3,
+          "my_visible": [
+            "裴擒虎",
+            "项羽"
+          ],
+          "top3_clone": [
+            "敖隐",
+            "戈娅",
+            "女娲"
+          ],
+          "top3_plus": [
+            "敖隐",
+            "戈娅",
+            "女娲"
+          ],
+          "top3_counter": [
+            "敖隐",
+            "伽罗",
+            "不知火舞"
+          ],
+          "actual": "赵怀真",
+          "hit_top1": false,
+          "hit_top3": false
+        },
+        {
+          "side": "blue",
+          "step": 4,
+          "my_visible": [
+            "裴擒虎",
+            "项羽",
+            "赵怀真"
+          ],
+          "top3_clone": [
+            "小乔",
+            "武则天",
+            "女娲"
+          ],
+          "top3_plus": [
+            "小乔",
+            "武则天",
+            "女娲"
+          ],
+          "top3_counter": [
+            "小乔",
+            "武则天",
+            "不知火舞"
+          ],
+          "actual": "苍",
+          "hit_top1": false,
+          "hit_top3": false
+        },
+        {
+          "side": "blue",
+          "step": 5,
+          "my_visible": [
+            "裴擒虎",
+            "项羽",
+            "赵怀真",
+            "苍"
+          ],
+          "top3_clone": [
+            "元流之子(刺客)",
+            "小乔",
+            "嫦娥"
+          ],
+          "top3_plus": [
+            "元流之子(刺客)",
+            "小乔",
+            "武则天"
+          ],
+          "top3_counter": [
+            "元流之子(刺客)",
+            "小乔",
+            "武则天"
+          ],
+          "actual": "女娲",
+          "hit_top1": false,
+          "hit_top3": false
+        },
+        {
+          "side": "red",
+          "step": 1,
+          "my_visible": [],
+          "top3_clone": [
+            "敖隐",
+            "戈娅",
+            "狂铁"
+          ],
+          "top3_plus": [
+            "敖隐",
+            "戈娅",
+            "狂铁"
+          ],
+          "top3_counter": [
+            "敖隐",
+            "戈娅",
+            "狂铁"
+          ],
+          "actual": "关羽",
+          "hit_top1": false,
+          "hit_top3": false
+        },
+        {
+          "side": "red",
+          "step": 2,
+          "my_visible": [
+            "关羽"
+          ],
+          "top3_clone": [
+            "敖隐",
+            "戈娅",
+            "海月"
+          ],
+          "top3_plus": [
+            "敖隐",
+            "戈娅",
+            "海月"
+          ],
+          "top3_counter": [
+            "敖隐",
+            "戈娅",
+            "海月"
+          ],
+          "actual": "海月",
+          "hit_top1": false,
+          "hit_top3": true
+        },
+        {
+          "side": "red",
+          "step": 3,
+          "my_visible": [
+            "关羽",
+            "海月"
+          ],
+          "top3_clone": [
+            "敖隐",
+            "大司命",
+            "戈娅"
+          ],
+          "top3_plus": [
+            "敖隐",
+            "大司命",
+            "戈娅"
+          ],
+          "top3_counter": [
+            "敖隐",
+            "大司命",
+            "戈娅"
+          ],
+          "actual": "阿古朵",
+          "hit_top1": false,
+          "hit_top3": false
+        },
+        {
+          "side": "red",
+          "step": 4,
+          "my_visible": [
+            "关羽",
+            "海月",
+            "阿古朵"
+          ],
+          "top3_clone": [
+            "孙权",
+            "敖隐",
+            "艾琳"
+          ],
+          "top3_plus": [
+            "敖隐",
+            "孙权",
+            "艾琳"
+          ],
+          "top3_counter": [
+            "敖隐",
+            "伽罗",
+            "孙权"
+          ],
+          "actual": "廉颇",
+          "hit_top1": false,
+          "hit_top3": false
+        },
+        {
+          "side": "red",
+          "step": 5,
+          "my_visible": [
+            "关羽",
+            "海月",
+            "阿古朵",
+            "廉颇"
+          ],
+          "top3_clone": [
+            "庄周",
+            "太乙真人",
+            "敖隐"
+          ],
+          "top3_plus": [
+            "庄周",
+            "太乙真人",
+            "空空儿"
+          ],
+          "top3_counter": [
+            "庄周",
+            "太乙真人",
+            "孙膑"
+          ],
+          "actual": "艾琳",
+          "hit_top1": false,
+          "hit_top3": false
+        }
+      ],
+      "recs": {
+        "blue": {
+          "recommended": [
+            "敖隐",
+            "狂铁",
+            "小乔",
+            "杨戬",
+            "朵莉亚"
+          ],
+          "actual": [
+            "裴擒虎",
+            "项羽",
+            "赵怀真",
+            "苍",
+            "女娲"
+          ],
+          "opponent": [
+            "关羽",
+            "海月",
+            "阿古朵",
+            "廉颇",
+            "艾琳"
+          ],
+          "jaccard": 0.0,
+          "pair_cov_rec": 0.6,
+          "counter_cov_opp": 0.2
+        },
+        "red": {
+          "recommended": [
+            "敖隐",
+            "狂铁",
+            "小乔",
+            "大司命",
+            "钟馗"
+          ],
+          "actual": [
+            "关羽",
+            "海月",
+            "阿古朵",
+            "廉颇",
+            "艾琳"
+          ],
+          "opponent": [
+            "裴擒虎",
+            "项羽",
+            "赵怀真",
+            "苍",
+            "女娲"
+          ],
+          "jaccard": 0.0,
+          "pair_cov_rec": 0.6,
+          "counter_cov_opp": 0.0
+        }
+      }
+    },
+    {
+      "game_idx": 414,
+      "date": "2026-09-05",
+      "stage": "jhs",
+      "blue_team": "广州TTG",
+      "red_team": "长沙TES.A",
+      "bans_blue": [
+        "鲁班大师",
+        "镜",
+        "元流之子(坦克)",
+        "铠",
+        "女娲"
+      ],
+      "bans_red": [
+        "盾山",
+        "海月",
+        "空空儿",
+        "小乔",
+        "张良"
+      ],
+      "picks_blue": [
+        "赵云",
+        "狂铁",
+        "卢雅那",
+        "太乙真人",
+        "海诺"
+      ],
+      "picks_red": [
+        "少司缘",
+        "戈娅",
+        "关羽",
+        "云缨",
+        "武则天"
+      ],
+      "ban_top10": [
+        "少司缘",
+        "盾山",
+        "海月",
+        "敖隐",
+        "墨子",
+        "哪吒",
+        "赵云",
+        "司空震",
+        "钟馗",
+        "小乔"
+      ],
+      "ban_hits": [
+        "盾山",
+        "海月",
+        "小乔"
+      ],
+      "steps": [
+        {
+          "side": "blue",
+          "step": 1,
+          "my_visible": [],
+          "top3_clone": [
+            "苏烈",
+            "沈梦溪",
+            "敖隐"
+          ],
+          "top3_plus": [
+            "苏烈",
+            "沈梦溪",
+            "敖隐"
+          ],
+          "top3_counter": [
+            "苏烈",
+            "沈梦溪",
+            "敖隐"
+          ],
+          "actual": "赵云",
+          "hit_top1": false,
+          "hit_top3": false
+        },
+        {
+          "side": "blue",
+          "step": 2,
+          "my_visible": [
+            "赵云"
+          ],
+          "top3_clone": [
+            "狂铁",
+            "沈梦溪",
+            "苏烈"
+          ],
+          "top3_plus": [
+            "狂铁",
+            "沈梦溪",
+            "苏烈"
+          ],
+          "top3_counter": [
+            "敖隐",
+            "狂铁",
+            "不知火舞"
+          ],
+          "actual": "狂铁",
+          "hit_top1": false,
+          "hit_top3": true
+        },
+        {
+          "side": "blue",
+          "step": 3,
+          "my_visible": [
+            "赵云",
+            "狂铁"
+          ],
+          "top3_clone": [
+            "沈梦溪",
+            "敖隐",
+            "苏烈"
+          ],
+          "top3_plus": [
+            "沈梦溪",
+            "敖隐",
+            "苏烈"
+          ],
+          "top3_counter": [
+            "敖隐",
+            "沈梦溪",
+            "苏烈"
+          ],
+          "actual": "卢雅那",
+          "hit_top1": false,
+          "hit_top3": false
+        },
+        {
+          "side": "blue",
+          "step": 4,
+          "my_visible": [
+            "赵云",
+            "狂铁",
+            "卢雅那"
+          ],
+          "top3_clone": [
+            "沈梦溪",
+            "安琪拉",
+            "张飞"
+          ],
+          "top3_plus": [
+            "沈梦溪",
+            "安琪拉",
+            "张飞"
+          ],
+          "top3_counter": [
+            "不知火舞",
+            "沈梦溪",
+            "安琪拉"
+          ],
+          "actual": "太乙真人",
+          "hit_top1": false,
+          "hit_top3": false
+        },
+        {
+          "side": "blue",
+          "step": 5,
+          "my_visible": [
+            "赵云",
+            "狂铁",
+            "卢雅那",
+            "太乙真人"
+          ],
+          "top3_clone": [
+            "西施",
+            "安琪拉",
+            "沈梦溪"
+          ],
+          "top3_plus": [
+            "西施",
+            "安琪拉",
+            "沈梦溪"
+          ],
+          "top3_counter": [
+            "西施",
+            "不知火舞",
+            "安琪拉"
+          ],
+          "actual": "海诺",
+          "hit_top1": false,
+          "hit_top3": false
+        },
+        {
+          "side": "red",
+          "step": 1,
+          "my_visible": [],
+          "top3_clone": [
+            "敖隐",
+            "苏烈",
+            "沈梦溪"
+          ],
+          "top3_plus": [
+            "敖隐",
+            "苏烈",
+            "沈梦溪"
+          ],
+          "top3_counter": [
+            "敖隐",
+            "苏烈",
+            "沈梦溪"
+          ],
+          "actual": "少司缘",
+          "hit_top1": false,
+          "hit_top3": false
+        },
+        {
+          "side": "red",
+          "step": 2,
+          "my_visible": [
+            "少司缘"
+          ],
+          "top3_clone": [
+            "戈娅",
+            "苍",
+            "公孙离"
+          ],
+          "top3_plus": [
+            "戈娅",
+            "苍",
+            "公孙离"
+          ],
+          "top3_counter": [
+            "戈娅",
+            "苍",
+            "公孙离"
+          ],
+          "actual": "戈娅",
+          "hit_top1": true,
+          "hit_top3": true
+        },
+        {
+          "side": "red",
+          "step": 3,
+          "my_visible": [
+            "少司缘",
+            "戈娅"
+          ],
+          "top3_clone": [
+            "大司命",
+            "沈梦溪",
+            "关羽"
+          ],
+          "top3_plus": [
+            "大司命",
+            "沈梦溪",
+            "关羽"
+          ],
+          "top3_counter": [
+            "大司命",
+            "沈梦溪",
+            "关羽"
+          ],
+          "actual": "关羽",
+          "hit_top1": false,
+          "hit_top3": true
+        },
+        {
+          "side": "red",
+          "step": 4,
+          "my_visible": [
+            "少司缘",
+            "戈娅",
+            "关羽"
+          ],
+          "top3_clone": [
+            "大司命",
+            "沈梦溪",
+            "武则天"
+          ],
+          "top3_plus": [
+            "大司命",
+            "沈梦溪",
+            "武则天"
+          ],
+          "top3_counter": [
+            "大司命",
+            "沈梦溪",
+            "武则天"
+          ],
+          "actual": "云缨",
+          "hit_top1": false,
+          "hit_top3": false
+        },
+        {
+          "side": "red",
+          "step": 5,
+          "my_visible": [
+            "少司缘",
+            "戈娅",
+            "关羽",
+            "云缨"
+          ],
+          "top3_clone": [
+            "武则天",
+            "嬴政",
+            "安琪拉"
+          ],
+          "top3_plus": [
+            "武则天",
+            "嬴政",
+            "安琪拉"
+          ],
+          "top3_counter": [
+            "武则天",
+            "嬴政",
+            "安琪拉"
+          ],
+          "actual": "武则天",
+          "hit_top1": true,
+          "hit_top3": true
+        }
+      ],
+      "recs": {
+        "blue": {
+          "recommended": [
+            "苏烈",
+            "沈梦溪",
+            "蚩奼",
+            "夏洛特",
+            "阿古朵"
+          ],
+          "actual": [
+            "赵云",
+            "狂铁",
+            "卢雅那",
+            "太乙真人",
+            "海诺"
+          ],
+          "opponent": [
+            "少司缘",
+            "戈娅",
+            "关羽",
+            "云缨",
+            "武则天"
+          ],
+          "jaccard": 0.0,
+          "pair_cov_rec": 1.0,
+          "counter_cov_opp": 0.0
+        },
+        "red": {
+          "recommended": [
+            "敖隐",
+            "沈梦溪",
+            "张飞",
+            "夏洛特",
+            "大司命"
+          ],
+          "actual": [
+            "少司缘",
+            "戈娅",
+            "关羽",
+            "云缨",
+            "武则天"
+          ],
+          "opponent": [
+            "赵云",
+            "狂铁",
+            "卢雅那",
+            "太乙真人",
+            "海诺"
+          ],
+          "jaccard": 0.0,
+          "pair_cov_rec": 1.0,
+          "counter_cov_opp": 0.0
+        }
+      }
+    },
+    {
+      "game_idx": 532,
+      "date": "2026-10-14",
+      "stage": "lts",
+      "blue_team": "北京JDG",
+      "red_team": "济南RW侠",
+      "bans_blue": [
+        "钟馗",
+        "阿古朵",
+        "司空震",
+        "哪吒",
+        "曹操"
+      ],
+      "bans_red": [
+        "盾山",
+        "关羽",
+        "沈梦溪",
+        "女娲",
+        "老夫子"
+      ],
+      "picks_blue": [
+        "鲁班大师",
+        "戈娅",
+        "铠",
+        "海诺",
+        "影"
+      ],
+      "picks_red": [
+        "狄仁杰",
+        "元流之子(辅助)",
+        "不知火舞",
+        "马超",
+        "梦奇"
+      ],
+      "ban_top10": [
+        "少司缘",
+        "盾山",
+        "海月",
+        "敖隐",
+        "墨子",
+        "哪吒",
+        "赵云",
+        "司空震",
+        "钟馗",
+        "小乔"
+      ],
+      "ban_hits": [
+        "盾山",
+        "哪吒",
+        "司空震",
+        "钟馗"
+      ],
+      "steps": [
+        {
+          "side": "blue",
+          "step": 1,
+          "my_visible": [],
+          "top3_clone": [
+            "鲁班大师",
+            "敖隐",
+            "苏烈"
+          ],
+          "top3_plus": [
+            "鲁班大师",
+            "敖隐",
+            "苏烈"
+          ],
+          "top3_counter": [
+            "鲁班大师",
+            "敖隐",
+            "苏烈"
+          ],
+          "actual": "鲁班大师",
+          "hit_top1": true,
+          "hit_top3": true
+        },
+        {
+          "side": "blue",
+          "step": 2,
+          "my_visible": [
+            "鲁班大师"
+          ],
+          "top3_clone": [
+            "元流之子(坦克)",
+            "蚩奼",
+            "狂铁"
+          ],
+          "top3_plus": [
+            "元流之子(坦克)",
+            "狂铁",
+            "杨戬"
+          ],
+          "top3_counter": [
+            "元流之子(坦克)",
+            "狂铁",
+            "杨戬"
+          ],
+          "actual": "戈娅",
+          "hit_top1": false,
+          "hit_top3": false
+        },
+        {
+          "side": "blue",
+          "step": 3,
+          "my_visible": [
+            "鲁班大师",
+            "戈娅"
+          ],
+          "top3_clone": [
+            "元流之子(坦克)",
+            "狂铁",
+            "小乔"
+          ],
+          "top3_plus": [
+            "元流之子(坦克)",
+            "狂铁",
+            "小乔"
+          ],
+          "top3_counter": [
+            "元流之子(坦克)",
+            "狂铁",
+            "小乔"
+          ],
+          "actual": "铠",
+          "hit_top1": false,
+          "hit_top3": false
+        },
+        {
+          "side": "blue",
+          "step": 4,
+          "my_visible": [
+            "鲁班大师",
+            "戈娅",
+            "铠"
+          ],
+          "top3_clone": [
+            "狂铁",
+            "夏洛特",
+            "武则天"
+          ],
+          "top3_plus": [
+            "狂铁",
+            "夏洛特",
+            "小乔"
+          ],
+          "top3_counter": [
+            "狂铁",
+            "夏洛特",
+            "小乔"
+          ],
+          "actual": "海诺",
+          "hit_top1": false,
+          "hit_top3": false
+        },
+        {
+          "side": "blue",
+          "step": 5,
+          "my_visible": [
+            "鲁班大师",
+            "戈娅",
+            "铠",
+            "海诺"
+          ],
+          "top3_clone": [
+            "狂铁",
+            "影",
+            "夏洛特"
+          ],
+          "top3_plus": [
+            "狂铁",
+            "影",
+            "夏洛特"
+          ],
+          "top3_counter": [
+            "狂铁",
+            "影",
+            "夏洛特"
+          ],
+          "actual": "影",
+          "hit_top1": false,
+          "hit_top3": true
+        },
+        {
+          "side": "red",
+          "step": 1,
+          "my_visible": [],
+          "top3_clone": [
+            "苏烈",
+            "少司缘",
+            "敖隐"
+          ],
+          "top3_plus": [
+            "苏烈",
+            "少司缘",
+            "敖隐"
+          ],
+          "top3_counter": [
+            "苏烈",
+            "敖隐",
+            "少司缘"
+          ],
+          "actual": "狄仁杰",
+          "hit_top1": false,
+          "hit_top3": false
+        },
+        {
+          "side": "red",
+          "step": 2,
+          "my_visible": [
+            "狄仁杰"
+          ],
+          "top3_clone": [
+            "元流之子(辅助)",
+            "张飞",
+            "狂铁"
+          ],
+          "top3_plus": [
+            "元流之子(辅助)",
+            "张飞",
+            "狂铁"
+          ],
+          "top3_counter": [
+            "元流之子(辅助)",
+            "张飞",
+            "貂蝉"
+          ],
+          "actual": "元流之子(辅助)",
+          "hit_top1": true,
+          "hit_top3": true
+        },
+        {
+          "side": "red",
+          "step": 3,
+          "my_visible": [
+            "狄仁杰",
+            "元流之子(辅助)"
+          ],
+          "top3_clone": [
+            "海月",
+            "不知火舞",
+            "大司命"
+          ],
+          "top3_plus": [
+            "海月",
+            "不知火舞",
+            "大司命"
+          ],
+          "top3_counter": [
+            "海月",
+            "不知火舞",
+            "大司命"
+          ],
+          "actual": "不知火舞",
+          "hit_top1": false,
+          "hit_top3": true
+        },
+        {
+          "side": "red",
+          "step": 4,
+          "my_visible": [
+            "狄仁杰",
+            "元流之子(辅助)",
+            "不知火舞"
+          ],
+          "top3_clone": [
+            "夏洛特",
+            "大司命",
+            "狂铁"
+          ],
+          "top3_plus": [
+            "夏洛特",
+            "大司命",
+            "狂铁"
+          ],
+          "top3_counter": [
+            "夏洛特",
+            "大司命",
+            "狂铁"
+          ],
+          "actual": "马超",
+          "hit_top1": false,
+          "hit_top3": false
+        },
+        {
+          "side": "red",
+          "step": 5,
+          "my_visible": [
+            "狄仁杰",
+            "元流之子(辅助)",
+            "不知火舞",
+            "马超"
+          ],
+          "top3_clone": [
+            "云缨",
+            "大司命",
+            "夏侯惇"
+          ],
+          "top3_plus": [
+            "云缨",
+            "大司命",
+            "夏侯惇"
+          ],
+          "top3_counter": [
+            "云缨",
+            "大司命",
+            "夏侯惇"
+          ],
+          "actual": "梦奇",
+          "hit_top1": false,
+          "hit_top3": false
+        }
+      ],
+      "recs": {
+        "blue": {
+          "recommended": [
+            "鲁班大师",
+            "元流之子(坦克)",
+            "蚩奼",
+            "王昭君",
+            "鲁班七号"
+          ],
+          "actual": [
+            "鲁班大师",
+            "戈娅",
+            "铠",
+            "海诺",
+            "影"
+          ],
+          "opponent": [
+            "狄仁杰",
+            "元流之子(辅助)",
+            "不知火舞",
+            "马超",
+            "梦奇"
+          ],
+          "jaccard": 0.1111111111111111,
+          "pair_cov_rec": 0.4,
+          "counter_cov_opp": 0.2
+        },
+        "red": {
+          "recommended": [
+            "苏烈",
+            "蚩奼",
+            "小乔",
+            "狂铁",
+            "大司命"
+          ],
+          "actual": [
+            "狄仁杰",
+            "元流之子(辅助)",
+            "不知火舞",
+            "马超",
+            "梦奇"
+          ],
+          "opponent": [
+            "鲁班大师",
+            "戈娅",
+            "铠",
+            "海诺",
+            "影"
+          ],
+          "jaccard": 0.0,
+          "pair_cov_rec": 0.9,
+          "counter_cov_opp": 0.0
+        }
+      }
+    }
+  ],
+  "boundary": "本原型验证的是决策风格模仿与行为预判，不是胜率优势；胜负在现有数据不可预测（D11 主条作废实力主轴）。克制层的覆盖率来自营地表结构密度，D3/D9 已证真实克制不可迁移。",
+  "code_provenance": {
+    "git_commit": "c53f6b0a755848242908bf6dffe40829b664ed49",
+    "worktree_dirty": true,
+    "provenance_paths_dirty": [
+      "apan_bp/scripts/d15_three_layer_bp.py"
+    ],
+    "files": {
+      "d15_three_layer_bp.py": {
+        "path": "D:\\Projects\\KPLBPagentRL\\dapan_bp\\scripts\\d15_three_layer_bp.py",
+        "bytes": null,
+        "sha256": "74ea6277eb317d4d8b9008ca8d749363d5ff221a78274d4e13e8fa7534d9ec59",
+        "hash_capture_timing": "pre_instrumentation_during_run"
+      },
+      "d14_features.py": {
+        "path": "D:\\Projects\\KPLBPagentRL\\dapan_bp\\scripts\\d14_features.py",
+        "bytes": 16652,
+        "sha256": "8eb1d0129bd9b06bd62f7a36152a9e7f5ca7479435a9ffa81a6902ad793f0890"
+      },
+      "bp_state_machine.py": {
+        "path": "D:\\Projects\\KPLBPagentRL\\dapan_bp\\src\\bp_state_machine.py",
+        "bytes": 9855,
+        "sha256": "7a76c898ebdac6f07b037f8d7fe2f008ee8f8eb346cc80ccfeb9b139f45f254a"
+      }
+    },
+    "instrumentation_note": "The running job loaded D15 before provenance instrumentation was added. Its D15 SHA256 was captured from the unchanged executed file before the edit; this supplement was captured after the run. The current D15 hash is retained separately."
+  },
+  "current_code_provenance": {
+    "git_commit": "c53f6b0a755848242908bf6dffe40829b664ed49",
+    "worktree_dirty": true,
+    "provenance_paths_dirty": [
+      "apan_bp/scripts/d15_three_layer_bp.py"
+    ],
+    "files": {
+      "d15_three_layer_bp.py": {
+        "path": "D:\\Projects\\KPLBPagentRL\\dapan_bp\\scripts\\d15_three_layer_bp.py",
+        "bytes": 47736,
+        "sha256": "454951990283eb5b778f3297415f6bd6512b944cf12759165aa4549300dcb2bb"
+      },
+      "d14_features.py": {
+        "path": "D:\\Projects\\KPLBPagentRL\\dapan_bp\\scripts\\d14_features.py",
+        "bytes": 16652,
+        "sha256": "8eb1d0129bd9b06bd62f7a36152a9e7f5ca7479435a9ffa81a6902ad793f0890"
+      },
+      "bp_state_machine.py": {
+        "path": "D:\\Projects\\KPLBPagentRL\\dapan_bp\\src\\bp_state_machine.py",
+        "bytes": 9855,
+        "sha256": "7a76c898ebdac6f07b037f8d7fe2f008ee8f8eb346cc80ccfeb9b139f45f254a"
+      }
+    }
+  },
+  "input_data_hashes": {
+    "games.parquet": {
+      "path": "D:\\Projects\\KPLBPagentRL\\dapan_bp\\data\\processed\\games.parquet",
+      "bytes": 941305,
+      "sha256": "722e8932a735aa073b39a38fcbe680e93974e285697a49d398c74c7f13802ab8"
+    },
+    "dapan_prior.parquet": {
+      "path": "D:\\Projects\\KPLBPagentRL\\dapan_bp\\data\\processed\\dapan_prior.parquet",
+      "bytes": 29847,
+      "sha256": "9165a52d6384024b6ade2ab47faa8e87e64f52126cdaf87030d805223d1b0774"
+    },
+    "dapan_prior_20261105.parquet": {
+      "path": "D:\\Projects\\KPLBPagentRL\\dapan_bp\\data\\processed\\dapan_prior_20261105.parquet",
+      "bytes": 29802,
+      "sha256": "b0b0a966acb3a87381d3eb1b9e85117c4b16212b5154396f9b5a9b928231b7c4"
+    },
+    "D11_kpl_coach_clone.json": {
+      "path": "D:\\Projects\\KPLBPagentRL\\dapan_bp\\D11_kpl_coach_clone.json",
+      "bytes": 475,
+      "sha256": "047f85b833fc6766ea25d66c44d077865ff90ca66e75ada25d677d1d682c30e6"
+    },
+    "hero_roles_133.csv": {
+      "path": "D:\\Projects\\KPLBPagentRL\\dapan_bp\\data\\kb\\hero_roles_133.csv",
+      "bytes": 14133,
+      "sha256": "35f3efcb91790b0bea46464769d6e284b4674db971214a1f51d3b68806d2ffff"
+    },
+    "hero_abilities_official.csv": {
+      "path": "D:\\Projects\\KPLBPagentRL\\dapan_bp\\data\\kb\\hero_abilities_official.csv",
+      "bytes": 23452,
+      "sha256": "6cd6706d60c7ca08552435c50f445c53deab2138f9c1821f3bc026f040d467c3"
+    },
+    "hero_relations_official.csv": {
+      "path": "D:\\Projects\\KPLBPagentRL\\dapan_bp\\data\\kb\\hero_relations_official.csv",
+      "bytes": 212970,
+      "sha256": "6e61b544d016b93933aa8a6347e5d13d94a337ffe4afd6730891d05a67c0a780"
+    },
+    "hero_lanes_143.csv": {
+      "path": "D:\\Projects\\KPLBPagentRL\\dapan_bp\\data\\kb\\hero_lanes_143.csv",
+      "bytes": 9896,
+      "sha256": "8da06e552dd97911d64262828e46e6b5ee251188e94fed73cd73a34360d408d2"
+    }
+  },
+  "provenance_snapshot": {
+    "snapshot_timing": "post_run_supplement",
+    "captured_at_utc": "2026-11-24T09:10:49.221649+00:00",
+    "note": "The running job loaded D15 before provenance instrumentation was added. Its D15 SHA256 was captured from the unchanged executed file before the edit; this supplement was captured after the run. The current D15 hash is retained separately."
+  }
+}

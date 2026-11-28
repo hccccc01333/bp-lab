@@ -1,0 +1,65 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 720" width="1200" height="720" role="img" aria-label="Evidence map: supported, tentative and closed research claims, Chinese and English">
+  <defs>
+    <style>
+      .h  { font-family: -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif; font-size: 36px; font-weight: 700; fill: #0f172a; }
+      .sub{ font-family: -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif; font-size: 20px; fill: #64748b; }
+      .ct { font-family: -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif; font-size: 24px; font-weight: 700; fill: #ffffff; }
+      .it { font-family: -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif; font-size: 19px; fill: #1e293b; }
+      .num{ font-family: -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif; font-size: 17px; font-weight: 700; }
+    </style>
+  </defs>
+
+  <rect width="1200" height="720" rx="18" fill="#f8fafc"/>
+  <text x="40" y="54" class="h">证据地图 · Evidence Map</text>
+  <text x="40" y="86" class="sub">颜色表示证据强度，不代表主观乐观 · Colors = evidence strength, not optimism</text>
+  <line x1="40" y1="104" x2="1160" y2="104" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- Supported -->
+  <rect x="40" y="124" width="356" height="552" rx="14" fill="#ffffff" stroke="#a7f3d0"/>
+  <rect x="40" y="124" width="356" height="58" rx="14" fill="#059669"/>
+  <text x="60" y="162" class="ct">可确认 / SUPPORTED</text>
+  <circle cx="66" cy="210" r="5" fill="#059669"/><text x="84" y="217" class="it">模仿教练：Top-3 ≈ 50%</text>
+  <circle cx="66" cy="258" r="5" fill="#059669"/><text x="84" y="265" class="it">完整 BO7 领先无策 +14.7pp</text>
+  <circle cx="66" cy="306" r="5" fill="#059669"/><text x="84" y="313" class="it">选择器置信度真实可用</text>
+  <circle cx="66" cy="354" r="5" fill="#059669"/><text x="84" y="361" class="it">BP / BO7 规则完整工程化</text>
+  <circle cx="66" cy="402" r="5" fill="#059669"/><text x="84" y="409" class="it">LOTO 8 赛事稳定判定</text>
+  <circle cx="66" cy="450" r="5" fill="#059669"/><text x="84" y="457" class="it">评估体系升级（尺子）</text>
+  <rect x="60" y="500" width="316" height="156" rx="10" fill="#ecfdf5"/>
+  <text x="76" y="534" class="num" fill="#047857">结论 / Takeaway</text>
+  <text x="76" y="570" class="it">“像教练”可测且已实现；</text>
+  <text x="76" y="606" class="it">可测 ≠ 可优化胜率。</text>
+  <text x="76" y="640" class="it" fill="#047857">Measurable ≠ win-rate gain.</text>
+
+  <!-- Tentative -->
+  <rect x="422" y="124" width="356" height="552" rx="14" fill="#ffffff" stroke="#fde68a"/>
+  <rect x="422" y="124" width="356" height="58" rx="14" fill="#d97706"/>
+  <text x="442" y="162" class="ct">线索 / TENTATIVE</text>
+  <circle cx="448" cy="214" r="5" fill="#d97706"/><text x="466" y="221" class="it">剩余池胜率 +0.0308/SD</text>
+  <circle cx="448" cy="272" r="5" fill="#d97706"/><text x="466" y="279" class="it">但卡在 MDE ≈ 0.03/SD</text>
+  <circle cx="448" cy="330" r="5" fill="#d97706"/><text x="466" y="337" class="it">首 Ban 下界 36.65%</text>
+  <circle cx="448" cy="388" r="5" fill="#d97706"/><text x="466" y="395" class="it">v41：容量 / 覆盖闸门</text>
+  <circle cx="448" cy="446" r="5" fill="#d97706"/><text x="466" y="453" class="it">教练盲评（工具就绪）</text>
+  <rect x="442" y="500" width="316" height="156" rx="10" fill="#fffbeb"/>
+  <text x="458" y="534" class="num" fill="#b45309">结论 / Takeaway</text>
+  <text x="458" y="570" class="it">值得复核，不足以部署；</text>
+  <text x="458" y="606" class="it">先扩样本 / 走预注册闸门。</text>
+  <text x="458" y="640" class="it" fill="#b45309">Replicate before deploying.</text>
+
+  <!-- Closed -->
+  <rect x="804" y="124" width="356" height="552" rx="14" fill="#ffffff" stroke="#fecaca"/>
+  <rect x="804" y="124" width="356" height="58" rx="14" fill="#dc2626"/>
+  <text x="824" y="162" class="ct">已关闭 / CLOSED</text>
+  <circle cx="830" cy="206" r="5" fill="#dc2626"/><text x="848" y="213" class="it">胜负模拟器 AUC 0.608</text>
+  <circle cx="830" cy="258" r="5" fill="#dc2626"/><text x="848" y="265" class="it">三消融价值 r = −0.0044</text>
+  <circle cx="830" cy="310" r="5" fill="#dc2626"/><text x="848" y="317" class="it">搜索 Top-3 −1.77pp</text>
+  <circle cx="830" cy="362" r="5" fill="#dc2626"/><text x="848" y="369" class="it">实验 A 闸门 NO-GO</text>
+  <circle cx="830" cy="414" r="5" fill="#dc2626"/><text x="848" y="421" class="it">OPE 轨迹 ESS 1–2</text>
+  <circle cx="830" cy="466" r="5" fill="#dc2626"/><text x="848" y="473" class="it">能力 / 相位 / 关系无增益</text>
+  <rect x="824" y="500" width="316" height="156" rx="10" fill="#fef2f2"/>
+  <text x="840" y="534" class="num" fill="#b91c1c">结论 / Takeaway</text>
+  <text x="840" y="570" class="it">没有可信价值函数时，</text>
+  <text x="840" y="606" class="it">搜索与优化放大噪声。</text>
+  <text x="840" y="640" class="it" fill="#b91c1c">Search amplifies weak value.</text>
+
+  <text x="40" y="704" class="sub">所有结论均来自时间切分、聚类 bootstrap 与预注册规则 · Temporal splits, clustered bootstrap, pre-registered rules</text>
+</svg>

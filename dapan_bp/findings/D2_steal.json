@@ -1,0 +1,114 @@
+{
+  "task": 3,
+  "sample": {
+    "games": 2978,
+    "window": [
+      "2026-10-18T07:16:27+00:00",
+      "2026-11-10T12:55:27+00:00"
+    ],
+    "ban_rows": 29780,
+    "pick_rows": 29780
+  },
+  "within_game_overlap": {
+    "n": 0,
+    "rate": 0.0
+  },
+  "carryover": {
+    "corr": {
+      "ban_H1_pick_H2": {
+        "n": 133,
+        "r": 0.5396,
+        "ci": [
+          0.4121,
+          0.7065
+        ],
+        "p": 2.0647820036253138e-11
+      },
+      "pick_H1_pick_H2": {
+        "n": 133,
+        "r": 0.9794,
+        "ci": [
+          0.9696,
+          0.9868
+        ],
+        "p": 6.8124612468402734e-93
+      },
+      "ban_H1_ban_H2": {
+        "n": 133,
+        "r": 0.9979,
+        "ci": [
+          0.9953,
+          0.9991
+        ],
+        "p": 3.075099991303038e-157
+      }
+    },
+    "partial_banH1_pickH2_given_pickH1": {
+      "n": 133,
+      "r": -0.0527
+    },
+    "half_games": 1489
+  },
+  "early_vs_late": {
+    "n_early": 6801,
+    "n_late": 1859,
+    "win_early": 0.5061,
+    "win_late": 0.5132,
+    "ci_early": [
+      0.4942,
+      0.518
+    ],
+    "ci_late": [
+      0.4905,
+      0.5358
+    ],
+    "skill_early": 0.6328,
+    "skill_late": 0.637,
+    "within_hero": {
+      "n": 17,
+      "n_positive": 7,
+      "mean_diff": -0.006,
+      "wilcoxon_p": 0.78191
+    },
+    "logistic": {
+      "const": {
+        "coef": 0.0809,
+        "se": 0.075,
+        "z": 1.08
+      },
+      "early": {
+        "coef": -0.0563,
+        "se": 0.0588,
+        "z": -0.96
+      },
+      "hero_ban_rate": {
+        "coef": 0.0025,
+        "se": 0.1182,
+        "z": 0.02
+      },
+      "blue": {
+        "coef": -0.019,
+        "se": 0.0469,
+        "z": -0.41
+      },
+      "masterScore": {
+        "coef": 0.0423,
+        "se": 0.0262,
+        "z": 1.61
+      },
+      "player_skill": {
+        "coef": 0.0078,
+        "se": 0.0598,
+        "z": 0.13
+      }
+    }
+  },
+  "ban_vs_take": {
+    "n_heroes": 20,
+    "ban_win_mean": 0.6289,
+    "pick_win_mean": 0.5074,
+    "n_pick_better": 0,
+    "caveat": "ban 局用 target_won，pick 局用 picker team_win，主体不同，强选择偏差"
+  },
+  "caveat": "抢=team内order<=1；放出来再拿=order>=3；抢手英雄=样本ban率top20。ban率来自同一批局（共同信息/选择偏差）。"
+}

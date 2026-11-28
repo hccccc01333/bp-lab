@@ -1,0 +1,44 @@
+experiment_id: BP-A-REC-005
+task: coach_prediction
+algorithm: transformer
+dataset_version: bp_dataset_v1
+split_version: forward_v1
+ruleset: kpl_global_bp
+validity: rework_tier_b
+candidate_policy: full_legal_pool
+seed: 44
+primary_metric: top3
+baseline: A01_frequency
+max_train_tasks: 50000
+hyperparams:
+  d_model: 32
+  n_layers: 1
+  nhead: 2
+  max_len: 12
+  epochs: 8
+  lr: 0.001
+experiment_key: A05
+config_source: research\experiments\configs\A05_transformer.yaml
+meta_rate_mode: asof_full
+rolling_origin: NOV_BLIND
+split_windows:
+  train:
+  - null
+  - '2026-09-01'
+  val:
+  - '2026-09-01'
+  - '2026-10-01'
+  test:
+  - '2026-11-01'
+  - '2026-12-01'
+  forward:
+  - '2026-11-01'
+  - null
+as_of_date: '2026-11-30'
+blind_test: true
+eval_games_path: data/processed/games_with_nov.parquet
+seeds_planned:
+- 42
+- 43
+- 44
+a01_predictions_path: reports\research_lab_v4_blind\BP-A-REC-001\seed_44\predictions.parquet

@@ -1,0 +1,235 @@
+<!doctype html><html><head><meta charset="utf-8">
+<title>BP 盲评 · 40 题</title><style>
+body{font-family:system-ui,"Microsoft YaHei",sans-serif;max-width:860px;margin:24px auto;padding:0 12px;background:#111;color:#eee}
+.card{border:1px solid #333;border-radius:8px;padding:12px 14px;margin:14px 0;background:#181818}
+.title{font-weight:600;margin-bottom:6px;color:#ffd479}
+.side{font-size:13px;color:#bbb;margin:2px 0}
+.opts{margin-top:8px;display:flex;flex-direction:column;gap:6px}
+.opt{display:block;padding:6px 10px;border:1px solid #333;border-radius:6px;cursor:pointer}
+.opt:hover{border-color:#ffd479}
+#bar{position:sticky;top:0;background:#111;padding:10px 0;border-bottom:1px solid #333}
+button{background:#ffd479;color:#111;border:0;border-radius:6px;padding:8px 14px;font-size:14px;cursor:pointer}
+#status{margin-left:12px;color:#8f8}
+</style></head><body>
+<div id="bar"><button onclick="exportAnswers()">导出答案 JSON</button>
+<span id="status"></span></div>
+<h2>BP 盲评卷</h2>
+<p>每个局面下选出你认为<strong>最优的一手</strong>（不知道哪个是教练、哪个是 AI）。
+全部选完后点"导出答案 JSON"，把文件交给打分脚本 score_blind_eval.py。</p>
+
+<div class="card" id="q0">
+  <div class="title">#1 · 杭州LGD.NBW vs KSG · G1 · 第 6 手 · red pick</div>
+  <div class="side"><b>蓝方</b> Ban: 钟馗、敖隐 ｜ Pick: 盾山</div><div class="side"><b>红方</b> Ban: 鲁班大师、海月 ｜ Pick: —</div>
+  <div class="opts"><label class="opt"><input type="radio" name="q0" value="0"> 小乔</label><label class="opt"><input type="radio" name="q0" value="1"> 戈娅</label><label class="opt"><input type="radio" name="q0" value="2"> 沈梦溪</label><label class="opt"><input type="radio" name="q0" value="3"> 苏烈</label></div>
+</div>
+<div class="card" id="q1">
+  <div class="title">#2 · 杭州LGD.NBW vs KSG · G6 · 第 5 手 · blue pick</div>
+  <div class="side"><b>蓝方</b> Ban: 海月、少司缘 ｜ Pick: —</div><div class="side"><b>红方</b> Ban: 鲁班大师、关羽 ｜ Pick: —</div>
+  <div class="opts"><label class="opt"><input type="radio" name="q1" value="0"> 空空儿</label><label class="opt"><input type="radio" name="q1" value="1"> 女娲</label><label class="opt"><input type="radio" name="q1" value="2"> 司空震</label><label class="opt"><input type="radio" name="q1" value="3"> 敖隐</label></div>
+</div>
+<div class="card" id="q2">
+  <div class="title">#3 · 杭州LGD.NBW vs KSG · G2 · 第 5 手 · blue pick</div>
+  <div class="side"><b>蓝方</b> Ban: 盾山、敖隐 ｜ Pick: —</div><div class="side"><b>红方</b> Ban: 鲁班大师、曹操 ｜ Pick: —</div>
+  <div class="opts"><label class="opt"><input type="radio" name="q2" value="0"> 戈娅</label><label class="opt"><input type="radio" name="q2" value="1"> 苏烈</label><label class="opt"><input type="radio" name="q2" value="2"> 海月</label></div>
+</div>
+<div class="card" id="q3">
+  <div class="title">#4 · 杭州LGD.NBW vs KSG · G2 · 第 12 手 · blue ban</div>
+  <div class="side"><b>蓝方</b> Ban: 盾山、敖隐 ｜ Pick: 海月、少司缘、戈娅</div><div class="side"><b>红方</b> Ban: 鲁班大师、曹操、司空震 ｜ Pick: 张飞、夏洛特、莱西奥</div>
+  <div class="opts"><label class="opt"><input type="radio" name="q3" value="0"> 女娲</label><label class="opt"><input type="radio" name="q3" value="1"> 关羽</label><label class="opt"><input type="radio" name="q3" value="2"> 哪吒</label></div>
+</div>
+<div class="card" id="q4">
+  <div class="title">#5 · 杭州LGD.NBW vs KSG · G5 · 第 15 手 · red ban</div>
+  <div class="side"><b>蓝方</b> Ban: 海月、少司缘、敖隐、戈娅 ｜ Pick: 曹操、沈梦溪、苏烈</div><div class="side"><b>红方</b> Ban: 鲁班大师、关羽、赵云、裴擒虎 ｜ Pick: 小乔、狂铁、镜</div>
+  <div class="opts"><label class="opt"><input type="radio" name="q4" value="0"> 阿古朵</label><label class="opt"><input type="radio" name="q4" value="1"> 哪吒</label><label class="opt"><input type="radio" name="q4" value="2"> 心魔六耳</label><label class="opt"><input type="radio" name="q4" value="3"> 大司命</label></div>
+</div>
+<div class="card" id="q5">
+  <div class="title">#6 · 杭州LGD.NBW vs KSG · G6 · 第 19 手 · blue pick</div>
+  <div class="side"><b>蓝方</b> Ban: 海月、少司缘、太乙真人、曹操、蒙恬 ｜ Pick: 司空震、苍、赵云、廉颇</div><div class="side"><b>红方</b> Ban: 鲁班大师、关羽、不知火舞、空空儿、张飞 ｜ Pick: 裴擒虎、敖隐、女娲、达摩</div>
+  <div class="opts"><label class="opt"><input type="radio" name="q5" value="0"> 安琪拉</label><label class="opt"><input type="radio" name="q5" value="1"> 王维</label><label class="opt"><input type="radio" name="q5" value="2"> 小乔</label><label class="opt"><input type="radio" name="q5" value="3"> 武则天</label></div>
+</div>
+<div class="card" id="q6">
+  <div class="title">#7 · 重庆狼队 vs 北京JDG · G2 · 第 15 手 · red ban</div>
+  <div class="side"><b>蓝方</b> Ban: 阿古朵、沈梦溪、武则天、安琪拉 ｜ Pick: 海月、苏烈、曹操</div><div class="side"><b>红方</b> Ban: 盾山、鲁班大师、百里守约、元流之子(射手) ｜ Pick: 夏洛特、张飞、莱西奥</div>
+  <div class="opts"><label class="opt"><input type="radio" name="q6" value="0"> 大司命</label><label class="opt"><input type="radio" name="q6" value="1"> 哪吒</label><label class="opt"><input type="radio" name="q6" value="2"> 杨戬</label><label class="opt"><input type="radio" name="q6" value="3"> 戈娅</label></div>
+</div>
+<div class="card" id="q7">
+  <div class="title">#8 · 重庆狼队 vs 北京JDG · G3 · 第 11 手 · red ban</div>
+  <div class="side"><b>蓝方</b> Ban: 海月、敖隐 ｜ Pick: 关羽、戈娅、少司缘</div><div class="side"><b>红方</b> Ban: 鲁班大师、张飞 ｜ Pick: 苏烈、沈梦溪、哪吒</div>
+  <div class="opts"><label class="opt"><input type="radio" name="q7" value="0"> 阿古朵</label><label class="opt"><input type="radio" name="q7" value="1"> 王维</label><label class="opt"><input type="radio" name="q7" value="2"> 大司命</label><label class="opt"><input type="radio" name="q7" value="3"> 镜</label></div>
+</div>
+<div class="card" id="q8">
+  <div class="title">#9 · 重庆狼队 vs 北京JDG · G1 · 第 5 手 · blue pick</div>
+  <div class="side"><b>蓝方</b> Ban: 关羽、阿古朵 ｜ Pick: —</div><div class="side"><b>红方</b> Ban: 鲁班大师、钟馗 ｜ Pick: —</div>
+  <div class="opts"><label class="opt"><input type="radio" name="q8" value="0"> 海月</label><label class="opt"><input type="radio" name="q8" value="1"> 盾山</label><label class="opt"><input type="radio" name="q8" value="2"> 敖隐</label></div>
+</div>
+<div class="card" id="q9">
+  <div class="title">#10 · 重庆狼队 vs 北京JDG · G2 · 第 3 手 · blue ban</div>
+  <div class="side"><b>蓝方</b> Ban: 阿古朵 ｜ Pick: —</div><div class="side"><b>红方</b> Ban: 盾山 ｜ Pick: —</div>
+  <div class="opts"><label class="opt"><input type="radio" name="q9" value="0"> 沈梦溪</label><label class="opt"><input type="radio" name="q9" value="1"> 元流之子(辅助)</label><label class="opt"><input type="radio" name="q9" value="2"> 海月</label><label class="opt"><input type="radio" name="q9" value="3"> 敖隐</label></div>
+</div>
+<div class="card" id="q10">
+  <div class="title">#11 · 重庆狼队 vs 北京JDG · G4 · 第 19 手 · blue pick</div>
+  <div class="side"><b>蓝方</b> Ban: 海月、关羽、墨子、少司缘、钟馗 ｜ Pick: 百里守约、武则天、太乙真人、哪吒</div><div class="side"><b>红方</b> Ban: 盾山、鲁班大师、阿古朵、老夫子、娜可露露 ｜ Pick: 司空震、小乔、大司命、戈娅</div>
+  <div class="opts"><label class="opt"><input type="radio" name="q10" value="0"> 蒙恬</label><label class="opt"><input type="radio" name="q10" value="1"> 狂铁</label><label class="opt"><input type="radio" name="q10" value="2"> 夏洛特</label></div>
+</div>
+<div class="card" id="q11">
+  <div class="title">#12 · 重庆狼队 vs 北京JDG · G4 · 第 18 手 · blue pick</div>
+  <div class="side"><b>蓝方</b> Ban: 海月、关羽、墨子、少司缘、钟馗 ｜ Pick: 百里守约、武则天、太乙真人</div><div class="side"><b>红方</b> Ban: 盾山、鲁班大师、阿古朵、老夫子、娜可露露 ｜ Pick: 司空震、小乔、大司命、戈娅</div>
+  <div class="opts"><label class="opt"><input type="radio" name="q11" value="0"> 哪吒</label><label class="opt"><input type="radio" name="q11" value="1"> 夏侯惇</label><label class="opt"><input type="radio" name="q11" value="2"> 夏洛特</label></div>
+</div>
+<div class="card" id="q12">
+  <div class="title">#13 · 上海EDG.M vs 北京WB · G2 · 第 15 手 · red ban</div>
+  <div class="side"><b>蓝方</b> Ban: 阿古朵、夏侯惇、狂铁、元流之子(坦克) ｜ Pick: 海月、曹操、少司缘</div><div class="side"><b>红方</b> Ban: 盾山、鲁班大师、苍、戈娅 ｜ Pick: 公孙离、太乙真人、西施</div>
+  <div class="opts"><label class="opt"><input type="radio" name="q12" value="0"> 莱西奥</label><label class="opt"><input type="radio" name="q12" value="1"> 哪吒</label><label class="opt"><input type="radio" name="q12" value="2"> 敖隐</label><label class="opt"><input type="radio" name="q12" value="3"> 杨戬</label></div>
+</div>
+<div class="card" id="q13">
+  <div class="title">#14 · 上海EDG.M vs 北京WB · G5 · 第 18 手 · blue pick</div>
+  <div class="side"><b>蓝方</b> Ban: 海月、少司缘、大司命、哪吒、杨戬 ｜ Pick: 张飞、赵云、武则天</div><div class="side"><b>红方</b> Ban: 盾山、鲁班大师、关羽、后羿、司空震 ｜ Pick: 王昭君、张良、曹操、元流之子(坦克)</div>
+  <div class="opts"><label class="opt"><input type="radio" name="q13" value="0"> 苍</label><label class="opt"><input type="radio" name="q13" value="1"> 百里守约</label><label class="opt"><input type="radio" name="q13" value="2"> 戈娅</label><label class="opt"><input type="radio" name="q13" value="3"> 元歌</label></div>
+</div>
+<div class="card" id="q14">
+  <div class="title">#15 · 上海EDG.M vs 北京WB · G5 · 第 10 手 · red pick</div>
+  <div class="side"><b>蓝方</b> Ban: 海月、少司缘 ｜ Pick: 张飞、赵云、武则天</div><div class="side"><b>红方</b> Ban: 盾山、鲁班大师 ｜ Pick: 王昭君、张良</div>
+  <div class="opts"><label class="opt"><input type="radio" name="q14" value="0"> 镜</label><label class="opt"><input type="radio" name="q14" value="1"> 敖隐</label><label class="opt"><input type="radio" name="q14" value="2"> 戈娅</label><label class="opt"><input type="radio" name="q14" value="3"> 曹操</label></div>
+</div>
+<div class="card" id="q15">
+  <div class="title">#16 · 北京WB vs 上海EDG.M · G1 · 第 9 手 · blue pick</div>
+  <div class="side"><b>蓝方</b> Ban: 钟馗、张飞 ｜ Pick: 盾山、不知火舞</div><div class="side"><b>红方</b> Ban: 鲁班大师、大司命 ｜ Pick: 苏烈、沈梦溪</div>
+  <div class="opts"><label class="opt"><input type="radio" name="q15" value="0"> 艾琳</label><label class="opt"><input type="radio" name="q15" value="1"> 狄仁杰</label><label class="opt"><input type="radio" name="q15" value="2"> 敖隐</label><label class="opt"><input type="radio" name="q15" value="3"> 鲁班七号</label></div>
+</div>
+<div class="card" id="q16">
+  <div class="title">#17 · 上海EDG.M vs 北京WB · G4 · 第 6 手 · red pick</div>
+  <div class="side"><b>蓝方</b> Ban: 海月、少司缘 ｜ Pick: 敖隐</div><div class="side"><b>红方</b> Ban: 盾山、鲁班大师 ｜ Pick: —</div>
+  <div class="opts"><label class="opt"><input type="radio" name="q16" value="0"> 马超</label><label class="opt"><input type="radio" name="q16" value="1"> 戈娅</label><label class="opt"><input type="radio" name="q16" value="2"> 张飞</label><label class="opt"><input type="radio" name="q16" value="3"> 苍</label></div>
+</div>
+<div class="card" id="q17">
+  <div class="title">#18 · 北京WB vs 上海EDG.M · G1 · 第 10 手 · red pick</div>
+  <div class="side"><b>蓝方</b> Ban: 钟馗、张飞 ｜ Pick: 盾山、不知火舞、鲁班七号</div><div class="side"><b>红方</b> Ban: 鲁班大师、大司命 ｜ Pick: 苏烈、沈梦溪</div>
+  <div class="opts"><label class="opt"><input type="radio" name="q17" value="0"> 狄仁杰</label><label class="opt"><input type="radio" name="q17" value="1"> 哪吒</label><label class="opt"><input type="radio" name="q17" value="2"> 镜</label><label class="opt"><input type="radio" name="q17" value="3"> 敖隐</label></div>
+</div>
+<div class="card" id="q18">
+  <div class="title">#19 · 重庆狼队 vs 广州TTG · G5 · 第 1 手 · blue ban</div>
+  <div class="side"><b>蓝方</b> Ban: — ｜ Pick: —</div><div class="side"><b>红方</b> Ban: — ｜ Pick: —</div>
+  <div class="opts"><label class="opt"><input type="radio" name="q18" value="0"> 关羽</label><label class="opt"><input type="radio" name="q18" value="1"> 赵云</label><label class="opt"><input type="radio" name="q18" value="2"> 盾山</label><label class="opt"><input type="radio" name="q18" value="3"> 鲁班大师</label></div>
+</div>
+<div class="card" id="q19">
+  <div class="title">#20 · 广州TTG vs 重庆狼队 · G4 · 第 2 手 · red ban</div>
+  <div class="side"><b>蓝方</b> Ban: 钟馗 ｜ Pick: —</div><div class="side"><b>红方</b> Ban: — ｜ Pick: —</div>
+  <div class="opts"><label class="opt"><input type="radio" name="q19" value="0"> 敖隐</label><label class="opt"><input type="radio" name="q19" value="1"> 鲁班大师</label><label class="opt"><input type="radio" name="q19" value="2"> 沈梦溪</label></div>
+</div>
+<div class="card" id="q20">
+  <div class="title">#21 · 重庆狼队 vs 广州TTG · G6 · 第 6 手 · red pick</div>
+  <div class="side"><b>蓝方</b> Ban: 鲁班大师、庄周 ｜ Pick: 狂铁</div><div class="side"><b>红方</b> Ban: 海月、哪吒 ｜ Pick: —</div>
+  <div class="opts"><label class="opt"><input type="radio" name="q20" value="0"> 张飞</label><label class="opt"><input type="radio" name="q20" value="1"> 马超</label><label class="opt"><input type="radio" name="q20" value="2"> 盾山</label><label class="opt"><input type="radio" name="q20" value="3"> 敖隐</label></div>
+</div>
+<div class="card" id="q21">
+  <div class="title">#22 · 重庆狼队 vs 广州TTG · G3 · 第 5 手 · blue pick</div>
+  <div class="side"><b>蓝方</b> Ban: 关羽、大司命 ｜ Pick: —</div><div class="side"><b>红方</b> Ban: 海月、鲁班大师 ｜ Pick: —</div>
+  <div class="opts"><label class="opt"><input type="radio" name="q21" value="0"> 赵云</label><label class="opt"><input type="radio" name="q21" value="1"> 空空儿</label><label class="opt"><input type="radio" name="q21" value="2"> 公孙离</label><label class="opt"><input type="radio" name="q21" value="3"> 敖隐</label></div>
+</div>
+<div class="card" id="q22">
+  <div class="title">#23 · 重庆狼队 vs 广州TTG · G6 · 第 4 手 · red ban</div>
+  <div class="side"><b>蓝方</b> Ban: 鲁班大师、庄周 ｜ Pick: —</div><div class="side"><b>红方</b> Ban: 海月 ｜ Pick: —</div>
+  <div class="opts"><label class="opt"><input type="radio" name="q22" value="0"> 空空儿</label><label class="opt"><input type="radio" name="q22" value="1"> 沈梦溪</label><label class="opt"><input type="radio" name="q22" value="2"> 哪吒</label><label class="opt"><input type="radio" name="q22" value="3"> 少司缘</label></div>
+</div>
+<div class="card" id="q23">
+  <div class="title">#24 · 广州TTG vs 重庆狼队 · G1 · 第 8 手 · blue pick</div>
+  <div class="side"><b>蓝方</b> Ban: 钟馗、哪吒 ｜ Pick: 盾山</div><div class="side"><b>红方</b> Ban: 鲁班大师、关羽 ｜ Pick: 沈梦溪、苏烈</div>
+  <div class="opts"><label class="opt"><input type="radio" name="q23" value="0"> 不知火舞</label><label class="opt"><input type="radio" name="q23" value="1"> 艾琳</label><label class="opt"><input type="radio" name="q23" value="2"> 海月</label><label class="opt"><input type="radio" name="q23" value="3"> 曹操</label></div>
+</div>
+<div class="card" id="q24">
+  <div class="title">#25 · 杭州LGD.NBW vs 上海EDG.M · G5 · 第 5 手 · blue pick</div>
+  <div class="side"><b>蓝方</b> Ban: 鲁班大师、盾山 ｜ Pick: —</div><div class="side"><b>红方</b> Ban: 海月、苏烈 ｜ Pick: —</div>
+  <div class="opts"><label class="opt"><input type="radio" name="q24" value="0"> 沈梦溪</label><label class="opt"><input type="radio" name="q24" value="1"> 空空儿</label><label class="opt"><input type="radio" name="q24" value="2"> 关羽</label></div>
+</div>
+<div class="card" id="q25">
+  <div class="title">#26 · 上海EDG.M vs 杭州LGD.NBW · G1 · 第 15 手 · red ban</div>
+  <div class="side"><b>蓝方</b> Ban: 钟馗、元流之子(辅助)、武则天、西施 ｜ Pick: 海月、曹操、少司缘</div><div class="side"><b>红方</b> Ban: 盾山、鲁班大师、杨戬、铠 ｜ Pick: 夏洛特、张飞、阿古朵</div>
+  <div class="opts"><label class="opt"><input type="radio" name="q25" value="0"> 大司命</label><label class="opt"><input type="radio" name="q25" value="1"> 猪八戒</label><label class="opt"><input type="radio" name="q25" value="2"> 关羽</label><label class="opt"><input type="radio" name="q25" value="3"> 哪吒</label></div>
+</div>
+<div class="card" id="q26">
+  <div class="title">#27 · 杭州LGD.NBW vs 上海EDG.M · G3 · 第 4 手 · red ban</div>
+  <div class="side"><b>蓝方</b> Ban: 鲁班大师、钟馗 ｜ Pick: —</div><div class="side"><b>红方</b> Ban: 海月 ｜ Pick: —</div>
+  <div class="opts"><label class="opt"><input type="radio" name="q26" value="0"> 盾山</label><label class="opt"><input type="radio" name="q26" value="1"> 关羽</label><label class="opt"><input type="radio" name="q26" value="2"> 敖隐</label></div>
+</div>
+<div class="card" id="q27">
+  <div class="title">#28 · 杭州LGD.NBW vs 上海EDG.M · G3 · 第 9 手 · blue pick</div>
+  <div class="side"><b>蓝方</b> Ban: 鲁班大师、钟馗 ｜ Pick: 盾山、艾琳</div><div class="side"><b>红方</b> Ban: 海月、关羽 ｜ Pick: 苏烈、沈梦溪</div>
+  <div class="opts"><label class="opt"><input type="radio" name="q27" value="0"> 不知火舞</label><label class="opt"><input type="radio" name="q27" value="1"> 狂铁</label><label class="opt"><input type="radio" name="q27" value="2"> 小乔</label><label class="opt"><input type="radio" name="q27" value="3"> 司空震</label></div>
+</div>
+<div class="card" id="q28">
+  <div class="title">#29 · 杭州LGD.NBW vs 上海EDG.M · G5 · 第 2 手 · red ban</div>
+  <div class="side"><b>蓝方</b> Ban: 鲁班大师 ｜ Pick: —</div><div class="side"><b>红方</b> Ban: — ｜ Pick: —</div>
+  <div class="opts"><label class="opt"><input type="radio" name="q28" value="0"> 沈梦溪</label><label class="opt"><input type="radio" name="q28" value="1"> 空空儿</label><label class="opt"><input type="radio" name="q28" value="2"> 海月</label><label class="opt"><input type="radio" name="q28" value="3"> 苏烈</label></div>
+</div>
+<div class="card" id="q29">
+  <div class="title">#30 · 上海EDG.M vs 杭州LGD.NBW · G6 · 第 4 手 · red ban</div>
+  <div class="side"><b>蓝方</b> Ban: 海月、苏烈 ｜ Pick: —</div><div class="side"><b>红方</b> Ban: 鲁班大师 ｜ Pick: —</div>
+  <div class="opts"><label class="opt"><input type="radio" name="q29" value="0"> 沈梦溪</label><label class="opt"><input type="radio" name="q29" value="1"> 张飞</label><label class="opt"><input type="radio" name="q29" value="2"> 盾山</label><label class="opt"><input type="radio" name="q29" value="3"> 空空儿</label></div>
+</div>
+<div class="card" id="q30">
+  <div class="title">#31 · 北京JDG vs 北京WB · G6 · 第 15 手 · red ban</div>
+  <div class="side"><b>蓝方</b> Ban: 关羽、司空震、戈娅、老夫子 ｜ Pick: 影、空空儿、武则天</div><div class="side"><b>红方</b> Ban: 盾山、鲁班大师、阿古朵、后羿 ｜ Pick: 王昭君、张良、元流之子(坦克)</div>
+  <div class="opts"><label class="opt"><input type="radio" name="q30" value="0"> 敖隐</label><label class="opt"><input type="radio" name="q30" value="1"> 镜</label><label class="opt"><input type="radio" name="q30" value="2"> 莱西奥</label><label class="opt"><input type="radio" name="q30" value="3"> 裴擒虎</label></div>
+</div>
+<div class="card" id="q31">
+  <div class="title">#32 · 北京WB vs 北京JDG · G5 · 第 3 手 · blue ban</div>
+  <div class="side"><b>蓝方</b> Ban: 盾山 ｜ Pick: —</div><div class="side"><b>红方</b> Ban: 鲁班大师 ｜ Pick: —</div>
+  <div class="opts"><label class="opt"><input type="radio" name="q31" value="0"> 关羽</label><label class="opt"><input type="radio" name="q31" value="1"> 海月</label><label class="opt"><input type="radio" name="q31" value="2"> 少司缘</label><label class="opt"><input type="radio" name="q31" value="3"> 张飞</label></div>
+</div>
+<div class="card" id="q32">
+  <div class="title">#33 · 北京WB vs 北京JDG · G1 · 第 6 手 · red pick</div>
+  <div class="side"><b>蓝方</b> Ban: 钟馗、张飞 ｜ Pick: 盾山</div><div class="side"><b>红方</b> Ban: 鲁班大师、鲁班七号 ｜ Pick: —</div>
+  <div class="opts"><label class="opt"><input type="radio" name="q32" value="0"> 敖隐</label><label class="opt"><input type="radio" name="q32" value="1"> 苏烈</label><label class="opt"><input type="radio" name="q32" value="2"> 沈梦溪</label></div>
+</div>
+<div class="card" id="q33">
+  <div class="title">#34 · 北京JDG vs 北京WB · G3 · 第 8 手 · blue pick</div>
+  <div class="side"><b>蓝方</b> Ban: 海月、司空震 ｜ Pick: 关羽</div><div class="side"><b>红方</b> Ban: 盾山、鲁班大师 ｜ Pick: 夏洛特、苍</div>
+  <div class="opts"><label class="opt"><input type="radio" name="q33" value="0"> 苏烈</label><label class="opt"><input type="radio" name="q33" value="1"> 戈娅</label><label class="opt"><input type="radio" name="q33" value="2"> 敖隐</label><label class="opt"><input type="radio" name="q33" value="3"> 少司缘</label></div>
+</div>
+<div class="card" id="q34">
+  <div class="title">#35 · 北京JDG vs 北京WB · G6 · 第 8 手 · blue pick</div>
+  <div class="side"><b>蓝方</b> Ban: 关羽、司空震 ｜ Pick: 影</div><div class="side"><b>红方</b> Ban: 盾山、鲁班大师 ｜ Pick: 王昭君、张良</div>
+  <div class="opts"><label class="opt"><input type="radio" name="q34" value="0"> 苏烈</label><label class="opt"><input type="radio" name="q34" value="1"> 空空儿</label><label class="opt"><input type="radio" name="q34" value="2"> 镜</label><label class="opt"><input type="radio" name="q34" value="3"> 女娲</label></div>
+</div>
+<div class="card" id="q35">
+  <div class="title">#36 · 北京WB vs 北京JDG · G1 · 第 11 手 · red ban</div>
+  <div class="side"><b>蓝方</b> Ban: 钟馗、张飞 ｜ Pick: 盾山、哪吒、艾琳</div><div class="side"><b>红方</b> Ban: 鲁班大师、鲁班七号 ｜ Pick: 沈梦溪、苏烈、司空震</div>
+  <div class="opts"><label class="opt"><input type="radio" name="q35" value="0"> 女娲</label><label class="opt"><input type="radio" name="q35" value="1"> 关羽</label><label class="opt"><input type="radio" name="q35" value="2"> 海月</label></div>
+</div>
+<div class="card" id="q36">
+  <div class="title">#37 · 广州TTG vs 杭州LGD.NBW · G3 · 第 4 手 · red ban</div>
+  <div class="side"><b>蓝方</b> Ban: 项羽、鲁班大师 ｜ Pick: —</div><div class="side"><b>红方</b> Ban: 杨戬 ｜ Pick: —</div>
+  <div class="opts"><label class="opt"><input type="radio" name="q36" value="0"> 沈梦溪</label><label class="opt"><input type="radio" name="q36" value="1"> 武则天</label><label class="opt"><input type="radio" name="q36" value="2"> 空空儿</label><label class="opt"><input type="radio" name="q36" value="3"> 苏烈</label></div>
+</div>
+<div class="card" id="q37">
+  <div class="title">#38 · 杭州LGD.NBW vs 广州TTG · G2 · 第 3 手 · blue ban</div>
+  <div class="side"><b>蓝方</b> Ban: 海月 ｜ Pick: —</div><div class="side"><b>红方</b> Ban: 鲁班大师 ｜ Pick: —</div>
+  <div class="opts"><label class="opt"><input type="radio" name="q37" value="0"> 苏烈</label><label class="opt"><input type="radio" name="q37" value="1"> 关羽</label><label class="opt"><input type="radio" name="q37" value="2"> 钟馗</label><label class="opt"><input type="radio" name="q37" value="3"> 少司缘</label></div>
+</div>
+<div class="card" id="q38">
+  <div class="title">#39 · 杭州LGD.NBW vs 广州TTG · G2 · 第 5 手 · blue pick</div>
+  <div class="side"><b>蓝方</b> Ban: 海月、少司缘 ｜ Pick: —</div><div class="side"><b>红方</b> Ban: 鲁班大师、马超 ｜ Pick: —</div>
+  <div class="opts"><label class="opt"><input type="radio" name="q38" value="0"> 敖隐</label><label class="opt"><input type="radio" name="q38" value="1"> 空空儿</label><label class="opt"><input type="radio" name="q38" value="2"> 盾山</label></div>
+</div>
+<div class="card" id="q39">
+  <div class="title">#40 · 杭州LGD.NBW vs 广州TTG · G1 · 第 6 手 · red pick</div>
+  <div class="side"><b>蓝方</b> Ban: 沈梦溪、敖隐 ｜ Pick: 海月</div><div class="side"><b>红方</b> Ban: 盾山、鲁班大师 ｜ Pick: —</div>
+  <div class="opts"><label class="opt"><input type="radio" name="q39" value="0"> 张飞</label><label class="opt"><input type="radio" name="q39" value="1"> 苏烈</label><label class="opt"><input type="radio" name="q39" value="2"> 狂铁</label></div>
+</div>
+<script>
+function exportAnswers(){
+  const n = 40;
+  const answers = [];
+  for (let i = 0; i < n; i++) {
+    const el = document.querySelector(`input[name="q${i}"]:checked`);
+    answers.push({card: i, choice: el ? Number(el.value) : null});
+  }
+  const blob = new Blob([JSON.stringify(answers)], {type: "application/json"});
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(blob);
+  a.download = "blind_eval_answers.json";
+  a.click();
+  document.getElementById("status").textContent = "已导出 " + answers.filter(x=>x.choice!==null).length + "/" + n;
+}
+</script></body></html>

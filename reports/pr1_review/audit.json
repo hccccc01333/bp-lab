@@ -1,0 +1,140 @@
+{
+  "n_ann": 804,
+  "n_cards": 134,
+  "n_source_rows": 804,
+  "relation_counts": {
+    "countered_by": 268,
+    "counters": 268,
+    "partner": 268
+  },
+  "direction_errors": 0,
+  "unmatched_rows": 0,
+  "note_mismatch": 0,
+  "url_mismatch": 0,
+  "annotation_methods": {
+    "semantic_curated": 12,
+    "source_anchored_auto_v1": 792
+  },
+  "primary_mechanisms": [
+    [
+      "控制限制行动",
+      204
+    ],
+    [
+      "机动躲避与风筝",
+      145
+    ],
+    [
+      "爆发惩罚脆皮",
+      92
+    ],
+    [
+      "技能打断与沉默",
+      55
+    ],
+    [
+      "技能范围与命中",
+      50
+    ],
+    [
+      "文本未细分的克制机制",
+      43
+    ],
+    [
+      "前排承伤保护",
+      36
+    ],
+    [
+      "开团与跟进收割",
+      28
+    ],
+    [
+      "范围与站位压制",
+      24
+    ],
+    [
+      "回复与续航",
+      23
+    ],
+    [
+      "无敌免疫与不可选中",
+      19
+    ],
+    [
+      "增益与移速攻速",
+      13
+    ],
+    [
+      "文本未细分的配合机制",
+      13
+    ],
+    [
+      "远程消耗与压制",
+      11
+    ],
+    [
+      "分身召唤物交互",
+      9
+    ],
+    [
+      "击杀复活与重置",
+      7
+    ],
+    [
+      "经济成长资源",
+      6
+    ],
+    [
+      "飞行物格挡",
+      5
+    ],
+    [
+      "持续输出环境",
+      5
+    ],
+    [
+      "聚敌AOE联动",
+      4
+    ]
+  ],
+  "n_distinct_primary_mechanism": 24,
+  "n_distinct_comment": 804,
+  "stat_fields_all_null": true,
+  "hero_alignment": {
+    "ann_heroes": 134,
+    "capability_csv_heroes": 133,
+    "model_heroes": 133,
+    "ann_in_model": 133,
+    "ann_not_in_model": [
+      646
+    ],
+    "model_without_ann": []
+  },
+  "empirical_agreement": {
+    "counter": {
+      "n": 230,
+      "mean": 0.05900287913239521,
+      "zero_frac": 0.8956521739130435
+    },
+    "countered_by": {
+      "n": 230,
+      "mean": -0.05900287913239521,
+      "zero_frac": 0.8956521739130435
+    },
+    "partner": {
+      "n": 230,
+      "mean": 0.18321757109268852,
+      "zero_frac": 0.8869565217391304
+    }
+  },
+  "baseline": {
+    "counter_all_pairs_mean": 0.0,
+    "counter_random230_mean_p2.5": -0.033901100612205005,
+    "counter_random230_mean_p97.5": 0.03373562083944029,
+    "duo_all_pairs_mean": 0.06811236654433434,
+    "duo_random230_mean_p2.5": 0.02925410691810691,
+    "duo_random230_mean_p97.5": 0.11374048306890157,
+    "counter_official_vs_random": "above",
+    "duo_official_vs_random": "above"
+  }
+}

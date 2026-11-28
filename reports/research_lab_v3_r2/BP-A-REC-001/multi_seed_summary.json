@@ -1,0 +1,111 @@
+{
+  "experiment_id": "BP-A-REC-001",
+  "experiment_key": "A01",
+  "metric": "top3",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "seeds_planned": [
+    42,
+    43,
+    44
+  ],
+  "n_seeds": 3,
+  "protocol": {
+    "rolling_origin": "R2",
+    "eval_games_path": "",
+    "max_train_tasks": 50000,
+    "synthetic": false,
+    "sample": null,
+    "n_boot": 500,
+    "split_windows": {
+      "train": [
+        null,
+        "2026-06-01"
+      ],
+      "val": [
+        "2026-06-01",
+        "2026-07-01"
+      ],
+      "test": [
+        "2026-07-01",
+        "2026-08-01"
+      ],
+      "forward": [
+        "2026-11-01",
+        null
+      ]
+    }
+  },
+  "values": {
+    "top3": {
+      "n": 3,
+      "mean": 0.2622427253371185,
+      "sd": 0.0,
+      "min": 0.2622427253371185,
+      "max": 0.2622427253371185
+    }
+  },
+  "paired_vs_a01": {
+    "delta": {
+      "n": 0,
+      "mean": null,
+      "sd": null,
+      "min": null,
+      "max": null
+    },
+    "ci_low_mean": null,
+    "ci_high_mean": null,
+    "n_seeds_with_ci": 0,
+    "note": "CI bounds are per-seed clustered bootstraps; the mean of bounds is descriptive, not a combined 95% interval."
+  },
+  "per_seed": [
+    {
+      "seed": 42,
+      "status": "ok",
+      "verdict": "supports_improvement",
+      "top3": 0.2622427253371185,
+      "n_clusters": 70,
+      "delta_vs_a01": null,
+      "ci_vs_a01": [
+        0.19433745140913508,
+        0.22410376812813038
+      ],
+      "ci_excludes_zero": true,
+      "runtime_seconds": 75.8104
+    },
+    {
+      "seed": 43,
+      "status": "ok",
+      "verdict": "supports_improvement",
+      "top3": 0.2622427253371185,
+      "n_clusters": 70,
+      "delta_vs_a01": null,
+      "ci_vs_a01": [
+        0.19496428571428573,
+        0.2245629714248337
+      ],
+      "ci_excludes_zero": true,
+      "runtime_seconds": 44.6592
+    },
+    {
+      "seed": 44,
+      "status": "ok",
+      "verdict": "supports_improvement",
+      "top3": 0.2622427253371185,
+      "n_clusters": 70,
+      "delta_vs_a01": null,
+      "ci_vs_a01": [
+        0.1961942214248337,
+        0.22643005017941242
+      ],
+      "ci_excludes_zero": true,
+      "runtime_seconds": 44.9862
+    }
+  ],
+  "verdict_counts": {
+    "supports_improvement": 3
+  }
+}

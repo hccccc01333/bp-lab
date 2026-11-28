@@ -1,0 +1,158 @@
+{
+  "meta": {
+    "line": "D9 - D3 strong-negative-result caliber attribution audit",
+    "date": "2026-11-23",
+    "goal": "verify whether D3's negative results are caliber problems, sample problems, model problems, domain facts, or data pollution",
+    "isolation": "read-only on KPL side; all outputs inside dapan_bp",
+    "data": {
+      "dapan_labeled_games": 2976,
+      "dapan_window": "2026-10-18 -> 2026-11-19",
+      "dapan_label_source": "load_fresh_labeled(): peak_bp_fresh JOIN player_bp_peak on (gameSeq,gameSvr,relaySvr), winCamp 1=blue",
+      "kpl_games": 9857,
+      "kpl_recent_games": 3036,
+      "table91_entries_parsed": 390,
+      "table91_subjects": 39,
+      "table91_snapshot": "2026-11-09, last 30 days (~2026-10-10..11-09)",
+      "lane_caliber_baseline": "D3: lane_by_id = hero_roles_133.kpl_role (+ hero_lanes_143 single-lane codes)"
+    },
+    "evidence_files": [
+      "findings/D9_lane_audit.json", "findings/D9_lane_decomp.json",
+      "findings/D9_time_pop.json", "findings/D9_nstrat.json", "findings/D9_null.json",
+      "findings/D9_consistency.json", "findings/D9_elo.json"
+    ]
+  },
+  "headline_answers": {
+    "lane_caliber_changes_conclusion": "NO for the substantive negative; YES only for the 'significantly below 50%' claim",
+    "lane_detail": "kpl_role -> default_role/alt_roles/hero_lanes all stay 0.37-0.44 (below 0.5). 91m table's own lane gives 0.4692 (p=0.25) but decomposition proves this is entry selection (extra 182 entries at exactly 0.50), not lane assignment (same 191 entries: 0.4188 -> 0.4398, McNemar p=0.60).",
+    "d3_suspect_verdict": "D3's suspect 'kpl_role approximation pollutes all matchup conclusions' is NOT supported as the cause of the negative result",
+    "all_four_sources_random": true,
+    "elo_verdict": "partial confound: KPL-vs-dapan lift gap 0.0294 -> 0.0208, p 0.0026 -> 0.0257, bootstrap CI crosses 0; ~29% of gap explained by team Elo"
+  },
+  "audit1_lane_calibers": {
+    "n_fresh_games": 2976,
+    "calibers": [
+      {"name": "d3_kpl_role_hybrid", "n": 191, "rate": 0.4188, "ci": [0.3532, 0.4794], "p": 0.0297, "expected_if_91m_true": 0.5007},
+      {"name": "kpl_role_pure", "n": 333, "rate": 0.4354, "ci": [0.3842, 0.4926], "p": 0.0212, "expected_if_91m_true": 0.5160},
+      {"name": "default_role", "n": 257, "rate": 0.3930, "ci": [0.3282, 0.4553], "p": 0.0007, "expected_if_91m_true": 0.4944},
+      {"name": "default_plus_alt_multi", "n": 282, "rate": 0.4149, "ci": [0.3566, 0.4754], "p": 0.0050, "expected_if_91m_true": 0.4957},
+      {"name": "lanes143_multi", "n": 176, "rate": 0.3693, "ci": [0.2957, 0.4497], "p": 0.0007, "expected_if_91m_true": 0.4693},
+      {"name": "table_lane_multi", "n": 373, "rate": 0.4692, "ci": [0.4206, 0.5201], "p": 0.2546, "expected_if_91m_true": 0.5103},
+      {"name": "d3_map_unambiguous_only", "n": 80, "rate": 0.3875, "ci": [0.2809, 0.5250], "p": 0.0567, "expected_if_91m_true": 0.5133},
+      {"name": "default_role_peak_secondary_3061g", "n": 257, "rate": 0.4202, "ci": [0.3574, 0.4791], "p": 0.0124, "expected_if_91m_true": 0.4997}
+    ],
+    "decomposition": {
+      "d3_entries": 191, "table_entries": 373, "d3_subset_of_table": true,
+      "same_191_d3_map": 0.4188, "same_191_table_map": 0.4398,
+      "mcnemar_p": 0.5966,
+      "extra_182_table_only_rate": 0.5000,
+      "interpretation": "0.4692 headline is selection-driven, not lane-map-driven"
+    },
+    "null_correction": {
+      "observed": "80/191 = 0.4188",
+      "expected_if_91m_rates_true": 0.5007,
+      "expected_if_true_effect_zero_p05": 0.4254,
+      "monte_carlo_p_vs_zero_effect_null": 0.5971,
+      "d3_p_vs_050": 0.0297,
+      "interpretation": "with ties excluded and median n=5, the correct zero-information null is 42.5%, not 50%; observed 41.9% is consistent with it (p=0.60). D3's 'significantly below random' uses a misspecified null."
+    },
+    "n_stratified": [
+      {"bucket": "n1_2", "n": 62, "rate": 0.3548, "ci": [0.2474, 0.4792], "expected_if_true": 0.4277},
+      {"bucket": "n3_5", "n": 96, "rate": 0.3854, "ci": [0.2943, 0.4854], "expected_if_true": 0.5071},
+      {"bucket": "n6_9", "n": 52, "rate": 0.4615, "ci": [0.3334, 0.5950], "expected_if_true": 0.4760},
+      {"bucket": "n10_19", "n": 49, "rate": 0.5510, "ci": [0.4131, 0.6815], "expected_if_true": 0.5396},
+      {"bucket": "n20plus", "n": 30, "rate": 0.6000, "ci": [0.4232, 0.7541], "expected_if_true": 0.6287}
+    ]
+  },
+  "audit2_timestamp": {
+    "overlap_window": "2026-10-18..2026-11-09",
+    "post_window": "2026-11-10..2026-11-19",
+    "exact_overlap_identifiable": false,
+    "reason": "91m table has no game IDs; each listed pair n>=200 while our <=~10 games -> contamination bound <5%",
+    "reproduction_overlap_d3caliber": {"n": 189, "rate": 0.3862, "ci": [0.3208, 0.4457]},
+    "reproduction_post_d3caliber": {"n": 77, "rate": 0.4935, "ci": [0.3929, 0.6001]},
+    "reproduction_overlap_tablecaliber": {"n": 370, "rate": 0.4568},
+    "reproduction_post_tablecaliber": {"n": 171, "rate": 0.4327},
+    "skill_tiers_d3caliber": {"low": {"n": 149, "rate": 0.4161}, "mid": {"n": 146, "rate": 0.3630}, "high": {"n": 152, "rate": 0.4079}},
+    "verdict": "no leak inflation; negative result is stronger in the overlapping window, so data pollution is not the cause. Skill tier (千强 proxy) shows no trend, so population mismatch not supported."
+  },
+  "audit3_consistency": {
+    "primary_threshold": "KPL oriented n>=20, dapan oriented n>=10",
+    "pairs": [
+      {"pair": "KPL_vs_91m", "n": 151, "rate": 0.4305, "ci": [0.3542, 0.5102], "p": 0.1033},
+      {"pair": "KPL_vs_official", "n": 36, "rate": 0.5556, "ci": [0.3958, 0.7046], "p": 0.6177},
+      {"pair": "KPL_vs_dapan", "n": 172, "rate": 0.5465, "ci": [0.4719, 0.6191], "p": 0.2527},
+      {"pair": "91m_vs_official", "n": 22, "rate": 0.5455, "ci": [0.3466, 0.7308], "p": 0.8318},
+      {"pair": "91m_vs_dapan", "n": 74, "rate": 0.6081, "ci": [0.4942, 0.7114], "p": 0.0805},
+      {"pair": "official_vs_dapan", "n": 32, "rate": 0.3750, "ci": [0.2293, 0.5475], "p": 0.2153}
+    ],
+    "mean_agreement_with_other_three": {"KPL": 0.5109, "91m": 0.5280, "official": 0.4920, "dapan": 0.5099},
+    "verdict": "all six pairs statistically indistinguishable from random; no single outlier source. 91m highest (0.528) and official lowest (0.492) only as weak tendencies."
+  },
+  "audit4_elo": {
+    "fit": "P(win)=sigmoid(-0.0027+0.00285*elo_diff), AUC=0.6167 on 9857 KPL games, mean p=0.4993",
+    "kpl_pairs": 643,
+    "dapan_pairs": 235,
+    "top25_by_shrunk_wr": {"kpl_raw": 0.6043, "kpl_elo_adj": 0.5953, "dapan": 0.5890},
+    "top25_by_lift": {
+      "kpl_raw": 0.1533, "kpl_elo_adj": 0.1447,
+      "dapan_d3_selection": 0.1239,
+      "gap_raw": 0.0294, "gap_adj": 0.0208,
+      "gap_raw_ci": [0.0077, 0.0386], "gap_adj_ci": [-0.0025, 0.0308],
+      "p_raw": 0.0026, "p_adj": 0.0257
+    },
+    "top_combo_elo_advantage": 0.0109,
+    "all_pairs_elo_advantage": -0.0005,
+    "verdict": "Elo explains ~29% of the KPL lift advantage; after adjustment significance is lost and CI crosses 0 -> partial team-strength confound, not a complete explanation."
+  },
+  "root_cause_table": [
+    {
+      "finding": "D3-03", "negative": "官网关系与实测对位≈随机",
+      "root_cause": "领域性质 + 口径问题（构念不同）",
+      "evidence": "四方矩阵 official 与其余三方平均一致率 0.492；vs KPL 0.556(n=36)、vs 91m 0.545(n=22)、vs 大盘 0.375(n=32)，方向不稳定；官网'压制'是设计/叙事标签，与同分路实测胜率非同一构念。",
+      "not_caused_by": ["样本不足", "模型问题", "数据污染"]
+    },
+    {
+      "finding": "D3-04", "negative": "91m 好打/难打复现率 41.9%，'显著低于随机'",
+      "root_cause": "统计口径误设（零假设 50% 错）+ 样本不足（中位 n=5）+ 领域性质（91m 效应未兑现）；不是分路口径，不是数据污染",
+      "evidence": "7 种分路口径复现率 0.369–0.435 全部<0.5；default_role/alt/lanes143 均未上升；table_lane 0.4692 的抬升 100% 来自多选入的 182 条（复现率恰 0.50），同一 191 条上换 map 仅 0.419→0.440 (McNemar p=0.60)。排除歧义英雄 0.3875(n=80) 反而更低。正确零假设（真效应=0，tie 排除）期望复现率 0.4254，MC p=0.597。n≤5 时观测 0.35–0.39，n≥10 时 0.55–0.60≈理论期望。重叠窗 0.386 vs 非重叠窗 0.494（无泄漏抬升）。masterScore 三段 0.416/0.363/0.408 无趋势。",
+      "not_caused_by": ["分路口径", "数据污染", "模型问题"]
+    },
+    {
+      "finding": "D3-05-combo", "negative": "79 个 KPL 强组合 0 个可直接迁移",
+      "root_cause": "口径问题（判据门槛过严）+ 样本不足（大盘 n 小使 CI 下界难破 0.5）",
+      "evidence": "42/79 判为'需条件'，其大盘方向为正但 CI 不硬；硬门槛 n≥40 且 Wilson 下界>0.5 在 n≈20–60 时几乎不可能。holdout 中'可直接迁移'4 个后半胜率 0.476 说明'操作难度/官网 partner'无预测力。KPL 强度本身另有 Elo 混杂（见 D3-02）。",
+      "not_caused_by": ["数据污染", "模型问题"]
+    },
+    {
+      "finding": "D3-05-counter", "negative": "20 个 KPL 强克制 0 个可直接迁移（3/11 vs 91m，3/13 vs 大盘）",
+      "root_cause": "领域性质（职业对位优势在大盘不成立）+ 样本不足（强克制子集仅 11/13 对）",
+      "evidence": "四方矩阵 KPL_vs_大盘 总体 0.5465(n=172, CI[0.472,0.619])≈随机；KPL_vs_91m 0.4305(n=151)；无系统性正迁移。",
+      "not_caused_by": ["分路口径（换 map 未提升）", "数据污染"]
+    },
+    {
+      "finding": "D3-06", "negative": "组合独立胜负信号为 0",
+      "root_cause": "领域性质（阵容/组合无独立胜负信息）",
+      "evidence": "cross-fit、HGB、外部 KPL pair、官网 partner 四路全否；KPL 域 pair 增益 −0.0199[−0.0240,−0.0159] 显著为负，即使在 Elo 强信号的职业局 pair 也无增益。Elo 审计只影响'KPL 组合更强'的正结果侧，不解释该负结果。",
+      "not_caused_by": ["模型问题", "样本不足", "标签口径"]
+    },
+    {
+      "finding": "D3-07", "negative": "HGB AUC 0.633 是伪发现（正结果审计）",
+      "root_cause": "数据污染（标签口径错误：把局级 target_won 当队伍胜负）",
+      "evidence": "masterScore 每局唯一 2976/2976；正确标签下 master_score-only AUC 恰 0.5000；HGB 英雄 0.5224，5 次 swap-win placebo 全 0.5224。",
+      "not_caused_by": ["模型问题", "样本不足"]
+    },
+    {
+      "finding": "D3-02", "negative": "（正结果审计）KPL 组合 lift 略强于大盘",
+      "root_cause": "数据混杂（队伍 Elo）+ 选择偏差",
+      "evidence": "Elo 调整后 lift gap 0.0294→0.0208，p 0.0026→0.0257，bootstrap CI [−0.0025,0.0308] 跨 0；Top-lift 组合所在队伍 Elo 优势 +1.1pp vs 全体均值 −0.05pp；收缩胜率 gap 0.0153→0.0063。",
+      "not_caused_by": ["标签口径", "分路口径"]
+    }
+  ],
+  "most_important_numbers": [
+    "91m 复现 7 种分路口径 0.369–0.435，default_role 0.393、alt 0.415、lanes143 0.369 —— 换口径不救负结果",
+    "table_lane 0.4692 的抬升是选择效应：同一 191 条 0.419→0.440 (McNemar p=0.60)，新入 182 条恰 0.500",
+    "正确零假设（真效应=0、tie 排除）期望复现率 42.54%，观测 41.88%，MC p=0.597 —— D3 的 p=0.03 用错零假设",
+    "四方一致率 6 对全在 0.375–0.608，平均与其余三方一致率 KPL 0.511 / 91m 0.528 / 官网 0.492 / 大盘 0.510 —— 无 Outlier，全随机",
+    "Elo 调整后 KPL-vs-大盘 lift gap 0.0294→0.0208，p 0.0026→0.0257，CI 跨 0，约 29% 由队伍实力解释"
+  ]
+}

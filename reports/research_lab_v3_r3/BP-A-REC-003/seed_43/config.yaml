@@ -1,0 +1,39 @@
+experiment_id: BP-A-REC-003
+task: coach_prediction
+algorithm: hero_embedding_linear
+dataset_version: bp_dataset_v1
+split_version: forward_v1
+ruleset: kpl_global_bp
+validity: rework_tier_b
+candidate_policy: full_legal_pool
+seed: 43
+primary_metric: top3
+baseline: A01_frequency
+max_train_tasks: 50000
+hyperparams:
+  dim: 16
+  epochs: 12
+  lr: 0.05
+experiment_key: A03
+config_source: research\experiments\configs\A03_hero_embedding_linear.yaml
+meta_rate_mode: lagged
+rolling_origin: R3
+split_windows:
+  train:
+  - null
+  - '2026-08-01'
+  val:
+  - '2026-08-01'
+  - '2026-09-01'
+  test:
+  - '2026-09-01'
+  - '2026-10-01'
+  forward:
+  - '2026-11-01'
+  - null
+as_of_date: '2026-09-30'
+seeds_planned:
+- 42
+- 43
+- 44
+a01_predictions_path: reports\research_lab_v3_r3\BP-A-REC-001\seed_43\predictions.parquet

@@ -1,0 +1,9 @@
+{
+  "ok": false,
+  "failed_ids": [
+    "official_118_countered_by_2_154"
+  ],
+  "reasons": {
+    "official_118_countered_by_2_154": "other_hero_id为154但note只说“刺客的爆发输出”，未给出花木兰；annotation将攻击方具体化为花木兰并补充控制、机动、边路支援等效果，属于用常识补全未给出的技能效果/对象。"
+  }
+}

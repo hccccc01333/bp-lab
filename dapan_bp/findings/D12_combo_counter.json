@@ -1,0 +1,4267 @@
+{
+  "meta": {
+    "dapan_games": 4688,
+    "dapan_teams": 9376,
+    "dapan_window": [
+      "2026-10-18",
+      "2026-11-19"
+    ],
+    "windows": {
+      "W1_1018_1028": {
+        "start": "2026-10-18",
+        "end": "2026-10-28"
+      },
+      "W2_1029_1110": {
+        "start": "2026-10-29",
+        "end": "2026-11-10"
+      },
+      "W3_1111_1119": {
+        "start": "2026-11-11",
+        "end": "2026-11-19"
+      }
+    },
+    "combo_lift": "obs(teams with both) / (nA*nB/n_teams), nA/nB = same-day marginal pick counts; +0.5 smoothing on both obs and exp when pooling",
+    "counter_label": "winCamp-derived team win via d3_common.load_fresh_labeled(); target_won unused",
+    "n_kpl_combos": 79,
+    "n_kpl_counters": 20
+  },
+  "task2": {
+    "n_combos_evaluated": 79,
+    "n_kpl_recent": 46,
+    "did_lift_change": {
+      "kpl_recent": {
+        "n": 46,
+        "mean": 0.0894,
+        "median": 0.0554,
+        "share_positive": 0.5435
+      },
+      "kpl_old": {
+        "n": 33,
+        "mean": -0.135,
+        "median": 0.0092,
+        "share_positive": 0.5152
+      },
+      "diff_of_means": 0.2244,
+      "welch_p": 0.241
+    },
+    "share_all_combos_lift_up_W3": 42,
+    "featured": [
+      {
+        "label": "赵云+狂铁",
+        "ids": [
+          107,
+          503
+        ],
+        "kpl_n": 45,
+        "kpl_wr": 0.7556,
+        "kpl_lift": 0.1951,
+        "kpl_fdr": true,
+        "kpl_peak_month": "2026-07",
+        "kpl_peak_n": 11,
+        "kpl_last2m_n": 13,
+        "kpl_recent": true,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 4,
+            "n_teams": 312,
+            "rate": 0.01282,
+            "expected": 3.08,
+            "lift": 1.2582
+          },
+          "W2_1029_1110": {
+            "obs": 33,
+            "n_teams": 6322,
+            "rate": 0.00522,
+            "expected": 44.98,
+            "lift": 0.7366
+          },
+          "W3_1111_1119": {
+            "obs": 15,
+            "n_teams": 2742,
+            "rate": 0.00547,
+            "expected": 14.29,
+            "lift": 1.0482
+          }
+        },
+        "lift_W3_minus_W1": -0.21,
+        "transfer_static": "不可迁移"
+      },
+      {
+        "label": "曹操+女娲",
+        "ids": [
+          128,
+          179
+        ],
+        "kpl_n": 59,
+        "kpl_wr": 0.6441,
+        "kpl_lift": 0.1101,
+        "kpl_fdr": true,
+        "kpl_peak_month": "2025-12",
+        "kpl_peak_n": 8,
+        "kpl_last2m_n": 2,
+        "kpl_recent": false,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 4,
+            "n_teams": 312,
+            "rate": 0.01282,
+            "expected": 2.18,
+            "lift": 1.6776
+          },
+          "W2_1029_1110": {
+            "obs": 42,
+            "n_teams": 6322,
+            "rate": 0.00664,
+            "expected": 33.61,
+            "lift": 1.2461
+          },
+          "W3_1111_1119": {
+            "obs": 11,
+            "n_teams": 2742,
+            "rate": 0.00401,
+            "expected": 13.97,
+            "lift": 0.7948
+          }
+        },
+        "lift_W3_minus_W1": -0.8828,
+        "transfer_static": "不可迁移"
+      },
+      {
+        "label": "孙尚香+太乙真人",
+        "ids": [
+          111,
+          186
+        ],
+        "kpl_n": 283,
+        "kpl_wr": 0.523,
+        "kpl_lift": 0.008,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2025-06",
+        "kpl_peak_n": 36,
+        "kpl_last2m_n": 0,
+        "kpl_recent": false,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 1,
+            "n_teams": 312,
+            "rate": 0.00321,
+            "expected": 0.45,
+            "lift": 1.5754
+          },
+          "W2_1029_1110": {
+            "obs": 14,
+            "n_teams": 6322,
+            "rate": 0.00221,
+            "expected": 15.82,
+            "lift": 0.8884
+          },
+          "W3_1111_1119": {
+            "obs": 7,
+            "n_teams": 2742,
+            "rate": 0.00255,
+            "expected": 5.85,
+            "lift": 1.1819
+          }
+        },
+        "lift_W3_minus_W1": -0.3935,
+        "transfer_static": "需条件"
+      },
+      {
+        "label": "鲁班七号+鲁班大师",
+        "ids": [
+          112,
+          525
+        ],
+        "kpl_n": 227,
+        "kpl_wr": 0.5154,
+        "kpl_lift": -0.0032,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2025-03",
+        "kpl_peak_n": 34,
+        "kpl_last2m_n": 0,
+        "kpl_recent": false,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 1,
+            "n_teams": 312,
+            "rate": 0.00321,
+            "expected": 0.64,
+            "lift": 1.3109
+          },
+          "W2_1029_1110": {
+            "obs": 9,
+            "n_teams": 6322,
+            "rate": 0.00142,
+            "expected": 7.82,
+            "lift": 1.1415
+          },
+          "W3_1111_1119": {
+            "obs": 6,
+            "n_teams": 2742,
+            "rate": 0.00219,
+            "expected": 3.28,
+            "lift": 1.7214
+          }
+        },
+        "lift_W3_minus_W1": 0.4105,
+        "transfer_static": "不可迁移"
+      }
+    ],
+    "rows": [
+      {
+        "label": "赵云+狂铁",
+        "ids": [
+          107,
+          503
+        ],
+        "kpl_n": 45,
+        "kpl_wr": 0.7556,
+        "kpl_lift": 0.1951,
+        "kpl_fdr": true,
+        "kpl_peak_month": "2026-07",
+        "kpl_peak_n": 11,
+        "kpl_last2m_n": 13,
+        "kpl_recent": true,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 4,
+            "n_teams": 312,
+            "rate": 0.01282,
+            "expected": 3.08,
+            "lift": 1.2582
+          },
+          "W2_1029_1110": {
+            "obs": 33,
+            "n_teams": 6322,
+            "rate": 0.00522,
+            "expected": 44.98,
+            "lift": 0.7366
+          },
+          "W3_1111_1119": {
+            "obs": 15,
+            "n_teams": 2742,
+            "rate": 0.00547,
+            "expected": 14.29,
+            "lift": 1.0482
+          }
+        },
+        "lift_W3_minus_W1": -0.21,
+        "transfer_static": "不可迁移"
+      },
+      {
+        "label": "镜+夏洛特",
+        "ids": [
+          531,
+          536
+        ],
+        "kpl_n": 51,
+        "kpl_wr": 0.6863,
+        "kpl_lift": 0.1769,
+        "kpl_fdr": true,
+        "kpl_peak_month": "2025-12",
+        "kpl_peak_n": 8,
+        "kpl_last2m_n": 2,
+        "kpl_recent": false,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 1,
+            "n_teams": 312,
+            "rate": 0.00321,
+            "expected": 0.98,
+            "lift": 1.0111
+          },
+          "W2_1029_1110": {
+            "obs": 18,
+            "n_teams": 6322,
+            "rate": 0.00285,
+            "expected": 22.96,
+            "lift": 0.7886
+          },
+          "W3_1111_1119": {
+            "obs": 8,
+            "n_teams": 2742,
+            "rate": 0.00292,
+            "expected": 6.08,
+            "lift": 1.2911
+          }
+        },
+        "lift_W3_minus_W1": 0.28,
+        "transfer_static": "需条件"
+      },
+      {
+        "label": "关羽+张飞",
+        "ids": [
+          140,
+          171
+        ],
+        "kpl_n": 47,
+        "kpl_wr": 0.7021,
+        "kpl_lift": 0.1725,
+        "kpl_fdr": true,
+        "kpl_peak_month": "2026-07",
+        "kpl_peak_n": 9,
+        "kpl_last2m_n": 3,
+        "kpl_recent": true,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 1,
+            "n_teams": 312,
+            "rate": 0.00321,
+            "expected": 1.43,
+            "lift": 0.7769
+          },
+          "W2_1029_1110": {
+            "obs": 12,
+            "n_teams": 6322,
+            "rate": 0.0019,
+            "expected": 24.05,
+            "lift": 0.5092
+          },
+          "W3_1111_1119": {
+            "obs": 15,
+            "n_teams": 2742,
+            "rate": 0.00547,
+            "expected": 14.57,
+            "lift": 1.0288
+          }
+        },
+        "lift_W3_minus_W1": 0.2519,
+        "transfer_static": "不可迁移"
+      },
+      {
+        "label": "关羽+女娲",
+        "ids": [
+          140,
+          179
+        ],
+        "kpl_n": 56,
+        "kpl_wr": 0.7143,
+        "kpl_lift": 0.1703,
+        "kpl_fdr": true,
+        "kpl_peak_month": "2026-02",
+        "kpl_peak_n": 6,
+        "kpl_last2m_n": 3,
+        "kpl_recent": false,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 2,
+            "n_teams": 312,
+            "rate": 0.00641,
+            "expected": 1.7,
+            "lift": 1.1357
+          },
+          "W2_1029_1110": {
+            "obs": 37,
+            "n_teams": 6322,
+            "rate": 0.00585,
+            "expected": 29.25,
+            "lift": 1.2605
+          },
+          "W3_1111_1119": {
+            "obs": 15,
+            "n_teams": 2742,
+            "rate": 0.00547,
+            "expected": 15.03,
+            "lift": 0.9982
+          }
+        },
+        "lift_W3_minus_W1": -0.1375,
+        "transfer_static": "需条件"
+      },
+      {
+        "label": "铠+海月",
+        "ids": [
+          193,
+          521
+        ],
+        "kpl_n": 50,
+        "kpl_wr": 0.68,
+        "kpl_lift": 0.1647,
+        "kpl_fdr": true,
+        "kpl_peak_month": "2026-10",
+        "kpl_peak_n": 8,
+        "kpl_last2m_n": 9,
+        "kpl_recent": true,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 0,
+            "n_teams": 312,
+            "rate": 0.0,
+            "expected": 0.26,
+            "lift": 0.6538
+          },
+          "W2_1029_1110": {
+            "obs": 12,
+            "n_teams": 6322,
+            "rate": 0.0019,
+            "expected": 7.67,
+            "lift": 1.5296
+          },
+          "W3_1111_1119": {
+            "obs": 2,
+            "n_teams": 2742,
+            "rate": 0.00073,
+            "expected": 2.48,
+            "lift": 0.8392
+          }
+        },
+        "lift_W3_minus_W1": 0.1854,
+        "transfer_static": "不可迁移"
+      },
+      {
+        "label": "女娲+大司命",
+        "ids": [
+          179,
+          517
+        ],
+        "kpl_n": 50,
+        "kpl_wr": 0.66,
+        "kpl_lift": 0.1409,
+        "kpl_fdr": true,
+        "kpl_peak_month": "2025-10",
+        "kpl_peak_n": 7,
+        "kpl_last2m_n": 3,
+        "kpl_recent": false,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 1,
+            "n_teams": 312,
+            "rate": 0.00321,
+            "expected": 0.24,
+            "lift": 2.036
+          },
+          "W2_1029_1110": {
+            "obs": 18,
+            "n_teams": 6322,
+            "rate": 0.00285,
+            "expected": 10.54,
+            "lift": 1.6756
+          },
+          "W3_1111_1119": {
+            "obs": 3,
+            "n_teams": 2742,
+            "rate": 0.00109,
+            "expected": 3.67,
+            "lift": 0.8402
+          }
+        },
+        "lift_W3_minus_W1": -1.1958,
+        "transfer_static": "不可迁移"
+      },
+      {
+        "label": "安琪拉+盾山",
+        "ids": [
+          142,
+          509
+        ],
+        "kpl_n": 42,
+        "kpl_wr": 0.6429,
+        "kpl_lift": 0.1409,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2026-07",
+        "kpl_peak_n": 12,
+        "kpl_last2m_n": 4,
+        "kpl_recent": true,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 0,
+            "n_teams": 312,
+            "rate": 0.0,
+            "expected": 0.31,
+            "lift": 0.6143
+          },
+          "W2_1029_1110": {
+            "obs": 3,
+            "n_teams": 6322,
+            "rate": 0.00047,
+            "expected": 4.9,
+            "lift": 0.6481
+          },
+          "W3_1111_1119": {
+            "obs": 1,
+            "n_teams": 2742,
+            "rate": 0.00036,
+            "expected": 2.27,
+            "lift": 0.5412
+          }
+        },
+        "lift_W3_minus_W1": -0.0731,
+        "transfer_static": "不可迁移"
+      },
+      {
+        "label": "安琪拉+敖隐",
+        "ids": [
+          142,
+          519
+        ],
+        "kpl_n": 60,
+        "kpl_wr": 0.6167,
+        "kpl_lift": 0.1373,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2026-07",
+        "kpl_peak_n": 10,
+        "kpl_last2m_n": 7,
+        "kpl_recent": true,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 0,
+            "n_teams": 312,
+            "rate": 0.0,
+            "expected": 0.35,
+            "lift": 0.5911
+          },
+          "W2_1029_1110": {
+            "obs": 14,
+            "n_teams": 6322,
+            "rate": 0.00221,
+            "expected": 16.01,
+            "lift": 0.8785
+          },
+          "W3_1111_1119": {
+            "obs": 10,
+            "n_teams": 2742,
+            "rate": 0.00365,
+            "expected": 7.08,
+            "lift": 1.3855
+          }
+        },
+        "lift_W3_minus_W1": 0.7944,
+        "transfer_static": "需条件"
+      },
+      {
+        "label": "关羽+盾山",
+        "ids": [
+          140,
+          509
+        ],
+        "kpl_n": 50,
+        "kpl_wr": 0.68,
+        "kpl_lift": 0.1357,
+        "kpl_fdr": true,
+        "kpl_peak_month": "2026-07",
+        "kpl_peak_n": 17,
+        "kpl_last2m_n": 5,
+        "kpl_recent": true,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 2,
+            "n_teams": 312,
+            "rate": 0.00641,
+            "expected": 1.06,
+            "lift": 1.601
+          },
+          "W2_1029_1110": {
+            "obs": 13,
+            "n_teams": 6322,
+            "rate": 0.00206,
+            "expected": 14.45,
+            "lift": 0.9032
+          },
+          "W3_1111_1119": {
+            "obs": 4,
+            "n_teams": 2742,
+            "rate": 0.00146,
+            "expected": 7.26,
+            "lift": 0.5801
+          }
+        },
+        "lift_W3_minus_W1": -1.0209,
+        "transfer_static": "需条件"
+      },
+      {
+        "label": "曹操+海月",
+        "ids": [
+          128,
+          521
+        ],
+        "kpl_n": 77,
+        "kpl_wr": 0.6623,
+        "kpl_lift": 0.131,
+        "kpl_fdr": true,
+        "kpl_peak_month": "2026-10",
+        "kpl_peak_n": 21,
+        "kpl_last2m_n": 23,
+        "kpl_recent": true,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 1,
+            "n_teams": 312,
+            "rate": 0.00321,
+            "expected": 1.08,
+            "lift": 0.9488
+          },
+          "W2_1029_1110": {
+            "obs": 14,
+            "n_teams": 6322,
+            "rate": 0.00221,
+            "expected": 15.68,
+            "lift": 0.8961
+          },
+          "W3_1111_1119": {
+            "obs": 7,
+            "n_teams": 2742,
+            "rate": 0.00255,
+            "expected": 6.47,
+            "lift": 1.0762
+          }
+        },
+        "lift_W3_minus_W1": 0.1274,
+        "transfer_static": "需条件"
+      },
+      {
+        "label": "女娲+空空儿",
+        "ids": [
+          179,
+          550
+        ],
+        "kpl_n": 60,
+        "kpl_wr": 0.6667,
+        "kpl_lift": 0.1291,
+        "kpl_fdr": true,
+        "kpl_peak_month": "2025-10",
+        "kpl_peak_n": 15,
+        "kpl_last2m_n": 0,
+        "kpl_recent": false,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 1,
+            "n_teams": 312,
+            "rate": 0.00321,
+            "expected": 0.25,
+            "lift": 2.0088
+          },
+          "W2_1029_1110": {
+            "obs": 14,
+            "n_teams": 6322,
+            "rate": 0.00221,
+            "expected": 11.86,
+            "lift": 1.1731
+          },
+          "W3_1111_1119": {
+            "obs": 4,
+            "n_teams": 2742,
+            "rate": 0.00146,
+            "expected": 5.69,
+            "lift": 0.7271
+          }
+        },
+        "lift_W3_minus_W1": -1.2817,
+        "transfer_static": "需条件"
+      },
+      {
+        "label": "沈梦溪+裴擒虎",
+        "ids": [
+          312,
+          502
+        ],
+        "kpl_n": 69,
+        "kpl_wr": 0.6377,
+        "kpl_lift": 0.1289,
+        "kpl_fdr": true,
+        "kpl_peak_month": "2025-04",
+        "kpl_peak_n": 11,
+        "kpl_last2m_n": 7,
+        "kpl_recent": true,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 3,
+            "n_teams": 312,
+            "rate": 0.00962,
+            "expected": 2.01,
+            "lift": 1.3954
+          },
+          "W2_1029_1110": {
+            "obs": 61,
+            "n_teams": 6322,
+            "rate": 0.00965,
+            "expected": 76.08,
+            "lift": 0.8031
+          },
+          "W3_1111_1119": {
+            "obs": 31,
+            "n_teams": 2742,
+            "rate": 0.01131,
+            "expected": 27.95,
+            "lift": 1.1071
+          }
+        },
+        "lift_W3_minus_W1": -0.2883,
+        "transfer_static": "需条件"
+      },
+      {
+        "label": "沈梦溪+蒙恬",
+        "ids": [
+          312,
+          527
+        ],
+        "kpl_n": 42,
+        "kpl_wr": 0.6429,
+        "kpl_lift": 0.1213,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2026-02",
+        "kpl_peak_n": 7,
+        "kpl_last2m_n": 4,
+        "kpl_recent": false,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 1,
+            "n_teams": 312,
+            "rate": 0.00321,
+            "expected": 0.77,
+            "lift": 1.1823
+          },
+          "W2_1029_1110": {
+            "obs": 20,
+            "n_teams": 6322,
+            "rate": 0.00316,
+            "expected": 21.77,
+            "lift": 0.9206
+          },
+          "W3_1111_1119": {
+            "obs": 4,
+            "n_teams": 2742,
+            "rate": 0.00146,
+            "expected": 8.65,
+            "lift": 0.4919
+          }
+        },
+        "lift_W3_minus_W1": -0.6904,
+        "transfer_static": "不可迁移"
+      },
+      {
+        "label": "女娲+元流之子(坦克)",
+        "ids": [
+          179,
+          581
+        ],
+        "kpl_n": 80,
+        "kpl_wr": 0.65,
+        "kpl_lift": 0.1196,
+        "kpl_fdr": true,
+        "kpl_peak_month": "2026-01",
+        "kpl_peak_n": 11,
+        "kpl_last2m_n": 2,
+        "kpl_recent": false,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 0,
+            "n_teams": 312,
+            "rate": 0.0,
+            "expected": 0.31,
+            "lift": 0.6139
+          },
+          "W2_1029_1110": {
+            "obs": 10,
+            "n_teams": 6322,
+            "rate": 0.00158,
+            "expected": 5.72,
+            "lift": 1.6875
+          },
+          "W3_1111_1119": {
+            "obs": 4,
+            "n_teams": 2742,
+            "rate": 0.00146,
+            "expected": 2.66,
+            "lift": 1.4259
+          }
+        },
+        "lift_W3_minus_W1": 0.812,
+        "transfer_static": "需条件"
+      },
+      {
+        "label": "鲁班七号+狂铁",
+        "ids": [
+          112,
+          503
+        ],
+        "kpl_n": 44,
+        "kpl_wr": 0.6364,
+        "kpl_lift": 0.1167,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2025-06",
+        "kpl_peak_n": 8,
+        "kpl_last2m_n": 0,
+        "kpl_recent": false,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 2,
+            "n_teams": 312,
+            "rate": 0.00641,
+            "expected": 0.95,
+            "lift": 1.7196
+          },
+          "W2_1029_1110": {
+            "obs": 11,
+            "n_teams": 6322,
+            "rate": 0.00174,
+            "expected": 9.48,
+            "lift": 1.1528
+          },
+          "W3_1111_1119": {
+            "obs": 5,
+            "n_teams": 2742,
+            "rate": 0.00182,
+            "expected": 4.91,
+            "lift": 1.0158
+          }
+        },
+        "lift_W3_minus_W1": -0.7038,
+        "transfer_static": "需条件"
+      },
+      {
+        "label": "张良+大司命",
+        "ids": [
+          156,
+          517
+        ],
+        "kpl_n": 50,
+        "kpl_wr": 0.62,
+        "kpl_lift": 0.1136,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2025-03",
+        "kpl_peak_n": 9,
+        "kpl_last2m_n": 0,
+        "kpl_recent": false,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 0,
+            "n_teams": 312,
+            "rate": 0.0,
+            "expected": 0.07,
+            "lift": 0.881
+          },
+          "W2_1029_1110": {
+            "obs": 2,
+            "n_teams": 6322,
+            "rate": 0.00032,
+            "expected": 2.14,
+            "lift": 0.9487
+          },
+          "W3_1111_1119": {
+            "obs": 0,
+            "n_teams": 2742,
+            "rate": 0.0,
+            "expected": 0.67,
+            "lift": 0.4276
+          }
+        },
+        "lift_W3_minus_W1": -0.4534,
+        "transfer_static": "不可迁移"
+      },
+      {
+        "label": "王昭君+鲁班大师",
+        "ids": [
+          152,
+          525
+        ],
+        "kpl_n": 44,
+        "kpl_wr": 0.6364,
+        "kpl_lift": 0.1118,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2026-01",
+        "kpl_peak_n": 7,
+        "kpl_last2m_n": 0,
+        "kpl_recent": false,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 0,
+            "n_teams": 312,
+            "rate": 0.0,
+            "expected": 0.05,
+            "lift": 0.9077
+          },
+          "W2_1029_1110": {
+            "obs": 8,
+            "n_teams": 6322,
+            "rate": 0.00127,
+            "expected": 3.64,
+            "lift": 2.0529
+          },
+          "W3_1111_1119": {
+            "obs": 2,
+            "n_teams": 2742,
+            "rate": 0.00073,
+            "expected": 1.25,
+            "lift": 1.4281
+          }
+        },
+        "lift_W3_minus_W1": 0.5204,
+        "transfer_static": "不可迁移"
+      },
+      {
+        "label": "曹操+女娲",
+        "ids": [
+          128,
+          179
+        ],
+        "kpl_n": 59,
+        "kpl_wr": 0.6441,
+        "kpl_lift": 0.1101,
+        "kpl_fdr": true,
+        "kpl_peak_month": "2025-12",
+        "kpl_peak_n": 8,
+        "kpl_last2m_n": 2,
+        "kpl_recent": false,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 4,
+            "n_teams": 312,
+            "rate": 0.01282,
+            "expected": 2.18,
+            "lift": 1.6776
+          },
+          "W2_1029_1110": {
+            "obs": 42,
+            "n_teams": 6322,
+            "rate": 0.00664,
+            "expected": 33.61,
+            "lift": 1.2461
+          },
+          "W3_1111_1119": {
+            "obs": 11,
+            "n_teams": 2742,
+            "rate": 0.00401,
+            "expected": 13.97,
+            "lift": 0.7948
+          }
+        },
+        "lift_W3_minus_W1": -0.8828,
+        "transfer_static": "不可迁移"
+      },
+      {
+        "label": "关羽+镜",
+        "ids": [
+          140,
+          531
+        ],
+        "kpl_n": 43,
+        "kpl_wr": 0.6512,
+        "kpl_lift": 0.1062,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2025-08",
+        "kpl_peak_n": 5,
+        "kpl_last2m_n": 4,
+        "kpl_recent": false,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 1,
+            "n_teams": 312,
+            "rate": 0.00321,
+            "expected": 1.62,
+            "lift": 0.7071
+          },
+          "W2_1029_1110": {
+            "obs": 22,
+            "n_teams": 6322,
+            "rate": 0.00348,
+            "expected": 27.27,
+            "lift": 0.8103
+          },
+          "W3_1111_1119": {
+            "obs": 12,
+            "n_teams": 2742,
+            "rate": 0.00438,
+            "expected": 12.81,
+            "lift": 0.9393
+          }
+        },
+        "lift_W3_minus_W1": 0.2322,
+        "transfer_static": "需条件"
+      },
+      {
+        "label": "武则天+戈娅",
+        "ids": [
+          136,
+          548
+        ],
+        "kpl_n": 55,
+        "kpl_wr": 0.6182,
+        "kpl_lift": 0.105,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2026-07",
+        "kpl_peak_n": 10,
+        "kpl_last2m_n": 4,
+        "kpl_recent": true,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 1,
+            "n_teams": 312,
+            "rate": 0.00321,
+            "expected": 1.47,
+            "lift": 0.7623
+          },
+          "W2_1029_1110": {
+            "obs": 23,
+            "n_teams": 6322,
+            "rate": 0.00364,
+            "expected": 20.16,
+            "lift": 1.1373
+          },
+          "W3_1111_1119": {
+            "obs": 10,
+            "n_teams": 2742,
+            "rate": 0.00365,
+            "expected": 5.31,
+            "lift": 1.8062
+          }
+        },
+        "lift_W3_minus_W1": 1.0439,
+        "transfer_static": "需条件"
+      },
+      {
+        "label": "夏侯惇+公孙离",
+        "ids": [
+          126,
+          199
+        ],
+        "kpl_n": 74,
+        "kpl_wr": 0.5946,
+        "kpl_lift": 0.1043,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2025-02",
+        "kpl_peak_n": 11,
+        "kpl_last2m_n": 0,
+        "kpl_recent": false,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 0,
+            "n_teams": 312,
+            "rate": 0.0,
+            "expected": 0.18,
+            "lift": 0.735
+          },
+          "W2_1029_1110": {
+            "obs": 11,
+            "n_teams": 6322,
+            "rate": 0.00174,
+            "expected": 11.44,
+            "lift": 0.9628
+          },
+          "W3_1111_1119": {
+            "obs": 5,
+            "n_teams": 2742,
+            "rate": 0.00182,
+            "expected": 6.89,
+            "lift": 0.7442
+          }
+        },
+        "lift_W3_minus_W1": 0.0092,
+        "transfer_static": "需条件"
+      },
+      {
+        "label": "武则天+太乙真人",
+        "ids": [
+          136,
+          186
+        ],
+        "kpl_n": 41,
+        "kpl_wr": 0.6098,
+        "kpl_lift": 0.1027,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2026-07",
+        "kpl_peak_n": 7,
+        "kpl_last2m_n": 5,
+        "kpl_recent": true,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 0,
+            "n_teams": 312,
+            "rate": 0.0,
+            "expected": 0.43,
+            "lift": 0.5353
+          },
+          "W2_1029_1110": {
+            "obs": 22,
+            "n_teams": 6322,
+            "rate": 0.00348,
+            "expected": 17.23,
+            "lift": 1.2688
+          },
+          "W3_1111_1119": {
+            "obs": 0,
+            "n_teams": 2742,
+            "rate": 0.0,
+            "expected": 3.19,
+            "lift": 0.1357
+          }
+        },
+        "lift_W3_minus_W1": -0.3996,
+        "transfer_static": "需条件"
+      },
+      {
+        "label": "孙尚香+大司命",
+        "ids": [
+          111,
+          517
+        ],
+        "kpl_n": 53,
+        "kpl_wr": 0.6038,
+        "kpl_lift": 0.0998,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2025-02",
+        "kpl_peak_n": 8,
+        "kpl_last2m_n": 0,
+        "kpl_recent": false,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 1,
+            "n_teams": 312,
+            "rate": 0.00321,
+            "expected": 0.17,
+            "lift": 2.2318
+          },
+          "W2_1029_1110": {
+            "obs": 4,
+            "n_teams": 6322,
+            "rate": 0.00063,
+            "expected": 4.21,
+            "lift": 0.9559
+          },
+          "W3_1111_1119": {
+            "obs": 1,
+            "n_teams": 2742,
+            "rate": 0.00036,
+            "expected": 1.78,
+            "lift": 0.6572
+          }
+        },
+        "lift_W3_minus_W1": -1.5746,
+        "transfer_static": "不可迁移"
+      },
+      {
+        "label": "云缨+戈娅",
+        "ids": [
+          538,
+          548
+        ],
+        "kpl_n": 41,
+        "kpl_wr": 0.6098,
+        "kpl_lift": 0.0997,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2026-07",
+        "kpl_peak_n": 10,
+        "kpl_last2m_n": 4,
+        "kpl_recent": true,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 1,
+            "n_teams": 312,
+            "rate": 0.00321,
+            "expected": 0.96,
+            "lift": 1.0304
+          },
+          "W2_1029_1110": {
+            "obs": 13,
+            "n_teams": 6322,
+            "rate": 0.00206,
+            "expected": 15.26,
+            "lift": 0.8566
+          },
+          "W3_1111_1119": {
+            "obs": 4,
+            "n_teams": 2742,
+            "rate": 0.00146,
+            "expected": 7.44,
+            "lift": 0.5668
+          }
+        },
+        "lift_W3_minus_W1": -0.4636,
+        "transfer_static": "不可迁移"
+      },
+      {
+        "label": "太乙真人+元流之子(坦克)",
+        "ids": [
+          186,
+          581
+        ],
+        "kpl_n": 50,
+        "kpl_wr": 0.62,
+        "kpl_lift": 0.0984,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2025-03",
+        "kpl_peak_n": 4,
+        "kpl_last2m_n": 2,
+        "kpl_recent": false,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 0,
+            "n_teams": 312,
+            "rate": 0.0,
+            "expected": 0.31,
+            "lift": 0.6174
+          },
+          "W2_1029_1110": {
+            "obs": 1,
+            "n_teams": 6322,
+            "rate": 0.00016,
+            "expected": 4.01,
+            "lift": 0.3324
+          },
+          "W3_1111_1119": {
+            "obs": 1,
+            "n_teams": 2742,
+            "rate": 0.00036,
+            "expected": 1.77,
+            "lift": 0.6618
+          }
+        },
+        "lift_W3_minus_W1": 0.0444,
+        "transfer_static": "不可迁移"
+      },
+      {
+        "label": "曹操+艾琳",
+        "ids": [
+          128,
+          155
+        ],
+        "kpl_n": 68,
+        "kpl_wr": 0.6324,
+        "kpl_lift": 0.0972,
+        "kpl_fdr": true,
+        "kpl_peak_month": "2026-10",
+        "kpl_peak_n": 12,
+        "kpl_last2m_n": 13,
+        "kpl_recent": true,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 0,
+            "n_teams": 312,
+            "rate": 0.0,
+            "expected": 1.35,
+            "lift": 0.2708
+          },
+          "W2_1029_1110": {
+            "obs": 27,
+            "n_teams": 6322,
+            "rate": 0.00427,
+            "expected": 23.91,
+            "lift": 1.1266
+          },
+          "W3_1111_1119": {
+            "obs": 27,
+            "n_teams": 2742,
+            "rate": 0.00985,
+            "expected": 17.71,
+            "lift": 1.5098
+          }
+        },
+        "lift_W3_minus_W1": 1.239,
+        "transfer_static": "不可迁移"
+      },
+      {
+        "label": "关羽+艾琳",
+        "ids": [
+          140,
+          155
+        ],
+        "kpl_n": 53,
+        "kpl_wr": 0.6415,
+        "kpl_lift": 0.0963,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2026-07",
+        "kpl_peak_n": 14,
+        "kpl_last2m_n": 4,
+        "kpl_recent": true,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 2,
+            "n_teams": 312,
+            "rate": 0.00641,
+            "expected": 1.33,
+            "lift": 1.3698
+          },
+          "W2_1029_1110": {
+            "obs": 17,
+            "n_teams": 6322,
+            "rate": 0.00269,
+            "expected": 21.25,
+            "lift": 0.8045
+          },
+          "W3_1111_1119": {
+            "obs": 21,
+            "n_teams": 2742,
+            "rate": 0.00766,
+            "expected": 18.68,
+            "lift": 1.121
+          }
+        },
+        "lift_W3_minus_W1": -0.2488,
+        "transfer_static": "需条件"
+      },
+      {
+        "label": "张良+敖隐",
+        "ids": [
+          156,
+          519
+        ],
+        "kpl_n": 45,
+        "kpl_wr": 0.6,
+        "kpl_lift": 0.0961,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2025-06",
+        "kpl_peak_n": 7,
+        "kpl_last2m_n": 3,
+        "kpl_recent": false,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 0,
+            "n_teams": 312,
+            "rate": 0.0,
+            "expected": 0.35,
+            "lift": 0.5855
+          },
+          "W2_1029_1110": {
+            "obs": 20,
+            "n_teams": 6322,
+            "rate": 0.00316,
+            "expected": 18.5,
+            "lift": 1.0788
+          },
+          "W3_1111_1119": {
+            "obs": 8,
+            "n_teams": 2742,
+            "rate": 0.00292,
+            "expected": 5.36,
+            "lift": 1.4497
+          }
+        },
+        "lift_W3_minus_W1": 0.8642,
+        "transfer_static": "不可迁移"
+      },
+      {
+        "label": "关羽+安琪拉",
+        "ids": [
+          140,
+          142
+        ],
+        "kpl_n": 50,
+        "kpl_wr": 0.6,
+        "kpl_lift": 0.0931,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2026-07",
+        "kpl_peak_n": 13,
+        "kpl_last2m_n": 5,
+        "kpl_recent": true,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 0,
+            "n_teams": 312,
+            "rate": 0.0,
+            "expected": 0.11,
+            "lift": 0.8257
+          },
+          "W2_1029_1110": {
+            "obs": 8,
+            "n_teams": 6322,
+            "rate": 0.00127,
+            "expected": 5.61,
+            "lift": 1.3901
+          },
+          "W3_1111_1119": {
+            "obs": 7,
+            "n_teams": 2742,
+            "rate": 0.00255,
+            "expected": 3.65,
+            "lift": 1.8063
+          }
+        },
+        "lift_W3_minus_W1": 0.9806,
+        "transfer_static": "不可迁移"
+      },
+      {
+        "label": "安琪拉+戈娅",
+        "ids": [
+          142,
+          548
+        ],
+        "kpl_n": 49,
+        "kpl_wr": 0.5918,
+        "kpl_lift": 0.0928,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2025-12",
+        "kpl_peak_n": 7,
+        "kpl_last2m_n": 2,
+        "kpl_recent": false,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 0,
+            "n_teams": 312,
+            "rate": 0.0,
+            "expected": 0.44,
+            "lift": 0.5318
+          },
+          "W2_1029_1110": {
+            "obs": 10,
+            "n_teams": 6322,
+            "rate": 0.00158,
+            "expected": 8.64,
+            "lift": 1.1487
+          },
+          "W3_1111_1119": {
+            "obs": 3,
+            "n_teams": 2742,
+            "rate": 0.00109,
+            "expected": 4.62,
+            "lift": 0.6842
+          }
+        },
+        "lift_W3_minus_W1": 0.1524,
+        "transfer_static": "需条件"
+      },
+      {
+        "label": "太乙真人+戈娅",
+        "ids": [
+          186,
+          548
+        ],
+        "kpl_n": 42,
+        "kpl_wr": 0.619,
+        "kpl_lift": 0.0917,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2025-08",
+        "kpl_peak_n": 6,
+        "kpl_last2m_n": 5,
+        "kpl_recent": true,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 1,
+            "n_teams": 312,
+            "rate": 0.00321,
+            "expected": 2.14,
+            "lift": 0.5679
+          },
+          "W2_1029_1110": {
+            "obs": 40,
+            "n_teams": 6322,
+            "rate": 0.00633,
+            "expected": 33.93,
+            "lift": 1.1765
+          },
+          "W3_1111_1119": {
+            "obs": 18,
+            "n_teams": 2742,
+            "rate": 0.00656,
+            "expected": 12.15,
+            "lift": 1.4627
+          }
+        },
+        "lift_W3_minus_W1": 0.8948,
+        "transfer_static": "需条件"
+      },
+      {
+        "label": "太乙真人+阿古朵",
+        "ids": [
+          186,
+          533
+        ],
+        "kpl_n": 59,
+        "kpl_wr": 0.5932,
+        "kpl_lift": 0.0916,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2025-02",
+        "kpl_peak_n": 12,
+        "kpl_last2m_n": 0,
+        "kpl_recent": false,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 1,
+            "n_teams": 312,
+            "rate": 0.00321,
+            "expected": 0.98,
+            "lift": 1.0149
+          },
+          "W2_1029_1110": {
+            "obs": 18,
+            "n_teams": 6322,
+            "rate": 0.00285,
+            "expected": 25.8,
+            "lift": 0.7033
+          },
+          "W3_1111_1119": {
+            "obs": 12,
+            "n_teams": 2742,
+            "rate": 0.00438,
+            "expected": 8.3,
+            "lift": 1.421
+          }
+        },
+        "lift_W3_minus_W1": 0.4061,
+        "transfer_static": "需条件"
+      },
+      {
+        "label": "杨戬+敖隐",
+        "ids": [
+          178,
+          519
+        ],
+        "kpl_n": 57,
+        "kpl_wr": 0.5965,
+        "kpl_lift": 0.0908,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2026-03",
+        "kpl_peak_n": 8,
+        "kpl_last2m_n": 7,
+        "kpl_recent": true,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 3,
+            "n_teams": 312,
+            "rate": 0.00962,
+            "expected": 1.87,
+            "lift": 1.4752
+          },
+          "W2_1029_1110": {
+            "obs": 32,
+            "n_teams": 6322,
+            "rate": 0.00506,
+            "expected": 29.6,
+            "lift": 1.0798
+          },
+          "W3_1111_1119": {
+            "obs": 8,
+            "n_teams": 2742,
+            "rate": 0.00292,
+            "expected": 7.71,
+            "lift": 1.0351
+          }
+        },
+        "lift_W3_minus_W1": -0.4401,
+        "transfer_static": "需条件"
+      },
+      {
+        "label": "张飞+戈娅",
+        "ids": [
+          171,
+          548
+        ],
+        "kpl_n": 116,
+        "kpl_wr": 0.6121,
+        "kpl_lift": 0.0903,
+        "kpl_fdr": true,
+        "kpl_peak_month": "2026-07",
+        "kpl_peak_n": 18,
+        "kpl_last2m_n": 13,
+        "kpl_recent": true,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 5,
+            "n_teams": 312,
+            "rate": 0.01603,
+            "expected": 2.84,
+            "lift": 1.6461
+          },
+          "W2_1029_1110": {
+            "obs": 32,
+            "n_teams": 6322,
+            "rate": 0.00506,
+            "expected": 37.53,
+            "lift": 0.8547
+          },
+          "W3_1111_1119": {
+            "obs": 32,
+            "n_teams": 2742,
+            "rate": 0.01167,
+            "expected": 18.72,
+            "lift": 1.691
+          }
+        },
+        "lift_W3_minus_W1": 0.0449,
+        "transfer_static": "需条件"
+      },
+      {
+        "label": "曹操+阿古朵",
+        "ids": [
+          128,
+          533
+        ],
+        "kpl_n": 54,
+        "kpl_wr": 0.5926,
+        "kpl_lift": 0.087,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2025-03",
+        "kpl_peak_n": 8,
+        "kpl_last2m_n": 2,
+        "kpl_recent": false,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 1,
+            "n_teams": 312,
+            "rate": 0.00321,
+            "expected": 1.11,
+            "lift": 0.9316
+          },
+          "W2_1029_1110": {
+            "obs": 24,
+            "n_teams": 6322,
+            "rate": 0.0038,
+            "expected": 21.58,
+            "lift": 1.1095
+          },
+          "W3_1111_1119": {
+            "obs": 12,
+            "n_teams": 2742,
+            "rate": 0.00438,
+            "expected": 9.24,
+            "lift": 1.2832
+          }
+        },
+        "lift_W3_minus_W1": 0.3516,
+        "transfer_static": "不可迁移"
+      },
+      {
+        "label": "张良+镜",
+        "ids": [
+          156,
+          531
+        ],
+        "kpl_n": 44,
+        "kpl_wr": 0.6136,
+        "kpl_lift": 0.0865,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2025-02",
+        "kpl_peak_n": 10,
+        "kpl_last2m_n": 0,
+        "kpl_recent": false,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 0,
+            "n_teams": 312,
+            "rate": 0.0,
+            "expected": 0.25,
+            "lift": 0.6637
+          },
+          "W2_1029_1110": {
+            "obs": 10,
+            "n_teams": 6322,
+            "rate": 0.00158,
+            "expected": 10.62,
+            "lift": 0.9438
+          },
+          "W3_1111_1119": {
+            "obs": 0,
+            "n_teams": 2742,
+            "rate": 0.0,
+            "expected": 3.03,
+            "lift": 0.1416
+          }
+        },
+        "lift_W3_minus_W1": -0.5221,
+        "transfer_static": "不可迁移"
+      },
+      {
+        "label": "鲁班大师+元流之子(坦克)",
+        "ids": [
+          525,
+          581
+        ],
+        "kpl_n": 95,
+        "kpl_wr": 0.6105,
+        "kpl_lift": 0.0861,
+        "kpl_fdr": true,
+        "kpl_peak_month": "2026-03",
+        "kpl_peak_n": 11,
+        "kpl_last2m_n": 3,
+        "kpl_recent": false,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 1,
+            "n_teams": 312,
+            "rate": 0.00321,
+            "expected": 0.32,
+            "lift": 1.831
+          },
+          "W2_1029_1110": {
+            "obs": 2,
+            "n_teams": 6322,
+            "rate": 0.00032,
+            "expected": 4.12,
+            "lift": 0.5408
+          },
+          "W3_1111_1119": {
+            "obs": 0,
+            "n_teams": 2742,
+            "rate": 0.0,
+            "expected": 1.78,
+            "lift": 0.2194
+          }
+        },
+        "lift_W3_minus_W1": -1.6116,
+        "transfer_static": "不可迁移"
+      },
+      {
+        "label": "公孙离+镜",
+        "ids": [
+          199,
+          531
+        ],
+        "kpl_n": 45,
+        "kpl_wr": 0.6,
+        "kpl_lift": 0.0857,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2025-12",
+        "kpl_peak_n": 7,
+        "kpl_last2m_n": 0,
+        "kpl_recent": false,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 2,
+            "n_teams": 312,
+            "rate": 0.00641,
+            "expected": 1.77,
+            "lift": 1.1004
+          },
+          "W2_1029_1110": {
+            "obs": 32,
+            "n_teams": 6322,
+            "rate": 0.00506,
+            "expected": 29.65,
+            "lift": 1.078
+          },
+          "W3_1111_1119": {
+            "obs": 10,
+            "n_teams": 2742,
+            "rate": 0.00365,
+            "expected": 8.24,
+            "lift": 1.2014
+          }
+        },
+        "lift_W3_minus_W1": 0.101,
+        "transfer_static": "不可迁移"
+      },
+      {
+        "label": "裴擒虎+蒙恬",
+        "ids": [
+          502,
+          527
+        ],
+        "kpl_n": 54,
+        "kpl_wr": 0.6111,
+        "kpl_lift": 0.0834,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2025-10",
+        "kpl_peak_n": 10,
+        "kpl_last2m_n": 3,
+        "kpl_recent": false,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 1,
+            "n_teams": 312,
+            "rate": 0.00321,
+            "expected": 0.64,
+            "lift": 1.3143
+          },
+          "W2_1029_1110": {
+            "obs": 21,
+            "n_teams": 6322,
+            "rate": 0.00332,
+            "expected": 21.72,
+            "lift": 0.9674
+          },
+          "W3_1111_1119": {
+            "obs": 8,
+            "n_teams": 2742,
+            "rate": 0.00292,
+            "expected": 7.75,
+            "lift": 1.0303
+          }
+        },
+        "lift_W3_minus_W1": -0.284,
+        "transfer_static": "需条件"
+      },
+      {
+        "label": "橘右京+戈娅",
+        "ids": [
+          163,
+          548
+        ],
+        "kpl_n": 62,
+        "kpl_wr": 0.6129,
+        "kpl_lift": 0.0792,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2026-02",
+        "kpl_peak_n": 11,
+        "kpl_last2m_n": 7,
+        "kpl_recent": true,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 1,
+            "n_teams": 312,
+            "rate": 0.00321,
+            "expected": 1.64,
+            "lift": 0.7019
+          },
+          "W2_1029_1110": {
+            "obs": 14,
+            "n_teams": 6322,
+            "rate": 0.00221,
+            "expected": 15.82,
+            "lift": 0.8882
+          },
+          "W3_1111_1119": {
+            "obs": 3,
+            "n_teams": 2742,
+            "rate": 0.00109,
+            "expected": 5.56,
+            "lift": 0.5774
+          }
+        },
+        "lift_W3_minus_W1": -0.1245,
+        "transfer_static": "需条件"
+      },
+      {
+        "label": "孙尚香+太乙真人",
+        "ids": [
+          111,
+          186
+        ],
+        "kpl_n": 283,
+        "kpl_wr": 0.523,
+        "kpl_lift": 0.008,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2025-06",
+        "kpl_peak_n": 36,
+        "kpl_last2m_n": 0,
+        "kpl_recent": false,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 1,
+            "n_teams": 312,
+            "rate": 0.00321,
+            "expected": 0.45,
+            "lift": 1.5754
+          },
+          "W2_1029_1110": {
+            "obs": 14,
+            "n_teams": 6322,
+            "rate": 0.00221,
+            "expected": 15.82,
+            "lift": 0.8884
+          },
+          "W3_1111_1119": {
+            "obs": 7,
+            "n_teams": 2742,
+            "rate": 0.00255,
+            "expected": 5.85,
+            "lift": 1.1819
+          }
+        },
+        "lift_W3_minus_W1": -0.3935,
+        "transfer_static": "需条件"
+      },
+      {
+        "label": "艾琳+盾山",
+        "ids": [
+          155,
+          509
+        ],
+        "kpl_n": 246,
+        "kpl_wr": 0.5528,
+        "kpl_lift": 0.0125,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2026-07",
+        "kpl_peak_n": 55,
+        "kpl_last2m_n": 36,
+        "kpl_recent": true,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 5,
+            "n_teams": 312,
+            "rate": 0.01603,
+            "expected": 1.09,
+            "lift": 3.4521
+          },
+          "W2_1029_1110": {
+            "obs": 60,
+            "n_teams": 6322,
+            "rate": 0.00949,
+            "expected": 18.84,
+            "lift": 3.1284
+          },
+          "W3_1111_1119": {
+            "obs": 25,
+            "n_teams": 2742,
+            "rate": 0.00912,
+            "expected": 11.2,
+            "lift": 2.1793
+          }
+        },
+        "lift_W3_minus_W1": -1.2728,
+        "transfer_static": "需条件"
+      },
+      {
+        "label": "鲁班七号+鲁班大师",
+        "ids": [
+          112,
+          525
+        ],
+        "kpl_n": 227,
+        "kpl_wr": 0.5154,
+        "kpl_lift": -0.0032,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2025-03",
+        "kpl_peak_n": 34,
+        "kpl_last2m_n": 0,
+        "kpl_recent": false,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 1,
+            "n_teams": 312,
+            "rate": 0.00321,
+            "expected": 0.64,
+            "lift": 1.3109
+          },
+          "W2_1029_1110": {
+            "obs": 9,
+            "n_teams": 6322,
+            "rate": 0.00142,
+            "expected": 7.82,
+            "lift": 1.1415
+          },
+          "W3_1111_1119": {
+            "obs": 6,
+            "n_teams": 2742,
+            "rate": 0.00219,
+            "expected": 3.28,
+            "lift": 1.7214
+          }
+        },
+        "lift_W3_minus_W1": 0.4105,
+        "transfer_static": "不可迁移"
+      },
+      {
+        "label": "王昭君+张良",
+        "ids": [
+          152,
+          156
+        ],
+        "kpl_n": 190,
+        "kpl_wr": 0.5105,
+        "kpl_lift": -0.0074,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2025-02",
+        "kpl_peak_n": 26,
+        "kpl_last2m_n": 2,
+        "kpl_recent": false,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 0,
+            "n_teams": 312,
+            "rate": 0.0,
+            "expected": 0.02,
+            "lift": 0.9672
+          },
+          "W2_1029_1110": {
+            "obs": 3,
+            "n_teams": 6322,
+            "rate": 0.00047,
+            "expected": 0.96,
+            "lift": 2.4036
+          },
+          "W3_1111_1119": {
+            "obs": 3,
+            "n_teams": 2742,
+            "rate": 0.00109,
+            "expected": 0.37,
+            "lift": 4.0239
+          }
+        },
+        "lift_W3_minus_W1": 3.0567,
+        "transfer_static": "不可迁移"
+      },
+      {
+        "label": "苏烈+沈梦溪",
+        "ids": [
+          194,
+          312
+        ],
+        "kpl_n": 185,
+        "kpl_wr": 0.4919,
+        "kpl_lift": -0.0025,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2026-07",
+        "kpl_peak_n": 29,
+        "kpl_last2m_n": 28,
+        "kpl_recent": true,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 0,
+            "n_teams": 312,
+            "rate": 0.0,
+            "expected": 1.83,
+            "lift": 0.2143
+          },
+          "W2_1029_1110": {
+            "obs": 50,
+            "n_teams": 6322,
+            "rate": 0.00791,
+            "expected": 64.3,
+            "lift": 0.7793
+          },
+          "W3_1111_1119": {
+            "obs": 26,
+            "n_teams": 2742,
+            "rate": 0.00948,
+            "expected": 27.29,
+            "lift": 0.9535
+          }
+        },
+        "lift_W3_minus_W1": 0.7392,
+        "transfer_static": "需条件"
+      },
+      {
+        "label": "苏烈+戈娅",
+        "ids": [
+          194,
+          548
+        ],
+        "kpl_n": 174,
+        "kpl_wr": 0.5345,
+        "kpl_lift": 0.0247,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2026-07",
+        "kpl_peak_n": 42,
+        "kpl_last2m_n": 20,
+        "kpl_recent": true,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 1,
+            "n_teams": 312,
+            "rate": 0.00321,
+            "expected": 2.59,
+            "lift": 0.4855
+          },
+          "W2_1029_1110": {
+            "obs": 67,
+            "n_teams": 6322,
+            "rate": 0.0106,
+            "expected": 46.74,
+            "lift": 1.429
+          },
+          "W3_1111_1119": {
+            "obs": 22,
+            "n_teams": 2742,
+            "rate": 0.00802,
+            "expected": 21.21,
+            "lift": 1.0366
+          }
+        },
+        "lift_W3_minus_W1": 0.5511,
+        "transfer_static": "需条件"
+      },
+      {
+        "label": "朵莉亚+杨戬",
+        "ids": [
+          159,
+          178
+        ],
+        "kpl_n": 174,
+        "kpl_wr": 0.477,
+        "kpl_lift": -0.0144,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2025-12",
+        "kpl_peak_n": 26,
+        "kpl_last2m_n": 12,
+        "kpl_recent": true,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 0,
+            "n_teams": 312,
+            "rate": 0.0,
+            "expected": 0.3,
+            "lift": 0.6266
+          },
+          "W2_1029_1110": {
+            "obs": 5,
+            "n_teams": 6322,
+            "rate": 0.00079,
+            "expected": 1.82,
+            "lift": 2.3758
+          },
+          "W3_1111_1119": {
+            "obs": 3,
+            "n_teams": 2742,
+            "rate": 0.00109,
+            "expected": 0.83,
+            "lift": 2.6326
+          }
+        },
+        "lift_W3_minus_W1": 2.006,
+        "transfer_static": "不可迁移"
+      },
+      {
+        "label": "公孙离+少司缘",
+        "ids": [
+          199,
+          577
+        ],
+        "kpl_n": 173,
+        "kpl_wr": 0.4624,
+        "kpl_lift": -0.0222,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2025-06",
+        "kpl_peak_n": 18,
+        "kpl_last2m_n": 1,
+        "kpl_recent": false,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 4,
+            "n_teams": 312,
+            "rate": 0.01282,
+            "expected": 4.42,
+            "lift": 0.9138
+          },
+          "W2_1029_1110": {
+            "obs": 72,
+            "n_teams": 6322,
+            "rate": 0.01139,
+            "expected": 59.66,
+            "lift": 1.205
+          },
+          "W3_1111_1119": {
+            "obs": 27,
+            "n_teams": 2742,
+            "rate": 0.00985,
+            "expected": 19.26,
+            "lift": 1.3919
+          }
+        },
+        "lift_W3_minus_W1": 0.4781,
+        "transfer_static": "需条件"
+      },
+      {
+        "label": "苍+少司缘",
+        "ids": [
+          177,
+          577
+        ],
+        "kpl_n": 166,
+        "kpl_wr": 0.512,
+        "kpl_lift": 0.0214,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2026-07",
+        "kpl_peak_n": 26,
+        "kpl_last2m_n": 12,
+        "kpl_recent": true,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 5,
+            "n_teams": 312,
+            "rate": 0.01603,
+            "expected": 2.24,
+            "lift": 2.0053
+          },
+          "W2_1029_1110": {
+            "obs": 57,
+            "n_teams": 6322,
+            "rate": 0.00902,
+            "expected": 50.34,
+            "lift": 1.1311
+          },
+          "W3_1111_1119": {
+            "obs": 21,
+            "n_teams": 2742,
+            "rate": 0.00766,
+            "expected": 16.92,
+            "lift": 1.2341
+          }
+        },
+        "lift_W3_minus_W1": -0.7712,
+        "transfer_static": "需条件"
+      },
+      {
+        "label": "沈梦溪+夏洛特",
+        "ids": [
+          312,
+          536
+        ],
+        "kpl_n": 160,
+        "kpl_wr": 0.425,
+        "kpl_lift": -0.0653,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2026-07",
+        "kpl_peak_n": 23,
+        "kpl_last2m_n": 10,
+        "kpl_recent": true,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 0,
+            "n_teams": 312,
+            "rate": 0.0,
+            "expected": 1.14,
+            "lift": 0.3047
+          },
+          "W2_1029_1110": {
+            "obs": 38,
+            "n_teams": 6322,
+            "rate": 0.00601,
+            "expected": 29.07,
+            "lift": 1.3019
+          },
+          "W3_1111_1119": {
+            "obs": 12,
+            "n_teams": 2742,
+            "rate": 0.00438,
+            "expected": 9.12,
+            "lift": 1.2988
+          }
+        },
+        "lift_W3_minus_W1": 0.9941,
+        "transfer_static": "需条件"
+      },
+      {
+        "label": "大司命+少司缘",
+        "ids": [
+          517,
+          577
+        ],
+        "kpl_n": 156,
+        "kpl_wr": 0.4295,
+        "kpl_lift": -0.0608,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2025-03",
+        "kpl_peak_n": 21,
+        "kpl_last2m_n": 7,
+        "kpl_recent": true,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 1,
+            "n_teams": 312,
+            "rate": 0.00321,
+            "expected": 0.73,
+            "lift": 1.221
+          },
+          "W2_1029_1110": {
+            "obs": 19,
+            "n_teams": 6322,
+            "rate": 0.00301,
+            "expected": 20.03,
+            "lift": 0.9496
+          },
+          "W3_1111_1119": {
+            "obs": 3,
+            "n_teams": 2742,
+            "rate": 0.00109,
+            "expected": 6.95,
+            "lift": 0.4698
+          }
+        },
+        "lift_W3_minus_W1": -0.7512,
+        "transfer_static": "需条件"
+      },
+      {
+        "label": "敖隐+夏洛特",
+        "ids": [
+          519,
+          536
+        ],
+        "kpl_n": 155,
+        "kpl_wr": 0.4839,
+        "kpl_lift": -0.0022,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2026-07",
+        "kpl_peak_n": 34,
+        "kpl_last2m_n": 8,
+        "kpl_recent": true,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 2,
+            "n_teams": 312,
+            "rate": 0.00641,
+            "expected": 1.89,
+            "lift": 1.0464
+          },
+          "W2_1029_1110": {
+            "obs": 48,
+            "n_teams": 6322,
+            "rate": 0.00759,
+            "expected": 39.49,
+            "lift": 1.2129
+          },
+          "W3_1111_1119": {
+            "obs": 14,
+            "n_teams": 2742,
+            "rate": 0.00511,
+            "expected": 10.66,
+            "lift": 1.2997
+          }
+        },
+        "lift_W3_minus_W1": 0.2533,
+        "transfer_static": "需条件"
+      },
+      {
+        "label": "戈娅+少司缘",
+        "ids": [
+          548,
+          577
+        ],
+        "kpl_n": 154,
+        "kpl_wr": 0.513,
+        "kpl_lift": 0.0056,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2026-02",
+        "kpl_peak_n": 21,
+        "kpl_last2m_n": 11,
+        "kpl_recent": true,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 2,
+            "n_teams": 312,
+            "rate": 0.00641,
+            "expected": 6.39,
+            "lift": 0.3629
+          },
+          "W2_1029_1110": {
+            "obs": 98,
+            "n_teams": 6322,
+            "rate": 0.0155,
+            "expected": 88.67,
+            "lift": 1.1046
+          },
+          "W3_1111_1119": {
+            "obs": 36,
+            "n_teams": 2742,
+            "rate": 0.01313,
+            "expected": 36.11,
+            "lift": 0.9969
+          }
+        },
+        "lift_W3_minus_W1": 0.634,
+        "transfer_static": "不可迁移"
+      },
+      {
+        "label": "狂铁+少司缘",
+        "ids": [
+          503,
+          577
+        ],
+        "kpl_n": 151,
+        "kpl_wr": 0.5166,
+        "kpl_lift": 0.0115,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2026-07",
+        "kpl_peak_n": 32,
+        "kpl_last2m_n": 6,
+        "kpl_recent": true,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 9,
+            "n_teams": 312,
+            "rate": 0.02885,
+            "expected": 5.44,
+            "lift": 1.5983
+          },
+          "W2_1029_1110": {
+            "obs": 118,
+            "n_teams": 6322,
+            "rate": 0.01866,
+            "expected": 92.81,
+            "lift": 1.27
+          },
+          "W3_1111_1119": {
+            "obs": 41,
+            "n_teams": 2742,
+            "rate": 0.01495,
+            "expected": 34.58,
+            "lift": 1.183
+          }
+        },
+        "lift_W3_minus_W1": -0.4153,
+        "transfer_static": "需条件"
+      },
+      {
+        "label": "夏侯惇+朵莉亚",
+        "ids": [
+          126,
+          159
+        ],
+        "kpl_n": 151,
+        "kpl_wr": 0.4503,
+        "kpl_lift": -0.0287,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2025-04",
+        "kpl_peak_n": 35,
+        "kpl_last2m_n": 0,
+        "kpl_recent": false,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 0,
+            "n_teams": 312,
+            "rate": 0.0,
+            "expected": 0.06,
+            "lift": 0.8856
+          },
+          "W2_1029_1110": {
+            "obs": 1,
+            "n_teams": 6322,
+            "rate": 0.00016,
+            "expected": 2.12,
+            "lift": 0.5715
+          },
+          "W3_1111_1119": {
+            "obs": 3,
+            "n_teams": 2742,
+            "rate": 0.00109,
+            "expected": 1.92,
+            "lift": 1.4433
+          }
+        },
+        "lift_W3_minus_W1": 0.5577,
+        "transfer_static": "不可迁移"
+      },
+      {
+        "label": "沈梦溪+戈娅",
+        "ids": [
+          312,
+          548
+        ],
+        "kpl_n": 145,
+        "kpl_wr": 0.5034,
+        "kpl_lift": -0.0146,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2026-07",
+        "kpl_peak_n": 22,
+        "kpl_last2m_n": 17,
+        "kpl_recent": true,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 2,
+            "n_teams": 312,
+            "rate": 0.00641,
+            "expected": 2.24,
+            "lift": 0.9131
+          },
+          "W2_1029_1110": {
+            "obs": 54,
+            "n_teams": 6322,
+            "rate": 0.00854,
+            "expected": 55.5,
+            "lift": 0.9731
+          },
+          "W3_1111_1119": {
+            "obs": 21,
+            "n_teams": 2742,
+            "rate": 0.00766,
+            "expected": 24.29,
+            "lift": 0.8672
+          }
+        },
+        "lift_W3_minus_W1": -0.0459,
+        "transfer_static": "不可迁移"
+      },
+      {
+        "label": "沈梦溪+狂铁",
+        "ids": [
+          312,
+          503
+        ],
+        "kpl_n": 145,
+        "kpl_wr": 0.5862,
+        "kpl_lift": 0.0704,
+        "kpl_fdr": true,
+        "kpl_peak_month": "2026-02",
+        "kpl_peak_n": 16,
+        "kpl_last2m_n": 14,
+        "kpl_recent": true,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 3,
+            "n_teams": 312,
+            "rate": 0.00962,
+            "expected": 2.18,
+            "lift": 1.3057
+          },
+          "W2_1029_1110": {
+            "obs": 47,
+            "n_teams": 6322,
+            "rate": 0.00743,
+            "expected": 58.65,
+            "lift": 0.803
+          },
+          "W3_1111_1119": {
+            "obs": 17,
+            "n_teams": 2742,
+            "rate": 0.0062,
+            "expected": 23.04,
+            "lift": 0.7434
+          }
+        },
+        "lift_W3_minus_W1": -0.5623,
+        "transfer_static": "需条件"
+      },
+      {
+        "label": "张飞+沈梦溪",
+        "ids": [
+          171,
+          312
+        ],
+        "kpl_n": 144,
+        "kpl_wr": 0.5,
+        "kpl_lift": -0.0063,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2026-01",
+        "kpl_peak_n": 20,
+        "kpl_last2m_n": 10,
+        "kpl_recent": true,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 1,
+            "n_teams": 312,
+            "rate": 0.00321,
+            "expected": 2.09,
+            "lift": 0.5781
+          },
+          "W2_1029_1110": {
+            "obs": 57,
+            "n_teams": 6322,
+            "rate": 0.00902,
+            "expected": 52.28,
+            "lift": 1.0894
+          },
+          "W3_1111_1119": {
+            "obs": 23,
+            "n_teams": 2742,
+            "rate": 0.00839,
+            "expected": 23.9,
+            "lift": 0.963
+          }
+        },
+        "lift_W3_minus_W1": 0.3849,
+        "transfer_static": "需条件"
+      },
+      {
+        "label": "公孙离+狂铁",
+        "ids": [
+          199,
+          503
+        ],
+        "kpl_n": 142,
+        "kpl_wr": 0.5423,
+        "kpl_lift": 0.0338,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2026-01",
+        "kpl_peak_n": 17,
+        "kpl_last2m_n": 7,
+        "kpl_recent": true,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 2,
+            "n_teams": 312,
+            "rate": 0.00641,
+            "expected": 2.87,
+            "lift": 0.7422
+          },
+          "W2_1029_1110": {
+            "obs": 25,
+            "n_teams": 6322,
+            "rate": 0.00395,
+            "expected": 27.55,
+            "lift": 0.9092
+          },
+          "W3_1111_1119": {
+            "obs": 10,
+            "n_teams": 2742,
+            "rate": 0.00365,
+            "expected": 9.53,
+            "lift": 1.0464
+          }
+        },
+        "lift_W3_minus_W1": 0.3042,
+        "transfer_static": "需条件"
+      },
+      {
+        "label": "公孙离+夏洛特",
+        "ids": [
+          199,
+          536
+        ],
+        "kpl_n": 131,
+        "kpl_wr": 0.4504,
+        "kpl_lift": -0.0326,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2025-06",
+        "kpl_peak_n": 16,
+        "kpl_last2m_n": 1,
+        "kpl_recent": false,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 5,
+            "n_teams": 312,
+            "rate": 0.01603,
+            "expected": 1.15,
+            "lift": 3.3388
+          },
+          "W2_1029_1110": {
+            "obs": 13,
+            "n_teams": 6322,
+            "rate": 0.00206,
+            "expected": 14.13,
+            "lift": 0.923
+          },
+          "W3_1111_1119": {
+            "obs": 6,
+            "n_teams": 2742,
+            "rate": 0.00219,
+            "expected": 3.68,
+            "lift": 1.5557
+          }
+        },
+        "lift_W3_minus_W1": -1.7831,
+        "transfer_static": "不可迁移"
+      },
+      {
+        "label": "大司命+戈娅",
+        "ids": [
+          517,
+          548
+        ],
+        "kpl_n": 130,
+        "kpl_wr": 0.5462,
+        "kpl_lift": 0.0298,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2026-01",
+        "kpl_peak_n": 15,
+        "kpl_last2m_n": 8,
+        "kpl_recent": true,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 0,
+            "n_teams": 312,
+            "rate": 0.0,
+            "expected": 0.44,
+            "lift": 0.5307
+          },
+          "W2_1029_1110": {
+            "obs": 6,
+            "n_teams": 6322,
+            "rate": 0.00095,
+            "expected": 8.93,
+            "lift": 0.6896
+          },
+          "W3_1111_1119": {
+            "obs": 6,
+            "n_teams": 2742,
+            "rate": 0.00219,
+            "expected": 3.7,
+            "lift": 1.5459
+          }
+        },
+        "lift_W3_minus_W1": 1.0152,
+        "transfer_static": "不可迁移"
+      },
+      {
+        "label": "大乔+元流之子(坦克)",
+        "ids": [
+          191,
+          581
+        ],
+        "kpl_n": 128,
+        "kpl_wr": 0.4688,
+        "kpl_lift": -0.041,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2025-02",
+        "kpl_peak_n": 36,
+        "kpl_last2m_n": 0,
+        "kpl_recent": false,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 1,
+            "n_teams": 312,
+            "rate": 0.00321,
+            "expected": 0.2,
+            "lift": 2.1325
+          },
+          "W2_1029_1110": {
+            "obs": 7,
+            "n_teams": 6322,
+            "rate": 0.00111,
+            "expected": 5.73,
+            "lift": 1.2034
+          },
+          "W3_1111_1119": {
+            "obs": 6,
+            "n_teams": 2742,
+            "rate": 0.00219,
+            "expected": 3.03,
+            "lift": 1.8426
+          }
+        },
+        "lift_W3_minus_W1": -0.2899,
+        "transfer_static": "不可迁移"
+      },
+      {
+        "label": "沈梦溪+敖隐",
+        "ids": [
+          312,
+          519
+        ],
+        "kpl_n": 127,
+        "kpl_wr": 0.4724,
+        "kpl_lift": -0.0259,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2026-07",
+        "kpl_peak_n": 18,
+        "kpl_last2m_n": 8,
+        "kpl_recent": true,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 4,
+            "n_teams": 312,
+            "rate": 0.01282,
+            "expected": 3.33,
+            "lift": 1.1736
+          },
+          "W2_1029_1110": {
+            "obs": 115,
+            "n_teams": 6322,
+            "rate": 0.01819,
+            "expected": 105.77,
+            "lift": 1.0868
+          },
+          "W3_1111_1119": {
+            "obs": 44,
+            "n_teams": 2742,
+            "rate": 0.01605,
+            "expected": 36.51,
+            "lift": 1.2025
+          }
+        },
+        "lift_W3_minus_W1": 0.0289,
+        "transfer_static": "不可迁移"
+      },
+      {
+        "label": "曹操+戈娅",
+        "ids": [
+          128,
+          548
+        ],
+        "kpl_n": 125,
+        "kpl_wr": 0.584,
+        "kpl_lift": 0.0528,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2026-01",
+        "kpl_peak_n": 15,
+        "kpl_last2m_n": 7,
+        "kpl_recent": true,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 7,
+            "n_teams": 312,
+            "rate": 0.02244,
+            "expected": 4.32,
+            "lift": 1.5555
+          },
+          "W2_1029_1110": {
+            "obs": 33,
+            "n_teams": 6322,
+            "rate": 0.00522,
+            "expected": 28.57,
+            "lift": 1.1523
+          },
+          "W3_1111_1119": {
+            "obs": 9,
+            "n_teams": 2742,
+            "rate": 0.00328,
+            "expected": 14.12,
+            "lift": 0.6497
+          }
+        },
+        "lift_W3_minus_W1": -0.9058,
+        "transfer_static": "需条件"
+      },
+      {
+        "label": "狂铁+戈娅",
+        "ids": [
+          503,
+          548
+        ],
+        "kpl_n": 125,
+        "kpl_wr": 0.584,
+        "kpl_lift": 0.0528,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2026-02",
+        "kpl_peak_n": 17,
+        "kpl_last2m_n": 6,
+        "kpl_recent": true,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 5,
+            "n_teams": 312,
+            "rate": 0.01603,
+            "expected": 3.83,
+            "lift": 1.2688
+          },
+          "W2_1029_1110": {
+            "obs": 52,
+            "n_teams": 6322,
+            "rate": 0.00823,
+            "expected": 42.0,
+            "lift": 1.2353
+          },
+          "W3_1111_1119": {
+            "obs": 18,
+            "n_teams": 2742,
+            "rate": 0.00656,
+            "expected": 17.63,
+            "lift": 1.0204
+          }
+        },
+        "lift_W3_minus_W1": -0.2484,
+        "transfer_static": "不可迁移"
+      },
+      {
+        "label": "夏洛特+戈娅",
+        "ids": [
+          536,
+          548
+        ],
+        "kpl_n": 120,
+        "kpl_wr": 0.525,
+        "kpl_lift": 0.0193,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2026-07",
+        "kpl_peak_n": 21,
+        "kpl_last2m_n": 10,
+        "kpl_recent": true,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 1,
+            "n_teams": 312,
+            "rate": 0.00321,
+            "expected": 1.48,
+            "lift": 0.7581
+          },
+          "W2_1029_1110": {
+            "obs": 22,
+            "n_teams": 6322,
+            "rate": 0.00348,
+            "expected": 21.36,
+            "lift": 1.0292
+          },
+          "W3_1111_1119": {
+            "obs": 7,
+            "n_teams": 2742,
+            "rate": 0.00255,
+            "expected": 7.05,
+            "lift": 0.994
+          }
+        },
+        "lift_W3_minus_W1": 0.2359,
+        "transfer_static": "不可迁移"
+      },
+      {
+        "label": "苍+狂铁",
+        "ids": [
+          177,
+          503
+        ],
+        "kpl_n": 120,
+        "kpl_wr": 0.475,
+        "kpl_lift": -0.0394,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2026-07",
+        "kpl_peak_n": 17,
+        "kpl_last2m_n": 4,
+        "kpl_recent": true,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 3,
+            "n_teams": 312,
+            "rate": 0.00962,
+            "expected": 1.9,
+            "lift": 1.458
+          },
+          "W2_1029_1110": {
+            "obs": 29,
+            "n_teams": 6322,
+            "rate": 0.00459,
+            "expected": 23.86,
+            "lift": 1.2109
+          },
+          "W3_1111_1119": {
+            "obs": 8,
+            "n_teams": 2742,
+            "rate": 0.00292,
+            "expected": 8.14,
+            "lift": 0.9839
+          }
+        },
+        "lift_W3_minus_W1": -0.4741,
+        "transfer_static": "不可迁移"
+      },
+      {
+        "label": "张飞+夏洛特",
+        "ids": [
+          171,
+          536
+        ],
+        "kpl_n": 120,
+        "kpl_wr": 0.4917,
+        "kpl_lift": -0.0024,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2026-01",
+        "kpl_peak_n": 13,
+        "kpl_last2m_n": 19,
+        "kpl_recent": true,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 1,
+            "n_teams": 312,
+            "rate": 0.00321,
+            "expected": 1.29,
+            "lift": 0.8398
+          },
+          "W2_1029_1110": {
+            "obs": 24,
+            "n_teams": 6322,
+            "rate": 0.0038,
+            "expected": 19.44,
+            "lift": 1.2288
+          },
+          "W3_1111_1119": {
+            "obs": 10,
+            "n_teams": 2742,
+            "rate": 0.00365,
+            "expected": 6.88,
+            "lift": 1.4232
+          }
+        },
+        "lift_W3_minus_W1": 0.5834,
+        "transfer_static": "不可迁移"
+      },
+      {
+        "label": "狄仁杰+杨玉环",
+        "ids": [
+          133,
+          176
+        ],
+        "kpl_n": 119,
+        "kpl_wr": 0.4874,
+        "kpl_lift": -0.0041,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2025-03",
+        "kpl_peak_n": 21,
+        "kpl_last2m_n": 0,
+        "kpl_recent": false,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 0,
+            "n_teams": 312,
+            "rate": 0.0,
+            "expected": 0.85,
+            "lift": 0.3709
+          },
+          "W2_1029_1110": {
+            "obs": 11,
+            "n_teams": 6322,
+            "rate": 0.00174,
+            "expected": 11.66,
+            "lift": 0.9457
+          },
+          "W3_1111_1119": {
+            "obs": 2,
+            "n_teams": 2742,
+            "rate": 0.00073,
+            "expected": 4.36,
+            "lift": 0.5141
+          }
+        },
+        "lift_W3_minus_W1": 0.1432,
+        "transfer_static": "不可迁移"
+      },
+      {
+        "label": "苍+苏烈",
+        "ids": [
+          177,
+          194
+        ],
+        "kpl_n": 119,
+        "kpl_wr": 0.4202,
+        "kpl_lift": -0.0729,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2025-08",
+        "kpl_peak_n": 17,
+        "kpl_last2m_n": 7,
+        "kpl_recent": true,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 2,
+            "n_teams": 312,
+            "rate": 0.00641,
+            "expected": 2.0,
+            "lift": 1.0002
+          },
+          "W2_1029_1110": {
+            "obs": 29,
+            "n_teams": 6322,
+            "rate": 0.00459,
+            "expected": 26.05,
+            "lift": 1.1109
+          },
+          "W3_1111_1119": {
+            "obs": 10,
+            "n_teams": 2742,
+            "rate": 0.00365,
+            "expected": 9.35,
+            "lift": 1.0662
+          }
+        },
+        "lift_W3_minus_W1": 0.066,
+        "transfer_static": "需条件"
+      },
+      {
+        "label": "铠+少司缘",
+        "ids": [
+          193,
+          577
+        ],
+        "kpl_n": 119,
+        "kpl_wr": 0.4622,
+        "kpl_lift": -0.0269,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2025-08",
+        "kpl_peak_n": 22,
+        "kpl_last2m_n": 12,
+        "kpl_recent": true,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 0,
+            "n_teams": 312,
+            "rate": 0.0,
+            "expected": 1.12,
+            "lift": 0.3095
+          },
+          "W2_1029_1110": {
+            "obs": 28,
+            "n_teams": 6322,
+            "rate": 0.00443,
+            "expected": 32.45,
+            "lift": 0.865
+          },
+          "W3_1111_1119": {
+            "obs": 11,
+            "n_teams": 2742,
+            "rate": 0.00401,
+            "expected": 10.96,
+            "lift": 1.0035
+          }
+        },
+        "lift_W3_minus_W1": 0.694,
+        "transfer_static": "需条件"
+      },
+      {
+        "label": "苏烈+夏洛特",
+        "ids": [
+          194,
+          536
+        ],
+        "kpl_n": 119,
+        "kpl_wr": 0.4454,
+        "kpl_lift": -0.0368,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2026-07",
+        "kpl_peak_n": 22,
+        "kpl_last2m_n": 16,
+        "kpl_recent": true,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 2,
+            "n_teams": 312,
+            "rate": 0.00641,
+            "expected": 1.23,
+            "lift": 1.448
+          },
+          "W2_1029_1110": {
+            "obs": 21,
+            "n_teams": 6322,
+            "rate": 0.00332,
+            "expected": 24.59,
+            "lift": 0.8571
+          },
+          "W3_1111_1119": {
+            "obs": 7,
+            "n_teams": 2742,
+            "rate": 0.00255,
+            "expected": 7.63,
+            "lift": 0.9221
+          }
+        },
+        "lift_W3_minus_W1": -0.5259,
+        "transfer_static": "需条件"
+      },
+      {
+        "label": "沈梦溪+阿古朵",
+        "ids": [
+          312,
+          533
+        ],
+        "kpl_n": 118,
+        "kpl_wr": 0.5339,
+        "kpl_lift": 0.0415,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2025-04",
+        "kpl_peak_n": 13,
+        "kpl_last2m_n": 4,
+        "kpl_recent": false,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 3,
+            "n_teams": 312,
+            "rate": 0.00962,
+            "expected": 1.46,
+            "lift": 1.7835
+          },
+          "W2_1029_1110": {
+            "obs": 43,
+            "n_teams": 6322,
+            "rate": 0.0068,
+            "expected": 41.4,
+            "lift": 1.0383
+          },
+          "W3_1111_1119": {
+            "obs": 20,
+            "n_teams": 2742,
+            "rate": 0.00729,
+            "expected": 16.39,
+            "lift": 1.2135
+          }
+        },
+        "lift_W3_minus_W1": -0.57,
+        "transfer_static": "不可迁移"
+      },
+      {
+        "label": "公孙离+沈梦溪",
+        "ids": [
+          199,
+          312
+        ],
+        "kpl_n": 116,
+        "kpl_wr": 0.5431,
+        "kpl_lift": 0.0478,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2026-01",
+        "kpl_peak_n": 19,
+        "kpl_last2m_n": 3,
+        "kpl_recent": false,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 1,
+            "n_teams": 312,
+            "rate": 0.00321,
+            "expected": 1.65,
+            "lift": 0.6963
+          },
+          "W2_1029_1110": {
+            "obs": 40,
+            "n_teams": 6322,
+            "rate": 0.00633,
+            "expected": 36.86,
+            "lift": 1.0841
+          },
+          "W3_1111_1119": {
+            "obs": 12,
+            "n_teams": 2742,
+            "rate": 0.00438,
+            "expected": 12.79,
+            "lift": 0.9405
+          }
+        },
+        "lift_W3_minus_W1": 0.2442,
+        "transfer_static": "不可迁移"
+      },
+      {
+        "label": "小乔+戈娅",
+        "ids": [
+          106,
+          548
+        ],
+        "kpl_n": 116,
+        "kpl_wr": 0.4914,
+        "kpl_lift": -0.023,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2026-01",
+        "kpl_peak_n": 22,
+        "kpl_last2m_n": 10,
+        "kpl_recent": true,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 5,
+            "n_teams": 312,
+            "rate": 0.01603,
+            "expected": 2.06,
+            "lift": 2.1451
+          },
+          "W2_1029_1110": {
+            "obs": 35,
+            "n_teams": 6322,
+            "rate": 0.00554,
+            "expected": 32.1,
+            "lift": 1.0891
+          },
+          "W3_1111_1119": {
+            "obs": 8,
+            "n_teams": 2742,
+            "rate": 0.00292,
+            "expected": 12.26,
+            "lift": 0.6661
+          }
+        },
+        "lift_W3_minus_W1": -1.479,
+        "transfer_static": "需条件"
+      },
+      {
+        "label": "苍+沈梦溪",
+        "ids": [
+          177,
+          312
+        ],
+        "kpl_n": 115,
+        "kpl_wr": 0.5478,
+        "kpl_lift": 0.0465,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2026-07",
+        "kpl_peak_n": 14,
+        "kpl_last2m_n": 6,
+        "kpl_recent": true,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 1,
+            "n_teams": 312,
+            "rate": 0.00321,
+            "expected": 1.35,
+            "lift": 0.8097
+          },
+          "W2_1029_1110": {
+            "obs": 27,
+            "n_teams": 6322,
+            "rate": 0.00427,
+            "expected": 31.94,
+            "lift": 0.8476
+          },
+          "W3_1111_1119": {
+            "obs": 16,
+            "n_teams": 2742,
+            "rate": 0.00584,
+            "expected": 10.95,
+            "lift": 1.4404
+          }
+        },
+        "lift_W3_minus_W1": 0.6307,
+        "transfer_static": "需条件"
+      },
+      {
+        "label": "狂铁+敖隐",
+        "ids": [
+          503,
+          519
+        ],
+        "kpl_n": 113,
+        "kpl_wr": 0.531,
+        "kpl_lift": 0.0195,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2026-07",
+        "kpl_peak_n": 19,
+        "kpl_last2m_n": 16,
+        "kpl_recent": true,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 3,
+            "n_teams": 312,
+            "rate": 0.00962,
+            "expected": 4.56,
+            "lift": 0.6912
+          },
+          "W2_1029_1110": {
+            "obs": 78,
+            "n_teams": 6322,
+            "rate": 0.01234,
+            "expected": 78.7,
+            "lift": 0.9912
+          },
+          "W3_1111_1119": {
+            "obs": 27,
+            "n_teams": 2742,
+            "rate": 0.00985,
+            "expected": 27.28,
+            "lift": 0.9901
+          }
+        },
+        "lift_W3_minus_W1": 0.2989,
+        "transfer_static": "需条件"
+      },
+      {
+        "label": "小乔+钟馗",
+        "ids": [
+          106,
+          175
+        ],
+        "kpl_n": 113,
+        "kpl_wr": 0.5487,
+        "kpl_lift": 0.0283,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2026-07",
+        "kpl_peak_n": 36,
+        "kpl_last2m_n": 36,
+        "kpl_recent": true,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 3,
+            "n_teams": 312,
+            "rate": 0.00962,
+            "expected": 0.54,
+            "lift": 3.3705
+          },
+          "W2_1029_1110": {
+            "obs": 17,
+            "n_teams": 6322,
+            "rate": 0.00269,
+            "expected": 9.0,
+            "lift": 1.843
+          },
+          "W3_1111_1119": {
+            "obs": 10,
+            "n_teams": 2742,
+            "rate": 0.00365,
+            "expected": 2.76,
+            "lift": 3.2209
+          }
+        },
+        "lift_W3_minus_W1": -0.1496,
+        "transfer_static": "需条件"
+      },
+      {
+        "label": "戈娅+空空儿",
+        "ids": [
+          548,
+          550
+        ],
+        "kpl_n": 110,
+        "kpl_wr": 0.5727,
+        "kpl_lift": 0.0379,
+        "kpl_fdr": false,
+        "kpl_peak_month": "2026-01",
+        "kpl_peak_n": 28,
+        "kpl_last2m_n": 2,
+        "kpl_recent": false,
+        "windows": {
+          "W1_1018_1028": {
+            "obs": 1,
+            "n_teams": 312,
+            "rate": 0.00321,
+            "expected": 0.53,
+            "lift": 1.461
+          },
+          "W2_1029_1110": {
+            "obs": 4,
+            "n_teams": 6322,
+            "rate": 0.00063,
+            "expected": 10.16,
+            "lift": 0.422
+          },
+          "W3_1111_1119": {
+            "obs": 4,
+            "n_teams": 2742,
+            "rate": 0.00146,
+            "expected": 5.77,
+            "lift": 0.7174
+          }
+        },
+        "lift_W3_minus_W1": -0.7436,
+        "transfer_static": "不可迁移"
+      }
+    ],
+    "interpretation": "diffusion predicts KPL-recent combos' dapan relative lift rises from W1 to W3 more than KPL-old combos (positive DiD)"
+  },
+  "task3": {
+    "n_labelled_games": 5952,
+    "n_counters_evaluated": 20,
+    "agreement_by_window": {
+      "W1_1018_1028": {
+        "n_pairs": 19,
+        "agrees": 13,
+        "rate": 0.6842,
+        "ci": [
+          0.4601,
+          0.8464
+        ],
+        "n_headtohead": 525
+      },
+      "W2_1029_1110": {
+        "n_pairs": 20,
+        "agrees": 7,
+        "rate": 0.35,
+        "ci": [
+          0.1812,
+          0.5671
+        ],
+        "n_headtohead": 14648
+      },
+      "W3_1111_1119": {
+        "n_pairs": 0,
+        "agrees": 0,
+        "rate": null,
+        "ci": null,
+        "n_headtohead": 0
+      }
+    },
+    "rows": [
+      {
+        "a": "司空震",
+        "b": "夏洛特",
+        "ids": [
+          537,
+          536
+        ],
+        "lane": "对抗路",
+        "kpl_n": 70,
+        "kpl_wr": 0.6571,
+        "d91_dir": 1,
+        "n91": 1649,
+        "transfer_static": "不可迁移",
+        "windows": {
+          "W1_1018_1028": {
+            "n": 17,
+            "wins": 9,
+            "wr": 0.5294,
+            "ci": [
+              0.3096,
+              0.7384
+            ],
+            "agrees_kpl": true
+          },
+          "W2_1029_1110": {
+            "n": 601,
+            "wins": 280,
+            "wr": 0.4659,
+            "ci": [
+              0.4264,
+              0.5059
+            ],
+            "agrees_kpl": false
+          },
+          "W3_1111_1119": {
+            "n": 0,
+            "wins": 0,
+            "wr": null,
+            "ci": null,
+            "agrees_kpl": null
+          }
+        }
+      },
+      {
+        "a": "盾山",
+        "b": "太乙真人",
+        "ids": [
+          509,
+          186
+        ],
+        "lane": "发育路",
+        "kpl_n": 65,
+        "kpl_wr": 0.6154,
+        "d91_dir": -1,
+        "n91": 1700,
+        "transfer_static": "不可迁移",
+        "windows": {
+          "W1_1018_1028": {
+            "n": 32,
+            "wins": 20,
+            "wr": 0.625,
+            "ci": [
+              0.4525,
+              0.7707
+            ],
+            "agrees_kpl": true
+          },
+          "W2_1029_1110": {
+            "n": 661,
+            "wins": 322,
+            "wr": 0.4871,
+            "ci": [
+              0.4492,
+              0.5252
+            ],
+            "agrees_kpl": false
+          },
+          "W3_1111_1119": {
+            "n": 0,
+            "wins": 0,
+            "wr": null,
+            "ci": null,
+            "agrees_kpl": null
+          }
+        }
+      },
+      {
+        "a": "铠",
+        "b": "大司命",
+        "ids": [
+          193,
+          517
+        ],
+        "lane": "打野",
+        "kpl_n": 54,
+        "kpl_wr": 0.6111,
+        "d91_dir": null,
+        "n91": null,
+        "transfer_static": "需条件",
+        "windows": {
+          "W1_1018_1028": {
+            "n": 10,
+            "wins": 2,
+            "wr": 0.2,
+            "ci": [
+              0.0567,
+              0.5098
+            ],
+            "agrees_kpl": false
+          },
+          "W2_1029_1110": {
+            "n": 268,
+            "wins": 145,
+            "wr": 0.541,
+            "ci": [
+              0.4812,
+              0.5997
+            ],
+            "agrees_kpl": true
+          },
+          "W3_1111_1119": {
+            "n": 0,
+            "wins": 0,
+            "wr": null,
+            "ci": null,
+            "agrees_kpl": null
+          }
+        }
+      },
+      {
+        "a": "女娲",
+        "b": "嬴政",
+        "ids": [
+          179,
+          110
+        ],
+        "lane": "中路",
+        "kpl_n": 66,
+        "kpl_wr": 0.6061,
+        "d91_dir": -1,
+        "n91": 602,
+        "transfer_static": "不可迁移",
+        "windows": {
+          "W1_1018_1028": {
+            "n": 20,
+            "wins": 9,
+            "wr": 0.45,
+            "ci": [
+              0.2582,
+              0.6579
+            ],
+            "agrees_kpl": false
+          },
+          "W2_1029_1110": {
+            "n": 562,
+            "wins": 274,
+            "wr": 0.4875,
+            "ci": [
+              0.4464,
+              0.5288
+            ],
+            "agrees_kpl": false
+          },
+          "W3_1111_1119": {
+            "n": 0,
+            "wins": 0,
+            "wr": null,
+            "ci": null,
+            "agrees_kpl": null
+          }
+        }
+      },
+      {
+        "a": "曹操",
+        "b": "司空震",
+        "ids": [
+          128,
+          537
+        ],
+        "lane": "对抗路",
+        "kpl_n": 53,
+        "kpl_wr": 0.6038,
+        "d91_dir": null,
+        "n91": null,
+        "transfer_static": "不可迁移",
+        "windows": {
+          "W1_1018_1028": {
+            "n": 31,
+            "wins": 18,
+            "wr": 0.5806,
+            "ci": [
+              0.4077,
+              0.7358
+            ],
+            "agrees_kpl": true
+          },
+          "W2_1029_1110": {
+            "n": 676,
+            "wins": 334,
+            "wr": 0.4941,
+            "ci": [
+              0.4565,
+              0.5317
+            ],
+            "agrees_kpl": false
+          },
+          "W3_1111_1119": {
+            "n": 0,
+            "wins": 0,
+            "wr": null,
+            "ci": null,
+            "agrees_kpl": null
+          }
+        }
+      },
+      {
+        "a": "大司命",
+        "b": "裴擒虎",
+        "ids": [
+          517,
+          502
+        ],
+        "lane": "打野",
+        "kpl_n": 58,
+        "kpl_wr": 0.6034,
+        "d91_dir": null,
+        "n91": null,
+        "transfer_static": "需条件",
+        "windows": {
+          "W1_1018_1028": {
+            "n": 24,
+            "wins": 14,
+            "wr": 0.5833,
+            "ci": [
+              0.3883,
+              0.7553
+            ],
+            "agrees_kpl": true
+          },
+          "W2_1029_1110": {
+            "n": 721,
+            "wins": 368,
+            "wr": 0.5104,
+            "ci": [
+              0.474,
+              0.5467
+            ],
+            "agrees_kpl": true
+          },
+          "W3_1111_1119": {
+            "n": 0,
+            "wins": 0,
+            "wr": null,
+            "ci": null,
+            "agrees_kpl": null
+          }
+        }
+      },
+      {
+        "a": "沈梦溪",
+        "b": "嬴政",
+        "ids": [
+          312,
+          110
+        ],
+        "lane": "中路",
+        "kpl_n": 72,
+        "kpl_wr": 0.5833,
+        "d91_dir": -1,
+        "n91": 597,
+        "transfer_static": "不可迁移",
+        "windows": {
+          "W1_1018_1028": {
+            "n": 20,
+            "wins": 12,
+            "wr": 0.6,
+            "ci": [
+              0.3866,
+              0.7812
+            ],
+            "agrees_kpl": true
+          },
+          "W2_1029_1110": {
+            "n": 680,
+            "wins": 325,
+            "wr": 0.4779,
+            "ci": [
+              0.4406,
+              0.5155
+            ],
+            "agrees_kpl": false
+          },
+          "W3_1111_1119": {
+            "n": 0,
+            "wins": 0,
+            "wr": null,
+            "ci": null,
+            "agrees_kpl": null
+          }
+        }
+      },
+      {
+        "a": "小乔",
+        "b": "沈梦溪",
+        "ids": [
+          106,
+          312
+        ],
+        "lane": "中路",
+        "kpl_n": 95,
+        "kpl_wr": 0.5789,
+        "d91_dir": null,
+        "n91": null,
+        "transfer_static": "不可迁移",
+        "windows": {
+          "W1_1018_1028": {
+            "n": 36,
+            "wins": 17,
+            "wr": 0.4722,
+            "ci": [
+              0.3199,
+              0.6299
+            ],
+            "agrees_kpl": false
+          },
+          "W2_1029_1110": {
+            "n": 1013,
+            "wins": 520,
+            "wr": 0.5133,
+            "ci": [
+              0.4826,
+              0.544
+            ],
+            "agrees_kpl": true
+          },
+          "W3_1111_1119": {
+            "n": 0,
+            "wins": 0,
+            "wr": null,
+            "ci": null,
+            "agrees_kpl": null
+          }
+        }
+      },
+      {
+        "a": "大司命",
+        "b": "夏侯惇",
+        "ids": [
+          517,
+          126
+        ],
+        "lane": "打野",
+        "kpl_n": 64,
+        "kpl_wr": 0.5781,
+        "d91_dir": null,
+        "n91": null,
+        "transfer_static": "不可迁移",
+        "windows": {
+          "W1_1018_1028": {
+            "n": 6,
+            "wins": 5,
+            "wr": 0.8333,
+            "ci": [
+              0.4365,
+              0.9699
+            ],
+            "agrees_kpl": true
+          },
+          "W2_1029_1110": {
+            "n": 280,
+            "wins": 128,
+            "wr": 0.4571,
+            "ci": [
+              0.3998,
+              0.5157
+            ],
+            "agrees_kpl": false
+          },
+          "W3_1111_1119": {
+            "n": 0,
+            "wins": 0,
+            "wr": null,
+            "ci": null,
+            "agrees_kpl": null
+          }
+        }
+      },
+      {
+        "a": "空空儿",
+        "b": "张飞",
+        "ids": [
+          550,
+          171
+        ],
+        "lane": "发育路",
+        "kpl_n": 61,
+        "kpl_wr": 0.5738,
+        "d91_dir": null,
+        "n91": null,
+        "transfer_static": "不可迁移",
+        "windows": {
+          "W1_1018_1028": {
+            "n": 24,
+            "wins": 15,
+            "wr": 0.625,
+            "ci": [
+              0.4271,
+              0.7884
+            ],
+            "agrees_kpl": true
+          },
+          "W2_1029_1110": {
+            "n": 539,
+            "wins": 273,
+            "wr": 0.5065,
+            "ci": [
+              0.4644,
+              0.5485
+            ],
+            "agrees_kpl": true
+          },
+          "W3_1111_1119": {
+            "n": 0,
+            "wins": 0,
+            "wr": null,
+            "ci": null,
+            "agrees_kpl": null
+          }
+        }
+      },
+      {
+        "a": "狂铁",
+        "b": "夏洛特",
+        "ids": [
+          503,
+          536
+        ],
+        "lane": "对抗路",
+        "kpl_n": 213,
+        "kpl_wr": 0.5728,
+        "d91_dir": -1,
+        "n91": 2335,
+        "transfer_static": "不可迁移",
+        "windows": {
+          "W1_1018_1028": {
+            "n": 30,
+            "wins": 15,
+            "wr": 0.5,
+            "ci": null,
+            "agrees_kpl": null
+          },
+          "W2_1029_1110": {
+            "n": 711,
+            "wins": 328,
+            "wr": 0.4613,
+            "ci": [
+              0.425,
+              0.4981
+            ],
+            "agrees_kpl": false
+          },
+          "W3_1111_1119": {
+            "n": 0,
+            "wins": 0,
+            "wr": null,
+            "ci": null,
+            "agrees_kpl": null
+          }
+        }
+      },
+      {
+        "a": "大司命",
+        "b": "阿古朵",
+        "ids": [
+          517,
+          533
+        ],
+        "lane": "打野",
+        "kpl_n": 91,
+        "kpl_wr": 0.5714,
+        "d91_dir": -1,
+        "n91": 519,
+        "transfer_static": "不可迁移",
+        "windows": {
+          "W1_1018_1028": {
+            "n": 15,
+            "wins": 10,
+            "wr": 0.6667,
+            "ci": [
+              0.4171,
+              0.8482
+            ],
+            "agrees_kpl": true
+          },
+          "W2_1029_1110": {
+            "n": 439,
+            "wins": 204,
+            "wr": 0.4647,
+            "ci": [
+              0.4185,
+              0.5115
+            ],
+            "agrees_kpl": false
+          },
+          "W3_1111_1119": {
+            "n": 0,
+            "wins": 0,
+            "wr": null,
+            "ci": null,
+            "agrees_kpl": null
+          }
+        }
+      },
+      {
+        "a": "空空儿",
+        "b": "少司缘",
+        "ids": [
+          550,
+          577
+        ],
+        "lane": "发育路",
+        "kpl_n": 65,
+        "kpl_wr": 0.5692,
+        "d91_dir": null,
+        "n91": null,
+        "transfer_static": "需条件",
+        "windows": {
+          "W1_1018_1028": {
+            "n": 41,
+            "wins": 24,
+            "wr": 0.5854,
+            "ci": [
+              0.4337,
+              0.7224
+            ],
+            "agrees_kpl": true
+          },
+          "W2_1029_1110": {
+            "n": 1122,
+            "wins": 540,
+            "wr": 0.4813,
+            "ci": [
+              0.4522,
+              0.5105
+            ],
+            "agrees_kpl": false
+          },
+          "W3_1111_1119": {
+            "n": 0,
+            "wins": 0,
+            "wr": null,
+            "ci": null,
+            "agrees_kpl": null
+          }
+        }
+      },
+      {
+        "a": "狂铁",
+        "b": "影",
+        "ids": [
+          503,
+          558
+        ],
+        "lane": "对抗路",
+        "kpl_n": 58,
+        "kpl_wr": 0.569,
+        "d91_dir": null,
+        "n91": null,
+        "transfer_static": "需条件",
+        "windows": {
+          "W1_1018_1028": {
+            "n": 30,
+            "wins": 16,
+            "wr": 0.5333,
+            "ci": [
+              0.3614,
+              0.6977
+            ],
+            "agrees_kpl": true
+          },
+          "W2_1029_1110": {
+            "n": 747,
+            "wins": 362,
+            "wr": 0.4846,
+            "ci": [
+              0.4489,
+              0.5204
+            ],
+            "agrees_kpl": false
+          },
+          "W3_1111_1119": {
+            "n": 0,
+            "wins": 0,
+            "wr": null,
+            "ci": null,
+            "agrees_kpl": null
+          }
+        }
+      },
+      {
+        "a": "安琪拉",
+        "b": "沈梦溪",
+        "ids": [
+          142,
+          312
+        ],
+        "lane": "中路",
+        "kpl_n": 67,
+        "kpl_wr": 0.5672,
+        "d91_dir": -1,
+        "n91": 1126,
+        "transfer_static": "不可迁移",
+        "windows": {
+          "W1_1018_1028": {
+            "n": 22,
+            "wins": 10,
+            "wr": 0.4545,
+            "ci": [
+              0.2692,
+              0.6534
+            ],
+            "agrees_kpl": false
+          },
+          "W2_1029_1110": {
+            "n": 732,
+            "wins": 373,
+            "wr": 0.5096,
+            "ci": [
+              0.4734,
+              0.5456
+            ],
+            "agrees_kpl": true
+          },
+          "W3_1111_1119": {
+            "n": 0,
+            "wins": 0,
+            "wr": null,
+            "ci": null,
+            "agrees_kpl": null
+          }
+        }
+      },
+      {
+        "a": "关羽",
+        "b": "马超",
+        "ids": [
+          140,
+          518
+        ],
+        "lane": "对抗路",
+        "kpl_n": 62,
+        "kpl_wr": 0.5645,
+        "d91_dir": -1,
+        "n91": 1447,
+        "transfer_static": "不可迁移",
+        "windows": {
+          "W1_1018_1028": {
+            "n": 33,
+            "wins": 24,
+            "wr": 0.7273,
+            "ci": [
+              0.5578,
+              0.8493
+            ],
+            "agrees_kpl": true
+          },
+          "W2_1029_1110": {
+            "n": 938,
+            "wins": 451,
+            "wr": 0.4808,
+            "ci": [
+              0.449,
+              0.5128
+            ],
+            "agrees_kpl": false
+          },
+          "W3_1111_1119": {
+            "n": 0,
+            "wins": 0,
+            "wr": null,
+            "ci": null,
+            "agrees_kpl": null
+          }
+        }
+      },
+      {
+        "a": "戈娅",
+        "b": "苍",
+        "ids": [
+          548,
+          177
+        ],
+        "lane": "游走",
+        "kpl_n": 55,
+        "kpl_wr": 0.5636,
+        "d91_dir": 1,
+        "n91": 2800,
+        "transfer_static": "不可迁移",
+        "windows": {
+          "W1_1018_1028": {
+            "n": 43,
+            "wins": 22,
+            "wr": 0.5116,
+            "ci": [
+              0.3675,
+              0.6538
+            ],
+            "agrees_kpl": true
+          },
+          "W2_1029_1110": {
+            "n": 713,
+            "wins": 369,
+            "wr": 0.5175,
+            "ci": [
+              0.4809,
+              0.554
+            ],
+            "agrees_kpl": true
+          },
+          "W3_1111_1119": {
+            "n": 0,
+            "wins": 0,
+            "wr": null,
+            "ci": null,
+            "agrees_kpl": null
+          }
+        }
+      },
+      {
+        "a": "敖隐",
+        "b": "苍",
+        "ids": [
+          519,
+          177
+        ],
+        "lane": "游走",
+        "kpl_n": 96,
+        "kpl_wr": 0.5625,
+        "d91_dir": null,
+        "n91": null,
+        "transfer_static": "需条件",
+        "windows": {
+          "W1_1018_1028": {
+            "n": 46,
+            "wins": 21,
+            "wr": 0.4565,
+            "ci": [
+              0.3215,
+              0.5982
+            ],
+            "agrees_kpl": false
+          },
+          "W2_1029_1110": {
+            "n": 1132,
+            "wins": 580,
+            "wr": 0.5124,
+            "ci": [
+              0.4833,
+              0.5414
+            ],
+            "agrees_kpl": true
+          },
+          "W3_1111_1119": {
+            "n": 0,
+            "wins": 0,
+            "wr": null,
+            "ci": null,
+            "agrees_kpl": null
+          }
+        }
+      },
+      {
+        "a": "女娲",
+        "b": "小乔",
+        "ids": [
+          179,
+          106
+        ],
+        "lane": "中路",
+        "kpl_n": 61,
+        "kpl_wr": 0.5574,
+        "d91_dir": 1,
+        "n91": 3760,
+        "transfer_static": "需条件",
+        "windows": {
+          "W1_1018_1028": {
+            "n": 36,
+            "wins": 16,
+            "wr": 0.4444,
+            "ci": [
+              0.2954,
+              0.6042
+            ],
+            "agrees_kpl": false
+          },
+          "W2_1029_1110": {
+            "n": 895,
+            "wins": 442,
+            "wr": 0.4939,
+            "ci": [
+              0.4612,
+              0.5266
+            ],
+            "agrees_kpl": false
+          },
+          "W3_1111_1119": {
+            "n": 0,
+            "wins": 0,
+            "wr": null,
+            "ci": null,
+            "agrees_kpl": null
+          }
+        }
+      },
+      {
+        "a": "沈梦溪",
+        "b": "嫦娥",
+        "ids": [
+          312,
+          515
+        ],
+        "lane": "中路",
+        "kpl_n": 109,
+        "kpl_wr": 0.5505,
+        "d91_dir": -1,
+        "n91": 6911,
+        "transfer_static": "不可迁移",
+        "windows": {
+          "W1_1018_1028": {
+            "n": 39,
+            "wins": 20,
+            "wr": 0.5128,
+            "ci": [
+              0.362,
+              0.6614
+            ],
+            "agrees_kpl": true
+          },
+          "W2_1029_1110": {
+            "n": 1218,
+            "wins": 592,
+            "wr": 0.486,
+            "ci": [
+              0.4581,
+              0.5141
+            ],
+            "agrees_kpl": false
+          },
+          "W3_1111_1119": {
+            "n": 0,
+            "wins": 0,
+            "wr": null,
+            "ci": null,
+            "agrees_kpl": null
+          }
+        }
+      }
+    ],
+    "interpretation": "diffusion predicts agreement with KPL counter direction rises W1->W3; chance level 0.5 (ties excluded), D9 notes small-n null=0.4253"
+  }
+}

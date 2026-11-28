@@ -1,0 +1,451 @@
+{
+  "protocol": "prereg_s11_label_audit.md",
+  "n_games": 44,
+  "template_struct_match": 44,
+  "n_keys": 176,
+  "n_keys_equal_sorted": 1,
+  "n_hero_positions": 880,
+  "n_hero_positions_equal_sorted": 5,
+  "n_games_with_any_difference": 44,
+  "differences": [
+    {
+      "battle_id": "48251408_57_1793527423",
+      "struct_ok": true,
+      "unsorted_keys": [
+        "ban/blue",
+        "ban/red",
+        "pick/blue",
+        "pick/red"
+      ]
+    },
+    {
+      "battle_id": "48251408_58_1793529836",
+      "struct_ok": true,
+      "unsorted_keys": [
+        "ban/blue",
+        "ban/red",
+        "pick/blue",
+        "pick/red"
+      ]
+    },
+    {
+      "battle_id": "48251408_59_1793532243",
+      "struct_ok": true,
+      "unsorted_keys": [
+        "ban/blue",
+        "ban/red",
+        "pick/blue",
+        "pick/red"
+      ]
+    },
+    {
+      "battle_id": "48251408_60_1793534213",
+      "struct_ok": true,
+      "unsorted_keys": [
+        "ban/blue",
+        "ban/red",
+        "pick/blue",
+        "pick/red"
+      ]
+    },
+    {
+      "battle_id": "48251408_61_1793535959",
+      "struct_ok": true,
+      "unsorted_keys": [
+        "ban/blue",
+        "ban/red",
+        "pick/blue",
+        "pick/red"
+      ]
+    },
+    {
+      "battle_id": "48251408_62_1793537710",
+      "struct_ok": true,
+      "unsorted_keys": [
+        "ban/blue",
+        "ban/red",
+        "pick/blue",
+        "pick/red"
+      ]
+    },
+    {
+      "battle_id": "48251408_66_1793613916",
+      "struct_ok": true,
+      "unsorted_keys": [
+        "ban/blue",
+        "ban/red",
+        "pick/blue",
+        "pick/red"
+      ]
+    },
+    {
+      "battle_id": "48251408_67_1793615953",
+      "struct_ok": true,
+      "unsorted_keys": [
+        "ban/blue",
+        "ban/red",
+        "pick/blue",
+        "pick/red"
+      ]
+    },
+    {
+      "battle_id": "48251408_68_1793617914",
+      "struct_ok": true,
+      "unsorted_keys": [
+        "ban/blue",
+        "ban/red",
+        "pick/blue",
+        "pick/red"
+      ]
+    },
+    {
+      "battle_id": "48251408_69_1793619842",
+      "struct_ok": true,
+      "unsorted_keys": [
+        "ban/blue",
+        "ban/red",
+        "pick/blue",
+        "pick/red"
+      ]
+    },
+    {
+      "battle_id": "48251408_73_1793700299",
+      "struct_ok": true,
+      "unsorted_keys": [
+        "ban/blue",
+        "ban/red",
+        "pick/blue",
+        "pick/red"
+      ]
+    },
+    {
+      "battle_id": "48251408_74_1793702639",
+      "struct_ok": true,
+      "unsorted_keys": [
+        "ban/blue",
+        "ban/red",
+        "pick/blue",
+        "pick/red"
+      ]
+    },
+    {
+      "battle_id": "48251408_75_1793704663",
+      "struct_ok": true,
+      "unsorted_keys": [
+        "ban/blue",
+        "ban/red",
+        "pick/blue",
+        "pick/red"
+      ]
+    },
+    {
+      "battle_id": "48251408_76_1793706827",
+      "struct_ok": true,
+      "unsorted_keys": [
+        "ban/blue",
+        "ban/red",
+        "pick/blue",
+        "pick/red"
+      ]
+    },
+    {
+      "battle_id": "48251408_77_1793708554",
+      "struct_ok": true,
+      "unsorted_keys": [
+        "ban/blue",
+        "ban/red",
+        "pick/blue",
+        "pick/red"
+      ]
+    },
+    {
+      "battle_id": "48251408_78_1793710940",
+      "struct_ok": true,
+      "unsorted_keys": [
+        "ban/blue",
+        "ban/red",
+        "pick/blue",
+        "pick/red"
+      ]
+    },
+    {
+      "battle_id": "48251408_82_1793786877",
+      "struct_ok": true,
+      "unsorted_keys": [
+        "ban/blue",
+        "ban/red",
+        "pick/blue",
+        "pick/red"
+      ]
+    },
+    {
+      "battle_id": "48251408_83_1793788803",
+      "struct_ok": true,
+      "unsorted_keys": [
+        "ban/blue",
+        "ban/red",
+        "pick/blue",
+        "pick/red"
+      ]
+    },
+    {
+      "battle_id": "48251408_84_1793791077",
+      "struct_ok": true,
+      "unsorted_keys": [
+        "ban/blue",
+        "ban/red",
+        "pick/blue",
+        "pick/red"
+      ]
+    },
+    {
+      "battle_id": "48251408_85_1793793603",
+      "struct_ok": true,
+      "unsorted_keys": [
+        "ban/blue",
+        "ban/red",
+        "pick/blue",
+        "pick/red"
+      ]
+    },
+    {
+      "battle_id": "48251408_86_1793795537",
+      "struct_ok": true,
+      "unsorted_keys": [
+        "ban/red",
+        "pick/blue",
+        "pick/red"
+      ]
+    },
+    {
+      "battle_id": "48251408_87_1793797336",
+      "struct_ok": true,
+      "unsorted_keys": [
+        "ban/blue",
+        "ban/red",
+        "pick/blue",
+        "pick/red"
+      ]
+    },
+    {
+      "battle_id": "48251408_90_1793873109",
+      "struct_ok": true,
+      "unsorted_keys": [
+        "ban/blue",
+        "ban/red",
+        "pick/blue",
+        "pick/red"
+      ]
+    },
+    {
+      "battle_id": "48251408_91_1793875287",
+      "struct_ok": true,
+      "unsorted_keys": [
+        "ban/blue",
+        "ban/red",
+        "pick/blue",
+        "pick/red"
+      ]
+    },
+    {
+      "battle_id": "48251408_92_1793877150",
+      "struct_ok": true,
+      "unsorted_keys": [
+        "ban/blue",
+        "ban/red",
+        "pick/blue",
+        "pick/red"
+      ]
+    },
+    {
+      "battle_id": "48251408_93_1793879085",
+      "struct_ok": true,
+      "unsorted_keys": [
+        "ban/blue",
+        "ban/red",
+        "pick/blue",
+        "pick/red"
+      ]
+    },
+    {
+      "battle_id": "48251408_94_1793880976",
+      "struct_ok": true,
+      "unsorted_keys": [
+        "ban/blue",
+        "ban/red",
+        "pick/blue",
+        "pick/red"
+      ]
+    },
+    {
+      "battle_id": "48251408_95_1793882985",
+      "struct_ok": true,
+      "unsorted_keys": [
+        "ban/blue",
+        "ban/red",
+        "pick/blue",
+        "pick/red"
+      ]
+    },
+    {
+      "battle_id": "48251408_99_1793959588",
+      "struct_ok": true,
+      "unsorted_keys": [
+        "ban/blue",
+        "ban/red",
+        "pick/blue",
+        "pick/red"
+      ]
+    },
+    {
+      "battle_id": "48251408_100_1793961764",
+      "struct_ok": true,
+      "unsorted_keys": [
+        "ban/blue",
+        "ban/red",
+        "pick/blue",
+        "pick/red"
+      ]
+    },
+    {
+      "battle_id": "48251408_101_1793963714",
+      "struct_ok": true,
+      "unsorted_keys": [
+        "ban/blue",
+        "ban/red",
+        "pick/blue",
+        "pick/red"
+      ]
+    },
+    {
+      "battle_id": "48251408_102_1793965752",
+      "struct_ok": true,
+      "unsorted_keys": [
+        "ban/blue",
+        "ban/red",
+        "pick/blue",
+        "pick/red"
+      ]
+    },
+    {
+      "battle_id": "48251408_103_1793967373",
+      "struct_ok": true,
+      "unsorted_keys": [
+        "ban/blue",
+        "ban/red",
+        "pick/blue",
+        "pick/red"
+      ]
+    },
+    {
+      "battle_id": "48251408_104_1793969231",
+      "struct_ok": true,
+      "unsorted_keys": [
+        "ban/blue",
+        "ban/red",
+        "pick/blue",
+        "pick/red"
+      ]
+    },
+    {
+      "battle_id": "48251408_107_1794045995",
+      "struct_ok": true,
+      "unsorted_keys": [
+        "ban/blue",
+        "ban/red",
+        "pick/blue",
+        "pick/red"
+      ]
+    },
+    {
+      "battle_id": "48251408_108_1794048257",
+      "struct_ok": true,
+      "unsorted_keys": [
+        "ban/blue",
+        "ban/red",
+        "pick/blue",
+        "pick/red"
+      ]
+    },
+    {
+      "battle_id": "48251408_109_1794050091",
+      "struct_ok": true,
+      "unsorted_keys": [
+        "ban/blue",
+        "ban/red",
+        "pick/blue",
+        "pick/red"
+      ]
+    },
+    {
+      "battle_id": "48251408_110_1794051866",
+      "struct_ok": true,
+      "unsorted_keys": [
+        "ban/blue",
+        "ban/red",
+        "pick/blue",
+        "pick/red"
+      ]
+    },
+    {
+      "battle_id": "48251408_114_1794132383",
+      "struct_ok": true,
+      "unsorted_keys": [
+        "ban/blue",
+        "ban/red",
+        "pick/blue",
+        "pick/red"
+      ]
+    },
+    {
+      "battle_id": "48251408_115_1794134728",
+      "struct_ok": true,
+      "unsorted_keys": [
+        "ban/blue",
+        "ban/red",
+        "pick/blue",
+        "pick/red"
+      ]
+    },
+    {
+      "battle_id": "48251408_116_1794136512",
+      "struct_ok": true,
+      "unsorted_keys": [
+        "ban/blue",
+        "ban/red",
+        "pick/blue",
+        "pick/red"
+      ]
+    },
+    {
+      "battle_id": "48251408_117_1794138341",
+      "struct_ok": true,
+      "unsorted_keys": [
+        "ban/blue",
+        "ban/red",
+        "pick/blue",
+        "pick/red"
+      ]
+    },
+    {
+      "battle_id": "48251408_118_1794140190",
+      "struct_ok": true,
+      "unsorted_keys": [
+        "ban/blue",
+        "ban/red",
+        "pick/blue",
+        "pick/red"
+      ]
+    },
+    {
+      "battle_id": "48251408_119_1794141996",
+      "struct_ok": true,
+      "unsorted_keys": [
+        "ban/blue",
+        "ban/red",
+        "pick/blue",
+        "pick/red"
+      ]
+    }
+  ]
+}

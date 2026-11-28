@@ -1,0 +1,22 @@
+{
+  "N": 191,
+  "observed_reproduced": 80,
+  "observed_rate": 0.4188,
+  "expected_if_91m_rates_true": 0.5007,
+  "expected_if_true_effect_zero": 0.4254,
+  "mc_null_p": 0.5971,
+  "p_d3_vs_50": 0.02969,
+  "expected_under_shrink": {
+    "0": 0.5007,
+    "50": 0.4953,
+    "100": 0.4909,
+    "200": 0.4841,
+    "400": 0.4749,
+    "800": 0.4641,
+    "1200": 0.4576,
+    "2000": 0.45,
+    "4000": 0.4413
+  },
+  "k0_needed_to_match_observed": 20000.0,
+  "note": "repro_prob(n,p)=P(wr>0.5|good) or P(wr<0.5|hard) given true p and n; ties excluded -> even small n gives <50% even at p=0.5"
+}

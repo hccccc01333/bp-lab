@@ -1,0 +1,342 @@
+{
+  "status": "D18_exploratory",
+  "boundary": [
+    "all daily/KPL signals are as-of (strictly earlier than game date)",
+    "T tier and official relations are post-hoc snapshots; descriptive only",
+    "BP rows lack explicit order column; row order within game used as proxy for pick sequence",
+    "win labels are game-level and capture-biased; AUC is descriptive, not causal"
+  ],
+  "P_pick_agreement": {
+    "巅峰千强.pick_rate": {
+      "top1": 0.0679,
+      "top3": 0.1499,
+      "mean_pct_rank": 0.2066,
+      "n": 46880,
+      "top3_early": 0.1522,
+      "top3_late": 0.1464
+    },
+    "巅峰千强.ban_rate": {
+      "top1": 0.0759,
+      "top3": 0.1813,
+      "mean_pct_rank": 0.2214,
+      "n": 46880,
+      "top3_early": 0.1904,
+      "top3_late": 0.1678
+    },
+    "巅峰千强.win_rate": {
+      "top1": 0.0021,
+      "top3": 0.0083,
+      "mean_pct_rank": 0.4096,
+      "n": 46880,
+      "top3_early": 0.0085,
+      "top3_late": 0.0079
+    },
+    "巅峰千强.heat": {
+      "top1": 0.0871,
+      "top3": 0.1844,
+      "mean_pct_rank": 0.2037,
+      "n": 46880,
+      "top3_early": 0.1932,
+      "top3_late": 0.1712
+    },
+    "顶端排位.pick_rate": {
+      "top1": 0.0053,
+      "top3": 0.0221,
+      "mean_pct_rank": 0.4404,
+      "n": 46880,
+      "top3_early": 0.0231,
+      "top3_late": 0.0206
+    },
+    "顶端排位.ban_rate": {
+      "top1": 0.0166,
+      "top3": 0.023,
+      "mean_pct_rank": 0.3934,
+      "n": 46880,
+      "top3_early": 0.0236,
+      "top3_late": 0.022
+    },
+    "顶端排位.win_rate": {
+      "top1": 0.0038,
+      "top3": 0.0145,
+      "mean_pct_rank": 0.444,
+      "n": 46880,
+      "top3_early": 0.0119,
+      "top3_late": 0.0184
+    },
+    "顶端排位.heat": {
+      "top1": 0.0871,
+      "top3": 0.1844,
+      "mean_pct_rank": 0.2037,
+      "n": 46880,
+      "top3_early": 0.1932,
+      "top3_late": 0.1712
+    },
+    "全分段.pick_rate": {
+      "top1": 0.0025,
+      "top3": 0.0129,
+      "mean_pct_rank": 0.4646,
+      "n": 46880,
+      "top3_early": 0.0127,
+      "top3_late": 0.0132
+    },
+    "全分段.ban_rate": {
+      "top1": 0.008,
+      "top3": 0.0202,
+      "mean_pct_rank": 0.4335,
+      "n": 46880,
+      "top3_early": 0.0193,
+      "top3_late": 0.0216
+    },
+    "全分段.win_rate": {
+      "top1": 0.0035,
+      "top3": 0.0131,
+      "mean_pct_rank": 0.5196,
+      "n": 46880,
+      "top3_early": 0.01,
+      "top3_late": 0.0178
+    },
+    "全分段.heat": {
+      "top1": 0.0871,
+      "top3": 0.1844,
+      "mean_pct_rank": 0.2037,
+      "n": 46880,
+      "top3_early": 0.1932,
+      "top3_late": 0.1712
+    },
+    "1350+.pick_rate": {
+      "top1": 0.0258,
+      "top3": 0.0651,
+      "mean_pct_rank": 0.3268,
+      "n": 46880,
+      "top3_early": 0.0614,
+      "top3_late": 0.0707
+    },
+    "1350+.ban_rate": {
+      "top1": 0.0632,
+      "top3": 0.0965,
+      "mean_pct_rank": 0.3305,
+      "n": 46880,
+      "top3_early": 0.108,
+      "top3_late": 0.0794
+    },
+    "1350+.win_rate": {
+      "top1": 0.0039,
+      "top3": 0.042,
+      "mean_pct_rank": 0.4211,
+      "n": 46880,
+      "top3_early": 0.0454,
+      "top3_late": 0.0369
+    },
+    "1350+.heat": {
+      "top1": 0.0871,
+      "top3": 0.1844,
+      "mean_pct_rank": 0.2037,
+      "n": 46880,
+      "top3_early": 0.1932,
+      "top3_late": 0.1712
+    },
+    "赛事.pick_rate": {
+      "top1": 0.0325,
+      "top3": 0.0819,
+      "mean_pct_rank": 0.2957,
+      "n": 46880,
+      "top3_early": 0.0828,
+      "top3_late": 0.0805
+    },
+    "赛事.ban_rate": {
+      "top1": 0.0447,
+      "top3": 0.0838,
+      "mean_pct_rank": 0.2989,
+      "n": 46880,
+      "top3_early": 0.0866,
+      "top3_late": 0.0797
+    },
+    "赛事.win_rate": {
+      "top1": 0.0042,
+      "top3": 0.0142,
+      "mean_pct_rank": 0.3785,
+      "n": 46880,
+      "top3_early": 0.0159,
+      "top3_late": 0.0116
+    },
+    "赛事.heat": {
+      "top1": 0.0375,
+      "top3": 0.1578,
+      "mean_pct_rank": 0.2127,
+      "n": 46880,
+      "top3_early": 0.1655,
+      "top3_late": 0.1463
+    },
+    "tier_posthoc": {
+      "top1": 0.0178,
+      "top3": 0.0648,
+      "mean_pct_rank": 0.3852,
+      "n": 46880,
+      "top3_early": 0.0631,
+      "top3_late": 0.0674
+    },
+    "kpl_pick_asof": {
+      "top1": 0.0223,
+      "top3": 0.0946,
+      "mean_pct_rank": 0.2987,
+      "n": 46880,
+      "top3_early": 0.097,
+      "top3_late": 0.0909
+    },
+    "kpl_ban_asof": {
+      "top1": 0.0496,
+      "top3": 0.1071,
+      "mean_pct_rank": 0.3023,
+      "n": 46880,
+      "top3_early": 0.1116,
+      "top3_late": 0.1005
+    }
+  },
+  "B_ban_top10_coverage": {
+    "巅峰千强.pick_rate": {
+      "covered_per_game": 3.025,
+      "rate": 0.3025,
+      "n": 4688
+    },
+    "巅峰千强.ban_rate": {
+      "covered_per_game": 6.065,
+      "rate": 0.6065,
+      "n": 4688
+    },
+    "巅峰千强.win_rate": {
+      "covered_per_game": 0.554,
+      "rate": 0.0554,
+      "n": 4688
+    },
+    "巅峰千强.heat": {
+      "covered_per_game": 6.015,
+      "rate": 0.6015,
+      "n": 4688
+    },
+    "顶端排位.pick_rate": {
+      "covered_per_game": 0.301,
+      "rate": 0.0301,
+      "n": 4688
+    },
+    "顶端排位.ban_rate": {
+      "covered_per_game": 2.6,
+      "rate": 0.26,
+      "n": 4688
+    },
+    "顶端排位.win_rate": {
+      "covered_per_game": 1.424,
+      "rate": 0.1424,
+      "n": 4688
+    },
+    "顶端排位.heat": {
+      "covered_per_game": 6.015,
+      "rate": 0.6015,
+      "n": 4688
+    },
+    "全分段.pick_rate": {
+      "covered_per_game": 0.158,
+      "rate": 0.0158,
+      "n": 4688
+    },
+    "全分段.ban_rate": {
+      "covered_per_game": 1.019,
+      "rate": 0.1019,
+      "n": 4688
+    },
+    "全分段.win_rate": {
+      "covered_per_game": 0.413,
+      "rate": 0.0413,
+      "n": 4688
+    },
+    "全分段.heat": {
+      "covered_per_game": 6.015,
+      "rate": 0.6015,
+      "n": 4688
+    },
+    "1350+.pick_rate": {
+      "covered_per_game": 0.864,
+      "rate": 0.0864,
+      "n": 4688
+    },
+    "1350+.ban_rate": {
+      "covered_per_game": 3.885,
+      "rate": 0.3885,
+      "n": 4688
+    },
+    "1350+.win_rate": {
+      "covered_per_game": 1.401,
+      "rate": 0.1401,
+      "n": 4688
+    },
+    "1350+.heat": {
+      "covered_per_game": 6.015,
+      "rate": 0.6015,
+      "n": 4688
+    },
+    "赛事.pick_rate": {
+      "covered_per_game": 1.774,
+      "rate": 0.1774,
+      "n": 4688
+    },
+    "赛事.ban_rate": {
+      "covered_per_game": 4.752,
+      "rate": 0.4752,
+      "n": 4688
+    },
+    "赛事.win_rate": {
+      "covered_per_game": 0.097,
+      "rate": 0.0097,
+      "n": 4688
+    },
+    "赛事.heat": {
+      "covered_per_game": 5.658,
+      "rate": 0.5658,
+      "n": 4688
+    },
+    "tier_posthoc": {
+      "covered_per_game": 0.81,
+      "rate": 0.081,
+      "n": 4688
+    },
+    "kpl_pick_asof": {
+      "covered_per_game": 1.684,
+      "rate": 0.1684,
+      "n": 4688
+    },
+    "kpl_ban_asof": {
+      "covered_per_game": 4.687,
+      "rate": 0.4687,
+      "n": 4688
+    }
+  },
+  "B_random_baseline_coverage": 0.0752,
+  "W_win_auc_by_bracket_winrate": {
+    "巅峰千强.win_rate": {
+      "auc": 0.4962,
+      "n": 4688
+    },
+    "顶端排位.win_rate": {
+      "auc": 0.5069,
+      "n": 4688
+    },
+    "全分段.win_rate": {
+      "auc": 0.5026,
+      "n": 4688
+    },
+    "1350+.win_rate": {
+      "auc": 0.4996,
+      "n": 4688
+    },
+    "赛事.win_rate": {
+      "auc": 0.509,
+      "n": 4688
+    }
+  },
+  "D_relation_lift": {
+    "partner_observed": 0.022,
+    "partner_null": 0.0206,
+    "counter_observed": 0.0451,
+    "counter_null": 0.0471,
+    "note": "post-hoc 官网关系；lift=observed/null，>1 表示大盘组合中该关系超随机共现"
+  }
+}

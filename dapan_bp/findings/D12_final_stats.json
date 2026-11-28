@@ -1,0 +1,30 @@
+{
+  "ban_level_test": {
+    "kpl_vs_dapan_early": {
+      "r": -0.2651,
+      "p": 0.52577,
+      "n": 8
+    },
+    "kpl_vs_dapan_late": {
+      "r": -0.7274,
+      "p": 0.04083,
+      "n": 8
+    },
+    "kpl_vs_dapan_delta": {
+      "r": -0.389,
+      "p": 0.34093,
+      "n": 8
+    }
+  },
+  "combo_did_W2_to_W3": {
+    "n_recent": 46,
+    "n_old": 33,
+    "mean_recent": 0.0472,
+    "mean_old": 0.032,
+    "diff": 0.0152,
+    "welch_p": 0.89561,
+    "mannwhitney_p": 0.65823,
+    "share_recent_up": 0.5,
+    "share_old_up": 0.5152
+  }
+}

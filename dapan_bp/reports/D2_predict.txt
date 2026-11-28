@@ -1,0 +1,54 @@
+== 样本 == 2978 局 / 59560 行；英雄池 133；窗口 2026-10-18 → 2026-11-10
+ 训练 2084 局 / 验证 298 局 / 测试 596 局（按时间切分，无未来泄漏）
+
+== 基线（测试集，pick 手）==
+ 随机(合法英雄均匀, 近似 Top1=1/N): -
+ 大盘热度 top（train pick 频率）: Top1=0.0628 Top3=0.1319 n=5960
+ 外部 prior peak_pick_rate:       Top1=0.0327 Top3=0.0664
+ train ban 频率:                  Top1=0.0599 Top3=0.1394
+
+== 规则调参（验证集，网格搜索，仅用 train+val，不碰 test）==
+ 最优权重 (pop,role,str)=(0.3, 1.0, 0.0) 验证集 Top1=0.0691 Top3=0.1440
+
+== 测试集：基线 vs 规则 ==
+ 规则(pop+role+str)  Top1=0.0633 Top3=0.1331 n=5960
+ 基线(pop only)      Top1=0.0628 Top3=0.1319
+ 提升 Top1=+0.0005 Top3=+0.0012
+  role only  Top1=0.0181 Top3=0.0458
+  str only   Top1=0.0513 Top3=0.1015
+  pop+role   Top1=0.0628 Top3=0.1319
+  pop+str    Top1=0.0628 Top3=0.1319
+ 按 hand (规则) :
+   go=6   Top1=0.1644 Top3=0.2517 n=596
+   go=7   Top1=0.1342 Top3=0.2064 n=596
+   go=8   Top1=0.0805 Top3=0.1661 n=596
+   go=9   Top1=0.0503 Top3=0.1174 n=596
+   go=10  Top1=0.0453 Top3=0.1242 n=596
+   go=11  Top1=0.0487 Top3=0.1326 n=596
+   go=16  Top1=0.0336 Top3=0.0889 n=596
+   go=17  Top1=0.0252 Top3=0.0872 n=596
+   go=18  Top1=0.0352 Top3=0.0940 n=596
+   go=19  Top1=0.0151 Top3=0.0621 n=596
+ 按 hand (热度基线) :
+   go=6   Top1=0.1644 Top3=0.2517
+   go=7   Top1=0.1342 Top3=0.2064
+   go=8   Top1=0.0805 Top3=0.1678
+   go=9   Top1=0.0503 Top3=0.1158
+   go=10  Top1=0.0453 Top3=0.1225
+   go=11  Top1=0.0453 Top3=0.1275
+   go=16  Top1=0.0352 Top3=0.0856
+   go=17  Top1=0.0252 Top3=0.0839
+   go=18  Top1=0.0319 Top3=0.0956
+   go=19  Top1=0.0151 Top3=0.0621
+
+== 负结果追因：为何分路/强度没用 ==
+ role-map=canonical      full Top1=0.0633/Top3=0.1331 | 早pick(6-11) Top1=0.0872 vs 热度 0.0867
+ role-map=canonical+alt  full Top1=0.0633/Top3=0.1327 | 早pick(6-11) Top1=0.0872 vs 热度 0.0867
+ role-map=kpl_role       full Top1=0.0634/Top3=0.1326 | 早pick(6-11) Top1=0.0872 vs 热度 0.0867
+ 强度改用 peak_win_rate: Top1=0.0633/Top3=0.1331（ban_rate 版 0.0628/0.1319）
+ 规则−热度 Top1 差配对 bootstrap 95%CI=(-0.0002,+0.0013)，点估计=+0.0005 → 不显著
+
+== 负结果/泄漏审计 ==
+ 全样本热度(含测试, 泄漏上界) Top1=0.0628 Top3=0.1309（train-only 基线 0.0628/0.1319）
+ ban 手（无 role 信息可用）: 规则 Top1=0.2003/Top3=0.4337 vs 热度 Top1=0.2003/Top3=0.4337 n=5960
+ 合法英雄数（pick 手平均）≈120.9 → 随机 Top1≈0.0083

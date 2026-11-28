@@ -1,0 +1,37 @@
+experiment_id: BP-A-REC-001
+task: coach_prediction
+algorithm: frequency
+dataset_version: bp_dataset_v1
+split_version: forward_v1
+ruleset: kpl_global_bp
+validity: rework_tier_b
+candidate_policy: full_legal_pool
+seed: 44
+primary_metric: top3
+baseline: uniform_legal
+max_train_tasks: 50000
+hyperparams:
+  alpha: 1.0
+  markov_weight: 0.25
+experiment_key: A01
+config_source: research\experiments\configs\A01_frequency.yaml
+meta_rate_mode: asof_full
+rolling_origin: R3
+split_windows:
+  train:
+  - null
+  - '2026-08-01'
+  val:
+  - '2026-08-01'
+  - '2026-09-01'
+  test:
+  - '2026-09-01'
+  - '2026-10-01'
+  forward:
+  - '2026-11-01'
+  - null
+as_of_date: '2026-09-30'
+seeds_planned:
+- 42
+- 43
+- 44

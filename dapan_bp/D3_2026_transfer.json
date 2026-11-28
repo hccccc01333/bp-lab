@@ -1,0 +1,43 @@
+{
+  "meta": {
+    "fresh_labeled_games": 2976,
+    "note": "2026-only KPL combo library; min_n lowered to 12 given 606 games in 2026",
+    "win": "KPL blue_win; fresh via winCamp join"
+  },
+  "KPL_2026": {
+    "name": "KPL_2026",
+    "n_lib": 779,
+    "n_eval": 764,
+    "n_strong": 113,
+    "mean_fresh_wr": 0.4961,
+    "mean_fresh_lift": -0.0015,
+    "frac_fresh_wr_above_05": 0.4463,
+    "corr_kpl_fresh_wr": -0.0129,
+    "strong_mean_fresh_lift": 0.0053,
+    "strong_frac_transfer": 0.4956
+  },
+  "KPL_2025": {
+    "name": "KPL_2025",
+    "n_lib": 475,
+    "n_eval": 462,
+    "n_strong": 46,
+    "mean_fresh_wr": 0.5048,
+    "mean_fresh_lift": -0.0013,
+    "frac_fresh_wr_above_05": 0.4827,
+    "corr_kpl_fresh_wr": 0.0184,
+    "strong_mean_fresh_lift": 0.0023,
+    "strong_frac_transfer": 0.5217
+  },
+  "KPL_2025_2026": {
+    "name": "KPL_2025_2026",
+    "n_lib": 643,
+    "n_eval": 629,
+    "n_strong": 42,
+    "mean_fresh_wr": 0.496,
+    "mean_fresh_lift": -0.0062,
+    "frac_fresh_wr_above_05": 0.4563,
+    "corr_kpl_fresh_wr": 0.035,
+    "strong_mean_fresh_lift": 0.0016,
+    "strong_frac_transfer": 0.5
+  }
+}

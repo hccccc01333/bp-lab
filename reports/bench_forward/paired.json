@@ -1,0 +1,500 @@
+{
+  "protocol": "prereg_forward_nov.md",
+  "pairs": {
+    "h1_recent_vs_meta": {
+      "n_decisions": 3520,
+      "metrics": {
+        "top3": {
+          "delta": 0.14166666666666666,
+          "ci": [
+            0.11145833333333333,
+            0.17604166666666668
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 8,
+          "sign": {
+            "positive": 8,
+            "negative": 0,
+            "ties": 0
+          }
+        },
+        "nll": {
+          "delta": -1.085198295932436,
+          "ci": [
+            -1.1477984311909593,
+            -1.0220939104029687
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 8,
+          "sign": {
+            "positive": 0,
+            "negative": 8,
+            "ties": 0
+          }
+        }
+      }
+    },
+    "h3_dron_vs_meta": {
+      "n_decisions": 3520,
+      "metrics": {
+        "top3": {
+          "delta": 0.027473958333333333,
+          "ci": [
+            0.012239583333333335,
+            0.04348958333333333
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 8,
+          "sign": {
+            "positive": 7,
+            "negative": 1,
+            "ties": 0
+          }
+        },
+        "nll": {
+          "delta": -0.3645555823441968,
+          "ci": [
+            -0.3914291107263562,
+            -0.33700425971291664
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 8,
+          "sign": {
+            "positive": 0,
+            "negative": 8,
+            "ties": 0
+          }
+        }
+      }
+    },
+    "h4_listnet_vs_bc": {
+      "n_decisions": 3520,
+      "metrics": {
+        "top3": {
+          "delta": 0.017708333333333333,
+          "ci": [
+            0.009895833333333333,
+            0.02578125
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 8,
+          "sign": {
+            "positive": 7,
+            "negative": 0,
+            "ties": 1
+          }
+        },
+        "nll": {
+          "delta": 0.330244406001543,
+          "ci": [
+            0.2981517924436571,
+            0.36134037322104823
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 8,
+          "sign": {
+            "positive": 8,
+            "negative": 0,
+            "ties": 0
+          }
+        }
+      }
+    },
+    "h2_team_vs_recent": {
+      "n_decisions": 3520,
+      "metrics": {
+        "top3": {
+          "delta": 0.0005208333333333337,
+          "ci": [
+            -0.008854166666666666,
+            0.009895833333333335
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 8,
+          "sign": {
+            "positive": 3,
+            "negative": 3,
+            "ties": 2
+          }
+        },
+        "nll": {
+          "delta": -0.013247116159672025,
+          "ci": [
+            -0.024310808434750995,
+            -0.0020558304161828428
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 8,
+          "sign": {
+            "positive": 2,
+            "negative": 6,
+            "ties": 0
+          }
+        }
+      }
+    },
+    "h2_dron_vs_recent": {
+      "n_decisions": 3520,
+      "metrics": {
+        "top3": {
+          "delta": -0.11419270833333334,
+          "ci": [
+            -0.13541666666666669,
+            -0.09479166666666666
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 8,
+          "sign": {
+            "positive": 0,
+            "negative": 8,
+            "ties": 0
+          }
+        },
+        "nll": {
+          "delta": 0.720642713588239,
+          "ci": [
+            0.6719464886875381,
+            0.7752781847481789
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 8,
+          "sign": {
+            "positive": 8,
+            "negative": 0,
+            "ties": 0
+          }
+        }
+      }
+    },
+    "h2_psro_vs_recent": {
+      "n_decisions": 3520,
+      "metrics": {
+        "top3": {
+          "delta": -0.16354166666666667,
+          "ci": [
+            -0.190625,
+            -0.13854166666666667
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 8,
+          "sign": {
+            "positive": 0,
+            "negative": 8,
+            "ties": 0
+          }
+        },
+        "nll": {
+          "delta": 0.9896013054988323,
+          "ci": [
+            0.9209737205229623,
+            1.0503058442416273
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 8,
+          "sign": {
+            "positive": 8,
+            "negative": 0,
+            "ties": 0
+          }
+        }
+      }
+    },
+    "h2_bc_vs_recent": {
+      "n_decisions": 3520,
+      "metrics": {
+        "top3": {
+          "delta": -0.173828125,
+          "ci": [
+            -0.18515625,
+            -0.16393229166666667
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 8,
+          "sign": {
+            "positive": 0,
+            "negative": 8,
+            "ties": 0
+          }
+        },
+        "nll": {
+          "delta": 0.8766517790684379,
+          "ci": [
+            0.7996778534210548,
+            0.950391805338608
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 8,
+          "sign": {
+            "positive": 8,
+            "negative": 0,
+            "ties": 0
+          }
+        }
+      }
+    },
+    "h2_listnet_vs_recent": {
+      "n_decisions": 3520,
+      "metrics": {
+        "top3": {
+          "delta": -0.15611979166666667,
+          "ci": [
+            -0.16770833333333335,
+            -0.1453125
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 8,
+          "sign": {
+            "positive": 0,
+            "negative": 8,
+            "ties": 0
+          }
+        },
+        "nll": {
+          "delta": 1.206896185069981,
+          "ci": [
+            1.144146986141152,
+            1.267211387767189
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 8,
+          "sign": {
+            "positive": 8,
+            "negative": 0,
+            "ties": 0
+          }
+        }
+      }
+    },
+    "h2_behavior_vs_recent": {
+      "n_decisions": 3520,
+      "metrics": {
+        "top3": {
+          "delta": -0.15833333333333333,
+          "ci": [
+            -0.17161458333333335,
+            -0.14660807291666675
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 8,
+          "sign": {
+            "positive": 0,
+            "negative": 8,
+            "ties": 0
+          }
+        },
+        "nll": {
+          "delta": 1.2065190024275783,
+          "ci": [
+            1.143756122356827,
+            1.26683555631889
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 8,
+          "sign": {
+            "positive": 8,
+            "negative": 0,
+            "ties": 0
+          }
+        }
+      }
+    },
+    "h2_rosmo_vs_recent": {
+      "n_decisions": 3520,
+      "metrics": {
+        "top3": {
+          "delta": -0.027604166666666666,
+          "ci": [
+            -0.05520833333333333,
+            0.006249999999999999
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 8,
+          "sign": {
+            "positive": 1,
+            "negative": 7,
+            "ties": 0
+          }
+        },
+        "nll": {
+          "delta": 0.15623254792265368,
+          "ci": [
+            0.12717033736891148,
+            0.18533328541734875
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 8,
+          "sign": {
+            "positive": 8,
+            "negative": 0,
+            "ties": 0
+          }
+        }
+      }
+    },
+    "h2_gumbel_vs_recent": {
+      "n_decisions": 3520,
+      "metrics": {
+        "top3": {
+          "delta": -0.058333333333333334,
+          "ci": [
+            -0.08072916666666667,
+            -0.0390625
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 8,
+          "sign": {
+            "positive": 0,
+            "negative": 8,
+            "ties": 0
+          }
+        },
+        "nll": {
+          "delta": 0.2223708067057953,
+          "ci": [
+            0.18811177289245262,
+            0.2565246121851937
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 8,
+          "sign": {
+            "positive": 8,
+            "negative": 0,
+            "ties": 0
+          }
+        }
+      }
+    },
+    "h2_pimc_vs_recent": {
+      "n_decisions": 3520,
+      "metrics": {
+        "top3": {
+          "delta": -0.011979166666666667,
+          "ci": [
+            -0.03854166666666667,
+            0.0171875
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 8,
+          "sign": {
+            "positive": 2,
+            "negative": 5,
+            "ties": 1
+          }
+        },
+        "nll": {
+          "delta": 5.500597160339897,
+          "ci": [
+            5.327150975770216,
+            5.661753405952535
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 8,
+          "sign": {
+            "positive": 8,
+            "negative": 0,
+            "ties": 0
+          }
+        }
+      }
+    },
+    "h2_ilp_vs_recent": {
+      "n_decisions": 3520,
+      "metrics": {
+        "top3": {
+          "delta": -0.1515625,
+          "ci": [
+            -0.17760416666666667,
+            -0.12916666666666665
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 8,
+          "sign": {
+            "positive": 0,
+            "negative": 8,
+            "ties": 0
+          }
+        },
+        "nll": {
+          "delta": 1.5951448263540426,
+          "ci": [
+            1.5145782862641566,
+            1.6652724252522237
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 8,
+          "sign": {
+            "positive": 8,
+            "negative": 0,
+            "ties": 0
+          }
+        }
+      }
+    },
+    "h2_cpsat_vs_recent": {
+      "n_decisions": 3520,
+      "metrics": {
+        "top3": {
+          "delta": -0.1515625,
+          "ci": [
+            -0.17760416666666667,
+            -0.12916666666666665
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 8,
+          "sign": {
+            "positive": 0,
+            "negative": 8,
+            "ties": 0
+          }
+        },
+        "nll": {
+          "delta": 1.5951448263540426,
+          "ci": [
+            1.5145782862641566,
+            1.6652724252522237
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 8,
+          "sign": {
+            "positive": 8,
+            "negative": 0,
+            "ties": 0
+          }
+        }
+      }
+    },
+    "h2_sdp_vs_recent": {
+      "n_decisions": 3520,
+      "metrics": {
+        "top3": {
+          "delta": -0.14322916666666669,
+          "ci": [
+            -0.175,
+            -0.115625
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 8,
+          "sign": {
+            "positive": 0,
+            "negative": 8,
+            "ties": 0
+          }
+        },
+        "nll": {
+          "delta": 1.0912885586405057,
+          "ci": [
+            1.0288710066870026,
+            1.154023927455925
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 8,
+          "sign": {
+            "positive": 8,
+            "negative": 0,
+            "ties": 0
+          }
+        }
+      }
+    }
+  }
+}

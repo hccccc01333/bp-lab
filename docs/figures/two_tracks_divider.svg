@@ -1,0 +1,50 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 470" width="2000" height="470" role="img" aria-label="两大研究方向分栏：第一部分 KPL 赛事 BP 研究，第二部分 大盘 BP 研究">
+  <defs>
+    <style>
+      .h    { font-family: -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif; font-size: 38px; font-weight: 700; fill: #0f172a; }
+      .sub  { font-family: -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif; font-size: 21px; fill: #64748b; }
+      .part { font-family: -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif; font-size: 18px; font-weight: 700; letter-spacing: 1.5px; }
+      .tt   { font-family: -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif; font-size: 28px; font-weight: 700; fill: #0f172a; }
+      .en   { font-family: -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif; font-size: 18px; fill: #64748b; }
+      .li   { font-family: -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif; font-size: 19px; fill: #334155; }
+      .mid  { font-family: -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif; font-size: 22px; font-weight: 700; fill: #94a3b8; }
+    </style>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eff6ff"/><stop offset="1" stop-color="#dbeafe"/></linearGradient>
+    <linearGradient id="amber" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffbeb"/><stop offset="1" stop-color="#fef3c7"/></linearGradient>
+    <linearGradient id="bar" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#3b82f6"/><stop offset="0.5" stop-color="#94a3b8"/><stop offset="1" stop-color="#d97706"/></linearGradient>
+  </defs>
+
+  <rect width="2000" height="470" rx="18" fill="#f8fafc"/>
+  <text x="48" y="58" class="h">两大研究方向 / Two Research Tracks</text>
+  <text x="48" y="94" class="sub">同一个仓库，两条独立的 BP 研究线：赛事 BP 与大盘 BP 分开呈现，结论互不混用</text>
+  <rect x="48" y="112" width="1904" height="5" rx="2" fill="url(#bar)"/>
+
+  <!-- 左侧：第一部分 KPL -->
+  <g>
+    <rect x="48" y="146" width="928" height="278" rx="14" fill="url(#blue)" stroke="#3b82f6" stroke-width="2"/>
+    <rect x="48" y="146" width="10" height="278" rx="5" fill="#3b82f6"/>
+    <text x="84" y="192" class="part" fill="#2563eb">PART I  ·  第一部分</text>
+    <text x="84" y="238" class="tt">KPL 赛事 BP 研究</text>
+    <text x="84" y="270" class="en">Tournament BP Research (KPL)</text>
+    <text x="84" y="316" class="li">· 对象：KPL 职业赛事，9,857 局 + BO7 全局 BP</text>
+    <text x="84" y="352" class="li">· 主线：模仿教练（已部署）/ 可信价值评估（NO-GO）</text>
+    <text x="84" y="388" class="li">· 尺子：教练动作一致率 Top-1 / Top-3，不是胜率</text>
+  </g>
+
+  <!-- 右侧：第二部分 大盘 -->
+  <g>
+    <rect x="1024" y="146" width="928" height="278" rx="14" fill="url(#amber)" stroke="#d97706" stroke-width="2"/>
+    <rect x="1942" y="146" width="10" height="278" rx="5" fill="#d97706"/>
+    <text x="1060" y="192" class="part" fill="#b45309">PART II  ·  第二部分</text>
+    <text x="1060" y="238" class="tt">大盘 BP 研究</text>
+    <text x="1060" y="270" class="en">Dapan / Ranked BP Research</text>
+    <text x="1060" y="316" class="li">· 对象：巅峰赛 / 排位，普通玩家的 BP</text>
+    <text x="1060" y="352" class="li">· 主线：大盘阵容价值 / 组合克制 / 迁移性</text>
+    <text x="1060" y="388" class="li">· 数据：巅峰对局 + 大盘榜单 + KPL 战术知识</text>
+  </g>
+
+  <!-- 中间分隔 -->
+  <line x1="1000" y1="160" x2="1000" y2="410" stroke="#cbd5e1" stroke-width="3" stroke-dasharray="9 7"/>
+  <circle cx="1000" cy="285" r="26" fill="#f8fafc" stroke="#cbd5e1" stroke-width="3"/>
+  <text x="1000" y="293" class="mid" text-anchor="middle">&amp;</text>
+</svg>

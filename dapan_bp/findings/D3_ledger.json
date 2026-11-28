@@ -1,0 +1,71 @@
+{
+  "line": "D3 组合与克制 + 迁移性",
+  "date": "2026-11-23",
+  "python": "D:\\Projects\\KPLBPagentRL\\.venv_llm\\Scripts\\python.exe",
+  "scripts": ["scripts/d3_common.py", "scripts/d3_combos.py", "scripts/d3_counters.py",
+              "scripts/d3_transfer.py", "scripts/d3_combo_signal.py", "scripts/d3_audit_hgb.py"],
+  "reports": ["reports/D3_combos.md", "reports/D3_counters.md", "reports/D3_transfer.md",
+              "reports/D3_combo_signal.md"],
+  "critical_data_issue": {
+    "status": "负/数据口径",
+    "finding": "peak_bp_fresh.target_won 是局级变量（同一局两队 20 行相同），不是队伍胜负；直接用于胜率会系统性出错，reports/peak_strong_combos.md 胜率列作废",
+    "evidence": "4688 局 target_won.nunique()==1；join player_bp_peak winCamp 后只有 2976 局可标注；target_won 与 (acntCamp==1?blue_win:1-blue_win) 吻合 97.1%",
+    "fix": "d3_common.load_fresh_labeled()"
+  },
+  "findings": [
+    {
+      "id": "FINDING-D3-01", "status": "正（描述性）",
+      "conclusion": "KPL 2025-26 有 643 个二人组 n>=30、37 个三人组；但高频组合胜率多在 0.5 附近，仅 28/643 通过 BH-FDR(0.05)",
+      "numbers": "9857 局全量 / 3036 局近期；top 孙尚香+太乙真人 n=283 wr=0.523；沈梦溪+狂铁 n=145 wr=0.586 FDR显著",
+      "source": "findings/D3_combos.json, reports/D3_combos.md"
+    },
+    {
+      "id": "FINDING-D3-02", "status": "正（弱）/需审",
+      "conclusion": "KPL 组合在 lift 上略强于大盘（0.153 vs 0.124, MWU p=0.003），但绝对收缩胜率反而略低（0.604 vs 0.589, p=0.005）；选择偏差严重，不能当因果",
+      "numbers": "KPL 3036 局 vs 大盘正确标签 2976 局；Jaccard(n>=40)=0.126",
+      "source": "reports/D3_combos.md §3"
+    },
+    {
+      "id": "FINDING-D3-03", "status": "负",
+      "conclusion": "官网压制/被压制关系与 KPL 实战同分路对位方向一致率≈随机（20/36=55.6%, p=0.62）；91m 表 vs 官网 12/22=54.5% (p=0.83)",
+      "numbers": "KPL 417 个有向对 n>=20；官网覆盖 36 对",
+      "source": "reports/D3_counters.md §2"
+    },
+    {
+      "id": "FINDING-D3-04", "status": "负",
+      "conclusion": "91m 对位表好打/难打方向在独立大盘样本不可复现，且不是单纯样本不足：复现率 41.9% (CI 35.3-47.9%, p=0.030) vs 理论 50.1%",
+      "numbers": "191 条可比对，24 主英雄，每条中位 n=5；好打复现 36.0%, 难打 48.4%；Spearman rho=-0.083 p=0.26",
+      "source": "reports/D3_counters.md §3, findings/D3_counters.json"
+    },
+    {
+      "id": "FINDING-D3-05", "status": "负（重点）",
+      "conclusion": "KPL 强组合/强克制几乎不可迁移到普通玩家局：79 个强组合中 0 个可直接迁移（42 需条件、37 不可迁移）；20 个强克制中 0 个可直接迁移（6 需条件、14 不可迁移）",
+      "numbers": "克制方向一致率 KPL vs 91m 3/11=27%, KPL vs 大盘 3/13=23%；holdout 中'可直接迁移'组后半胜率均值 0.476（未兑现）",
+      "source": "reports/D3_transfer.md, findings/D3_transfer.json"
+    },
+    {
+      "id": "FINDING-D3-06", "status": "负（挖到底）",
+      "conclusion": "组合独立胜负信号在正确标签的 2976 局上仍测不出：hero 0.5325 vs +pair 0.5308 (delta -0.0018 CI [-0.0078,0.0040])；外部 KPL pair / 官网 partner / HGB 均无效；KPL 域 pair 增益 -0.0199 CI [-0.0240,-0.0159] 显著为负",
+      "numbers": "学习曲线 pair 增益 0.0000(25%)/-0.0040(50%)/-0.0018(100%) -> 非样本问题；placebo 验证通过",
+      "source": "reports/D3_combo_signal.md, findings/D3_combo_signal.json"
+    },
+    {
+      "id": "FINDING-D3-07", "status": "负（正结果审计）",
+      "conclusion": "错误标签下 HGB AUC 0.633 是伪发现，正确标签后 master_score-only AUC=0.5000、HGB hero≈0.522，swap-win placebo 一致",
+      "numbers": "master_score 每局唯一 2976/2976；5 次 swap-win placebo 全 0.5224",
+      "source": "findings/D3_audit_hgb.json, reports/D3_combo_signal.md §3"
+    },
+    {
+      "id": "FINDING-D3-08", "status": "待验证",
+      "conclusion": "迁移性判别规则中的'操作难度/配合要求'缺乏预测力（holdout 未兑现）；需要更细的标注（战术骨架、选手、局内配合事件）才能建立可靠判别规则",
+      "numbers": "holdout 仅 8 个组合满足两半 n>=5；'可直接迁移'组后半均值 0.476",
+      "source": "reports/D3_transfer.md §2"
+    }
+  ],
+  "open_questions": [
+    "91m 表的采集时间窗是什么？若与大盘同窗则负结果更硬；若不同窗则是 meta 漂移。",
+    "能否拿到带显式分路的逐局数据？当前 kpl_role 近似可能污染所有同分路对位结论。",
+    "KPL 强 lift 组合的 Elo 调整后胜率是多少？当前未控制队伍强弱。",
+    "其他线（D1/D2/D4/D5/D6）是否也误用 target_won？需评审统一排查。"
+  ]
+}

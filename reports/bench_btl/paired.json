@@ -1,0 +1,185 @@
+{
+  "protocol": "prereg_btl_value_input.md",
+  "pairs": {
+    "h1_btl_prior_vs_meta": {
+      "top3": {
+        "delta": 0.1328125,
+        "ci": [
+          0.09895833333333333,
+          0.17083333333333334
+        ],
+        "ci_level": 0.95,
+        "n_clusters": 8,
+        "sign": {
+          "positive": 8,
+          "negative": 0,
+          "ties": 0
+        }
+      },
+      "nll": {
+        "delta": -0.8131983118704103,
+        "ci": [
+          -0.8456031426653287,
+          -0.7824884152455716
+        ],
+        "ci_level": 0.95,
+        "n_clusters": 8,
+        "sign": {
+          "positive": 0,
+          "negative": 8,
+          "ties": 0
+        }
+      }
+    },
+    "h2_btl_ilp_vs_ilp": {
+      "top3": {
+        "delta": -0.011979166666666666,
+        "ci": [
+          -0.017708333333333333,
+          -0.00625
+        ],
+        "ci_level": 0.95,
+        "n_clusters": 8,
+        "sign": {
+          "positive": 0,
+          "negative": 6,
+          "ties": 2
+        }
+      },
+      "nll": {
+        "delta": 0.09943103640527043,
+        "ci": [
+          0.06149753731566159,
+          0.1341235369365049
+        ],
+        "ci_level": 0.95,
+        "n_clusters": 8,
+        "sign": {
+          "positive": 7,
+          "negative": 1,
+          "ties": 0
+        }
+      }
+    },
+    "h3_btl_onestep_vs_rosmo": {
+      "top3": {
+        "delta": -0.021875,
+        "ci": [
+          -0.050520833333333334,
+          0.0005208333333333339
+        ],
+        "ci_level": 0.95,
+        "n_clusters": 8,
+        "sign": {
+          "positive": 2,
+          "negative": 5,
+          "ties": 1
+        }
+      },
+      "nll": {
+        "delta": 0.08248795922365157,
+        "ci": [
+          0.06340593107175638,
+          0.10173057051235357
+        ],
+        "ci_level": 0.95,
+        "n_clusters": 8,
+        "sign": {
+          "positive": 8,
+          "negative": 0,
+          "ties": 0
+        }
+      }
+    },
+    "h4_recent_vs_btl_prior": {
+      "top3": {
+        "delta": 0.008854166666666666,
+        "ci": [
+          -0.005208333333333333,
+          0.021875
+        ],
+        "ci_level": 0.95,
+        "n_clusters": 8,
+        "sign": {
+          "positive": 5,
+          "negative": 3,
+          "ties": 0
+        }
+      },
+      "nll": {
+        "delta": -0.2719999840620257,
+        "ci": [
+          -0.3038651933059187,
+          -0.2380953748827823
+        ],
+        "ci_level": 0.95,
+        "n_clusters": 8,
+        "sign": {
+          "positive": 0,
+          "negative": 8,
+          "ties": 0
+        }
+      }
+    },
+    "h4_recent_vs_btl_ilp": {
+      "top3": {
+        "delta": 0.16354166666666667,
+        "ci": [
+          0.14270833333333333,
+          0.18802083333333336
+        ],
+        "ci_level": 0.95,
+        "n_clusters": 8,
+        "sign": {
+          "positive": 8,
+          "negative": 0,
+          "ties": 0
+        }
+      },
+      "nll": {
+        "delta": -1.6945758627593128,
+        "ci": [
+          -1.7643294173083888,
+          -1.628496764056363
+        ],
+        "ci_level": 0.95,
+        "n_clusters": 8,
+        "sign": {
+          "positive": 0,
+          "negative": 8,
+          "ties": 0
+        }
+      }
+    },
+    "h4_recent_vs_btl_onestep": {
+      "top3": {
+        "delta": 0.04947916666666667,
+        "ci": [
+          0.03385416666666667,
+          0.06458333333333333
+        ],
+        "ci_level": 0.95,
+        "n_clusters": 8,
+        "sign": {
+          "positive": 8,
+          "negative": 0,
+          "ties": 0
+        }
+      },
+      "nll": {
+        "delta": -0.23872050714630524,
+        "ci": [
+          -0.2784824549981653,
+          -0.19888830119297835
+        ],
+        "ci_level": 0.95,
+        "n_clusters": 8,
+        "sign": {
+          "positive": 0,
+          "negative": 8,
+          "ties": 0
+        }
+      }
+    }
+  }
+}

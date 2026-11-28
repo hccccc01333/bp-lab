@@ -1,0 +1,129 @@
+hero_id,hero_name,launch_date,date_precision,source,source_url,confidence,cross_validated,notes
+138,王维,2026-09-23,day,official_patch_notes,https://pvp.qq.com/web201706/newsdetail.shtml?tid=808620,0.80,false,官网S45版本公告明确写“9月23日更新后…可免费兑换新英雄王维”“9月23日更新后可通过商城直售购买获取”，为正式服上线日。
+151,孙权,2025-07-03,day,official_patch_notes,https://pvp.qq.com/web201706/newsdetail.shtml?tid=778598,0.80,false,官网S40版本公告“新英雄-孙权上线”，并写“7月3日更新后…可免费兑换新英雄孙权”。
+155,艾琳,2021-04-08,day,official_site_article,https://pvp.qq.com/web201706/newsdetail.shtml?tid=514889,0.60,false,官网文章《新英雄艾琳今日上线，这4个细节带你秒懂她的打法和强度！》发布日期；为艾琳重塑上线，非最初获取日。
+159,朵莉亚,2023-11-03,day,official_patch_notes,https://pvp.qq.com/web201706/newsdetail.shtml?tid=610170,0.80,false,官网全服更新公告“新英雄-朵莉亚登场”“新英雄-朵莉亚上线”。
+172,蚩奼,2025-09-25,day,official_patch_notes,https://pvp.qq.com/web201706/newsdetail.shtml?tid=784649,0.80,false,官网S41版本公告“新英雄·蚩奼 上线正式服”；2025-09-29为后续免费兑换活动，非上线日。
+179,女娲,2017-11-21,day,official_site_article,https://pvp.qq.com/web201706/newsdetail.shtml?tid=148436,0.70,false,官网文章《新英雄女娲21号上线，大招又改！》明确“21号上线”，文章日期2017-11-17。
+184,蔡文姬,2016-07-07,day,official_site_article,https://pvp.qq.com/web201706/newsdetail.shtml?tid=399226,0.60,false,官网《【新英雄-蔡文姬】最萌奶妈登场》，作者“王者运营团队”，标题明确“登场”，发布日期作上线日。
+188,大禹,2026-01-08,day,official_patch_notes,https://pvp.qq.com/web201706/newsdetail.shtml?tid=791692,0.80,false,官网S42版本公告“新英雄-大禹 上线”，赛季于1月8日更新。
+189,鬼谷子,2017-06-29,day,official_site_article,https://pvp.qq.com/web201706/newsdetail.shtml?tid=92337,0.70,false,官网文章《踏寻真理永不畏惧!《王者荣耀》新英雄鬼谷子今日上线》明确“今日上线”。
+194,苏烈,2017-09-26,day,official_site_article,https://pvp.qq.com/web201706/newsdetail.shtml?tid=136369,0.60,false,官网文章《《王者荣耀》新英雄苏烈登场》发布日期作上线日。
+312,沈梦溪,2018-10-24,day,official_site_article,https://pvp.qq.com/web201706/newsdetail.shtml?tid=280136,0.60,false,官网文章《沈梦溪上线正服，为什么新英雄都会被ban》明确“上线正服”。
+505,瑶,2019-04-18,day,official_site_article,https://pvp.qq.com/web201706/newsdetail.shtml?tid=381636,0.60,false,官网文章《新英雄瑶上线，三种形态，可以附身》发布日期作上线日。
+506,云中君,2019-05-13,day,official_site_article,https://pvp.qq.com/web201706/newsdetail.shtml?tid=393293,0.60,false,官网文章《新英雄云中君今日上线，先解决这五个问题…》；另有“5月11日上线”“5月16日上线”说法，日期冲突，置信度下调。
+507,李信,2018-11-22,day,official_site_article,https://pvp.qq.com/web201706/newsdetail.shtml?tid=293842,0.70,false,官网文章《王者荣耀：新英雄李信11月22上线正式服》明确11月22日。
+508,伽罗,2018-09-27,day,official_site_article,https://pvp.qq.com/web201706/newsdetail.shtml?tid=265918,0.60,false,官网文章《S13赛季开启，新英雄伽罗闪亮登场》发布日期作上线日。
+509,盾山,2018-09-12,day,official_site_article,https://pvp.qq.com/web201706/newsdetail.shtml?tid=260766,0.60,false,官网文章《新英雄盾山上线，保全C位最新玩法！》；另有2018-08-27“每日登录就送”预告，存在冲突。
+511,猪八戒,2019-01-30,day,official_site_article,https://pvp.qq.com/web201706/newsdetail.shtml?tid=333338,0.70,false,官网文章《王者荣耀:1月30号猪八戒上线》明确1月30日。
+513,上官婉儿,2018-12-18,day,official_site_article,https://pvp.qq.com/web201706/newsdetail.shtml?tid=306768,0.70,false,官网多篇文章《12月18日版本更新，新英雄上官婉儿上线》《12月18日…上官婉儿正式上线》一致。
+514,亚连,2023-06-27,day,official_patch_notes,https://pvp.qq.com/web201706/newsdetail.shtml?tid=601753,0.80,false,官网正式服版本公告“新英雄亚连上线”。
+515,嫦娥,2019-01-19,day,official_site_article,https://pvp.qq.com/web201706/newsdetail.shtml?tid=326938,0.60,false,官网文章《S14赛季开启，峡谷画面调整，新英雄嫦娥上线》发布日期作上线日。
+517,大司命,2024-03-28,day,official_patch_notes,https://pvp.qq.com/web201706/newsdetail.shtml?tid=618746,0.80,false,官网S35版本公告“新英雄大司命上线”。
+518,马超,2019-08-20,day,official_site_article,https://pvp.qq.com/web201706/newsdetail.shtml?tid=423761,0.60,false,官网文章《王者荣耀：新英雄马超上线，输出打不出来？》发布日期作上线日。
+521,海月,2022-09-22,day,official_site_article,https://pvp.qq.com/web201706/newsdetail.shtml?tid=580818,0.60,false,官网文章《S29赛季定档9月22日！…新英雄海月即将上线》；另有2022-10-01“强势登场”说法，日期冲突，置信度下调。
+522,曜,2019-06-28,day,official_site_article,https://pvp.qq.com/web201706/newsdetail.shtml?tid=411145,0.60,false,官网文章《S16新赛季开启，新英雄曜上线》发布日期作上线日。
+523,西施,2019-09-23,day,official_site_article,https://pvp.qq.com/web201706/newsdetail.shtml?tid=427942,0.60,false,官网文章《新英雄西施登场 金秋福利开始放送》发布日期作上线日。
+525,鲁班大师,2019-11-27,day,official_site_article,https://pvp.qq.com/web201706/newsdetail.shtml?tid=435356,0.60,false,官网文章《感恩节快乐 新英雄鲁班大师登场》发布日期作上线日。
+527,蒙恬,2020-06-02,day,official_site_article,https://pvp.qq.com/web201706/newsdetail.shtml?tid=462287,0.70,false,官网文章《6月2日蒙恬上线，售价18888金币》明确6月2日；2020-05-29公告为“即将上线正式服”预告。
+528,澜,2020-12-09,day,official_site_article,https://pvp.qq.com/web201706/newsdetail.shtml?tid=493184,0.60,false,官网文章《新英雄澜上线如何操作》《新英雄澜上线第一天》发布日期作上线日。
+529,盘古,2019-02-19,day,official_site_article,https://pvp.qq.com/web201706/newsdetail.shtml?tid=343614,0.70,false,官网文章《体验服：新英雄盘古2月19日上线正式服！》明确上线正式服日期。
+531,镜,2020-04-02,day,official_site_article,https://pvp.qq.com/web201706/newsdetail.shtml?tid=449594,0.50,false,官网文章《新英雄镜强势上线》发布日期作上线日，仅有单篇弱证据。
+533,阿古朵,2020-08-04,day,official_site_article,https://pvp.qq.com/web201706/newsdetail.shtml?tid=474573,0.70,false,官网文章《消息已确定，新英雄阿古朵8月4日上线》明确8月4日。
+534,桑启,2022-04-14,day,official_patch_notes,https://pvp.qq.com/web201706/newsdetail.shtml?tid=560694,0.80,false,官网正式服版本公告“新英雄 桑启 上线正式服”。
+536,夏洛特,2020-09-24,day,official_site_article,https://pvp.qq.com/web201706/newsdetail.shtml?tid=482790,0.60,false,官网文章《新英雄夏洛特今日上线，这5个细节…》明确“今日上线”。
+537,司空震,2021-01-14,day,official_site_article,https://pvp.qq.com/web201706/newsdetail.shtml?tid=498514,0.50,false,官网文章《新英雄司空震今日上线…》；另有2021-01-08“上线”及2021-01-13“S22更新登场”说法，冲突，置信度下调。
+538,云缨,2021-06-23,day,official_patch_notes,https://pvp.qq.com/web201706/newsdetail.shtml?tid=523120,0.80,false,官网正式服版本公告“三、新英雄-云缨上线正式服”；2021-04-26文章为体验服/预热，不采用。
+540,金蝉,2021-11-16,day,official_patch_notes,https://pvp.qq.com/web201706/newsdetail.shtml?tid=539447,0.80,false,官网全服更新公告“一、新英雄-金蝉上线”；2021-11-23为活动延续，非上线日。
+544,赵怀真,2022-12-01,day,official_site_article,https://pvp.qq.com/web201706/newsdetail.shtml?tid=587402,0.60,false,官网文章《新英雄赵怀真今日上线，5秒连招…》明确“今日上线”。
+545,莱西奥,2023-01-03,day,official_patch_notes,https://pvp.qq.com/web201706/newsdetail.shtml?tid=589182,0.80,false,官网正式服版本公告“新英雄莱西奥 上线正式服”；2022-12-29/12-31为预热活动。
+547,卢雅那,2026-08-06,day,official_patch_notes,https://pvp.qq.com/web201706/newsdetail.shtml?tid=806478,0.80,false,官网公告“新英雄【卢雅那】即将上线正式服…8月6日更新后”可获取。
+548,戈娅,2022-06-23,day,official_patch_notes,https://pvp.qq.com/web201706/newsdetail.shtml?tid=569123,0.80,false,官网S30版本公告“新英雄 戈娅 上线正式服”。
+550,空空儿,2025-03-27,day,official_patch_notes,https://pvp.qq.com/web201706/newsdetail.shtml?tid=645513,0.80,false,官网S39版本公告“新英雄-空空儿 上线正式服”。
+563,海诺,2023-11-30,day,official_patch_notes,https://pvp.qq.com/web201706/newsdetail.shtml?tid=611761,0.80,false,官网全服公告“新英雄海诺上线正式服”。
+564,姬小满,2023-04-15,day,official_patch_notes,https://pvp.qq.com/web201706/newsdetail.shtml?tid=597003,0.80,false,官网正式服版本公告“新英雄姬小满上线正式服”。
+577,少司缘,2024-08-08,day,official_patch_notes,https://pvp.qq.com/web201706/newsdetail.shtml?tid=628945,0.60,false,官网8月8日版本公告写“七夕当日免费领新英雄少司缘”且活动“版本更新后灰度开启”；七夕为2024-08-10，上线日存在±2天不确定性。
+581,元流之子(坦克),2024-06-27,day,official_patch_notes,https://pvp.qq.com/web201706/newsdetail.shtml?tid=625287,0.80,false,官网S36版本公告“【新英雄元流之子】便由此而生”，坦克/法师职业首发。
+582,元流之子(法师),2024-06-27,day,official_patch_notes,https://pvp.qq.com/web201706/newsdetail.shtml?tid=625287,0.80,false,官网S36版本公告“【新英雄元流之子】便由此而生”，坦克/法师职业首发。
+583,元流之子(刺客),2026-04-01,day,official_patch_notes,https://pvp.qq.com/web201706/newsdetail.shtml?tid=797710,0.80,false,官网S43版本公告“新英雄元流之子·刺客上线”，最后一个职业解锁。
+646,刀锋宝贝,2026-11-17,day,official_patch_notes,https://pvp.qq.com/web201706/newsdetail.shtml?tid=812644,0.80,false,官网11月17日版本公告“全球英雄集结！新英雄 刀锋宝贝上线”。
+106,小乔,2015-07-17,day,official_hero_database,https://pvp.qq.com/zlkdatasys/heroskinlist.json,0.50,false,官网英雄资料库 heroskinlist.json 中 yxmclb_9965=小乔 的 sxsjlb_1516(上线时间)=20150717；该日期为游戏“不删档测试”首批上线波次；九游媒体文章称2015-11-26公测、亚瑟/小乔/廉颇等36人上线，两种口径存在差异，置信度下调。该英雄不在官网英雄重塑上线表中。
+107,赵云,2015-11-26,day,official_hero_database,https://pvp.qq.com/zlkdatasys/heroskinlist.json,0.60,false,官网英雄资料库 heroskinlist.json 中 yxmclb_9965=赵云 的 sxsjlb_1516(上线时间)=20151126；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。
+108,墨子,2017-05-17,day,official_hero_database,https://pvp.qq.com/zlkdatasys/heroskinlist.json,0.60,false,官网英雄资料库 heroskinlist.json 中 yxmclb_9965=墨子 的 sxsjlb_1516(上线时间)=20170517；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。
+109,妲己,2015-11-26,day,official_hero_database,https://pvp.qq.com/zlkdatasys/heroskinlist.json,0.60,false,官网英雄资料库 heroskinlist.json 中 yxmclb_9965=妲己 的 sxsjlb_1516(上线时间)=20151126；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。
+110,嬴政,2015-08-21,day,official_hero_database,https://pvp.qq.com/zlkdatasys/heroskinlist.json,0.60,false,官网英雄资料库 heroskinlist.json 中 yxmclb_9965=嬴政 的 sxsjlb_1516(上线时间)=20150821；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。
+111,孙尚香,2015-07-17,day,official_hero_database,https://pvp.qq.com/zlkdatasys/heroskinlist.json,0.50,false,官网英雄资料库 heroskinlist.json 中 yxmclb_9965=孙尚香 的 sxsjlb_1516(上线时间)=20150717；该日期为游戏“不删档测试”首批上线波次；九游媒体文章称2015-11-26公测、亚瑟/小乔/廉颇等36人上线，两种口径存在差异，置信度下调。该英雄不在官网英雄重塑上线表中。
+112,鲁班七号,2015-08-18,day,official_hero_database,https://pvp.qq.com/zlkdatasys/heroskinlist.json,0.60,false,官网英雄资料库 heroskinlist.json 中 yxmclb_9965=鲁班七号 的 sxsjlb_1516(上线时间)=20150818；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。
+113,庄周,2015-07-17,day,official_hero_database,https://pvp.qq.com/zlkdatasys/heroskinlist.json,0.50,false,官网英雄资料库 heroskinlist.json 中 yxmclb_9965=庄周 的 sxsjlb_1516(上线时间)=20150717；该日期为游戏“不删档测试”首批上线波次；九游媒体文章称2015-11-26公测、亚瑟/小乔/廉颇等36人上线，两种口径存在差异，置信度下调。该英雄不在官网英雄重塑上线表中。
+114,刘禅,2015-07-17,day,official_hero_database,https://pvp.qq.com/zlkdatasys/heroskinlist.json,0.50,false,官网英雄资料库 heroskinlist.json 中 yxmclb_9965=刘禅 的 sxsjlb_1516(上线时间)=20150717；该日期为游戏“不删档测试”首批上线波次；九游媒体文章称2015-11-26公测、亚瑟/小乔/廉颇等36人上线，两种口径存在差异，置信度下调。该英雄不在官网英雄重塑上线表中。
+115,高渐离,2015-07-17,day,official_hero_database,https://pvp.qq.com/zlkdatasys/heroskinlist.json,0.50,false,官网英雄资料库 heroskinlist.json 中 yxmclb_9965=高渐离 的 sxsjlb_1516(上线时间)=20150717；该日期为游戏“不删档测试”首批上线波次；九游媒体文章称2015-11-26公测、亚瑟/小乔/廉颇等36人上线，两种口径存在差异，置信度下调。该英雄不在官网英雄重塑上线表中。
+117,钟无艳,2015-07-17,day,official_hero_database,https://pvp.qq.com/zlkdatasys/heroskinlist.json,0.50,false,官网英雄资料库 heroskinlist.json 中 yxmclb_9965=钟无艳 的 sxsjlb_1516(上线时间)=20150717；该日期为游戏“不删档测试”首批上线波次；九游媒体文章称2015-11-26公测、亚瑟/小乔/廉颇等36人上线，两种口径存在差异，置信度下调。该英雄不在官网英雄重塑上线表中。
+118,孙膑,2015-07-17,day,official_hero_database,https://pvp.qq.com/zlkdatasys/heroskinlist.json,0.50,false,官网英雄资料库 heroskinlist.json 中 yxmclb_9965=孙膑 的 sxsjlb_1516(上线时间)=20150717；该日期为游戏“不删档测试”首批上线波次；九游媒体文章称2015-11-26公测、亚瑟/小乔/廉颇等36人上线，两种口径存在差异，置信度下调。该英雄不在官网英雄重塑上线表中。
+119,扁鹊,2015-07-17,day,official_hero_database,https://pvp.qq.com/zlkdatasys/heroskinlist.json,0.50,false,官网英雄资料库 heroskinlist.json 中 yxmclb_9965=扁鹊 的 sxsjlb_1516(上线时间)=20150717；该日期为游戏“不删档测试”首批上线波次；九游媒体文章称2015-11-26公测、亚瑟/小乔/廉颇等36人上线，两种口径存在差异，置信度下调。该英雄不在官网英雄重塑上线表中。
+123,吕布,2015-12-22,day,official_hero_database,https://pvp.qq.com/zlkdatasys/heroskinlist.json,0.60,false,官网英雄资料库 heroskinlist.json 中 yxmclb_9965=吕布 的 sxsjlb_1516(上线时间)=20151222；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。
+125,元歌,2018-07-04,day,official_hero_launch_index,https://pvp.qq.com/zlkdatasys/data_zlk_xyxlby.json,0.80,false,官网新英雄上线表 data_zlk_xyxlby.json 条目 YXMC_8f=元歌 的 lbyrq_e5(上线日期)=20180704；英雄资料库 heroskinlist.json 的 sxsjlb_1516=20180704 一致。
+126,夏侯惇,2016-07-19,day,official_hero_database,https://pvp.qq.com/zlkdatasys/heroskinlist.json,0.60,false,官网英雄资料库 heroskinlist.json 中 yxmclb_9965=夏侯惇 的 sxsjlb_1516(上线时间)=20160719；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。
+127,甄姬,2015-07-17,day,official_hero_database,https://pvp.qq.com/zlkdatasys/heroskinlist.json,0.50,false,官网英雄资料库 heroskinlist.json 中 yxmclb_9965=甄姬 的 sxsjlb_1516(上线时间)=20150717；该日期为游戏“不删档测试”首批上线波次；九游媒体文章称2015-11-26公测、亚瑟/小乔/廉颇等36人上线，两种口径存在差异，置信度下调。该英雄不在官网英雄重塑上线表中。
+128,曹操,2015-11-03,day,official_hero_database,https://pvp.qq.com/zlkdatasys/heroskinlist.json,0.60,false,官网英雄资料库 heroskinlist.json 中 yxmclb_9965=曹操 的 sxsjlb_1516(上线时间)=20151103；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。
+129,典韦,2015-07-17,day,official_hero_database,https://pvp.qq.com/zlkdatasys/heroskinlist.json,0.50,false,官网英雄资料库 heroskinlist.json 中 yxmclb_9965=典韦 的 sxsjlb_1516(上线时间)=20150717；该日期为游戏“不删档测试”首批上线波次；九游媒体文章称2015-11-26公测、亚瑟/小乔/廉颇等36人上线，两种口径存在差异，置信度下调。该英雄不在官网英雄重塑上线表中。
+131,李白,2016-03-01,day,official_hero_database,https://pvp.qq.com/zlkdatasys/heroskinlist.json,0.60,false,官网英雄资料库 heroskinlist.json 中 yxmclb_9965=李白 的 sxsjlb_1516(上线时间)=20160301；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。
+134,达摩,2015-09-15,day,official_hero_database,https://pvp.qq.com/zlkdatasys/heroskinlist.json,0.60,false,官网英雄资料库 heroskinlist.json 中 yxmclb_9965=达摩 的 sxsjlb_1516(上线时间)=20150915；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。
+135,项羽,2015-07-17,day,official_hero_database,https://pvp.qq.com/zlkdatasys/heroskinlist.json,0.50,false,官网英雄资料库 heroskinlist.json 中 yxmclb_9965=项羽 的 sxsjlb_1516(上线时间)=20150717；该日期为游戏“不删档测试”首批上线波次；九游媒体文章称2015-11-26公测、亚瑟/小乔/廉颇等36人上线，两种口径存在差异，置信度下调。该英雄不在官网英雄重塑上线表中。
+136,武则天,2015-08-14,day,official_hero_database,https://pvp.qq.com/zlkdatasys/heroskinlist.json,0.60,false,官网英雄资料库 heroskinlist.json 中 yxmclb_9965=武则天 的 sxsjlb_1516(上线时间)=20150814；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。
+137,司马懿,2018-08-23,day,official_hero_launch_index,https://pvp.qq.com/zlkdatasys/data_zlk_xyxlby.json,0.80,false,官网新英雄上线表 data_zlk_xyxlby.json 条目 YXMC_8f=司马懿 的 lbyrq_e5(上线日期)=20180823；英雄资料库 heroskinlist.json 的 sxsjlb_1516=20180823 一致。
+139,老夫子,2015-07-17,day,official_hero_database,https://pvp.qq.com/zlkdatasys/heroskinlist.json,0.50,false,官网英雄资料库 heroskinlist.json 中 yxmclb_9965=老夫子 的 sxsjlb_1516(上线时间)=20150717；该日期为游戏“不删档测试”首批上线波次；九游媒体文章称2015-11-26公测、亚瑟/小乔/廉颇等36人上线，两种口径存在差异，置信度下调。该英雄不在官网英雄重塑上线表中。
+140,关羽,2016-06-28,day,official_hero_database,https://pvp.qq.com/zlkdatasys/heroskinlist.json,0.60,false,官网英雄资料库 heroskinlist.json 中 yxmclb_9965=关羽 的 sxsjlb_1516(上线时间)=20160628；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。
+141,貂蝉,2015-12-17,day,official_hero_database,https://pvp.qq.com/zlkdatasys/heroskinlist.json,0.60,false,官网英雄资料库 heroskinlist.json 中 yxmclb_9965=貂蝉 的 sxsjlb_1516(上线时间)=20151217；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。
+142,安琪拉,2015-10-13,day,official_hero_database,https://pvp.qq.com/zlkdatasys/heroskinlist.json,0.60,false,官网英雄资料库 heroskinlist.json 中 yxmclb_9965=安琪拉 的 sxsjlb_1516(上线时间)=20151013；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。
+144,程咬金,2015-07-17,day,official_hero_database,https://pvp.qq.com/zlkdatasys/heroskinlist.json,0.50,false,官网英雄资料库 heroskinlist.json 中 yxmclb_9965=程咬金 的 sxsjlb_1516(上线时间)=20150717；该日期为游戏“不删档测试”首批上线波次；九游媒体文章称2015-11-26公测、亚瑟/小乔/廉颇等36人上线，两种口径存在差异，置信度下调。该英雄不在官网英雄重塑上线表中。
+146,露娜,2015-10-20,day,official_hero_database,https://pvp.qq.com/zlkdatasys/heroskinlist.json,0.60,false,官网英雄资料库 heroskinlist.json 中 yxmclb_9965=露娜 的 sxsjlb_1516(上线时间)=20151020；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。
+150,韩信,2015-07-17,day,official_hero_database,https://pvp.qq.com/zlkdatasys/heroskinlist.json,0.50,false,官网英雄资料库 heroskinlist.json 中 yxmclb_9965=韩信 的 sxsjlb_1516(上线时间)=20150717；该日期为游戏“不删档测试”首批上线波次；九游媒体文章称2015-11-26公测、亚瑟/小乔/廉颇等36人上线，两种口径存在差异，置信度下调。该英雄不在官网英雄重塑上线表中。
+152,王昭君,2015-07-17,day,official_hero_database,https://pvp.qq.com/zlkdatasys/heroskinlist.json,0.50,false,官网英雄资料库 heroskinlist.json 中 yxmclb_9965=王昭君 的 sxsjlb_1516(上线时间)=20150717；该日期为游戏“不删档测试”首批上线波次；九游媒体文章称2015-11-26公测、亚瑟/小乔/廉颇等36人上线，两种口径存在差异，置信度下调。该英雄不在官网英雄重塑上线表中。
+153,兰陵王,2016-02-16,day,official_hero_database,https://pvp.qq.com/zlkdatasys/heroskinlist.json,0.60,false,官网英雄资料库 heroskinlist.json 中 yxmclb_9965=兰陵王 的 sxsjlb_1516(上线时间)=20160216；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。
+154,花木兰,2016-01-01,day,official_hero_database,https://pvp.qq.com/zlkdatasys/heroskinlist.json,0.60,false,官网英雄资料库 heroskinlist.json 中 yxmclb_9965=花木兰 的 sxsjlb_1516(上线时间)=20160101；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。
+157,不知火舞,2016-05-12,day,official_hero_database,https://pvp.qq.com/zlkdatasys/heroskinlist.json,0.60,false,官网英雄资料库 heroskinlist.json 中 yxmclb_9965=不知火舞 的 sxsjlb_1516(上线时间)=20160512；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。
+162,娜可露露,2016-02-22,day,official_hero_database,https://pvp.qq.com/zlkdatasys/heroskinlist.json,0.60,false,官网英雄资料库 heroskinlist.json 中 yxmclb_9965=娜可露露 的 sxsjlb_1516(上线时间)=20160222；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。
+163,橘右京,2016-08-30,day,official_hero_database,https://pvp.qq.com/zlkdatasys/heroskinlist.json,0.60,false,官网英雄资料库 heroskinlist.json 中 yxmclb_9965=橘右京 的 sxsjlb_1516(上线时间)=20160830；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。
+166,亚瑟,2017-07-26,day,official_hero_database,https://pvp.qq.com/zlkdatasys/heroskinlist.json,0.50,false,官网英雄资料库 heroskinlist.json 中 yxmclb_9965=亚瑟 的 sxsjlb_1516(上线时间)=20170726；该英雄不在官网英雄重塑上线表中，但九游媒体文章称“2015年11月26日王者荣耀上线，亚瑟领衔36位英雄上线”，与官方字段存在口径差异，置信度下调。
+168,牛魔,2015-11-24,day,official_hero_database,https://pvp.qq.com/zlkdatasys/heroskinlist.json,0.60,false,官网英雄资料库 heroskinlist.json 中 yxmclb_9965=牛魔 的 sxsjlb_1516(上线时间)=20151124；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。
+171,张飞,2016-01-19,day,official_hero_database,https://pvp.qq.com/zlkdatasys/heroskinlist.json,0.60,false,官网英雄资料库 heroskinlist.json 中 yxmclb_9965=张飞 的 sxsjlb_1516(上线时间)=20160119；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。
+173,李元芳,2016-04-12,day,official_hero_database,https://pvp.qq.com/zlkdatasys/heroskinlist.json,0.60,false,官网英雄资料库 heroskinlist.json 中 yxmclb_9965=李元芳 的 sxsjlb_1516(上线时间)=20160412；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。
+174,虞姬,2016-05-24,day,official_hero_database,https://pvp.qq.com/zlkdatasys/heroskinlist.json,0.60,false,官网英雄资料库 heroskinlist.json 中 yxmclb_9965=虞姬 的 sxsjlb_1516(上线时间)=20160524；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。
+175,钟馗,2016-03-24,day,official_hero_database,https://pvp.qq.com/zlkdatasys/heroskinlist.json,0.60,false,官网英雄资料库 heroskinlist.json 中 yxmclb_9965=钟馗 的 sxsjlb_1516(上线时间)=20160324；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。
+176,杨玉环,2018-02-12,day,official_hero_launch_index,https://pvp.qq.com/zlkdatasys/data_zlk_xyxlby.json,0.80,false,官网新英雄上线表 data_zlk_xyxlby.json 条目 YXMC_8f=杨玉环 的 lbyrq_e5(上线日期)=20180212；英雄资料库 heroskinlist.json 的 sxsjlb_1516=20180212 一致。
+178,杨戬,2016-10-11,day,official_hero_database,https://pvp.qq.com/zlkdatasys/heroskinlist.json,0.60,false,官网英雄资料库 heroskinlist.json 中 yxmclb_9965=杨戬 的 sxsjlb_1516(上线时间)=20161011；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。
+180,哪吒,2017-01-12,day,official_hero_database,https://pvp.qq.com/zlkdatasys/heroskinlist.json,0.60,false,官网英雄资料库 heroskinlist.json 中 yxmclb_9965=哪吒 的 sxsjlb_1516(上线时间)=20170112；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。
+183,雅典娜,2016-08-02,day,official_hero_database,https://pvp.qq.com/zlkdatasys/heroskinlist.json,0.60,false,官网英雄资料库 heroskinlist.json 中 yxmclb_9965=雅典娜 的 sxsjlb_1516(上线时间)=20160802；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。
+186,太乙真人,2016-11-24,day,official_hero_database,https://pvp.qq.com/zlkdatasys/heroskinlist.json,0.60,false,官网英雄资料库 heroskinlist.json 中 yxmclb_9965=太乙真人 的 sxsjlb_1516(上线时间)=20161124；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。
+187,东皇太一,2017-03-30,day,official_hero_database,https://pvp.qq.com/zlkdatasys/heroskinlist.json,0.60,false,官网英雄资料库 heroskinlist.json 中 yxmclb_9965=东皇太一 的 sxsjlb_1516(上线时间)=20170330；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。
+190,诸葛亮,2017-01-12,day,official_hero_database,https://pvp.qq.com/zlkdatasys/heroskinlist.json,0.60,false,官网英雄资料库 heroskinlist.json 中 yxmclb_9965=诸葛亮 的 sxsjlb_1516(上线时间)=20170112；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。
+191,大乔,2017-02-28,day,official_hero_database,https://pvp.qq.com/zlkdatasys/heroskinlist.json,0.60,false,官网英雄资料库 heroskinlist.json 中 yxmclb_9965=大乔 的 sxsjlb_1516(上线时间)=20170228；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。
+192,黄忠,2017-02-08,day,official_hero_database,https://pvp.qq.com/zlkdatasys/heroskinlist.json,0.60,false,官网英雄资料库 heroskinlist.json 中 yxmclb_9965=黄忠 的 sxsjlb_1516(上线时间)=20170208；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。
+193,铠,2017-07-18,day,official_hero_launch_index,https://pvp.qq.com/zlkdatasys/data_zlk_xyxlby.json,0.80,false,官网新英雄上线表 data_zlk_xyxlby.json 条目 YXMC_8f=铠 的 lbyrq_e5(上线日期)=20170718；英雄资料库 heroskinlist.json 的 sxsjlb_1516=20170718 一致。
+195,百里玄策,2017-08-24,day,official_hero_launch_index,https://pvp.qq.com/zlkdatasys/data_zlk_xyxlby.json,0.80,false,官网新英雄上线表 data_zlk_xyxlby.json 条目 YXMC_8f=百里玄策 的 lbyrq_e5(上线日期)=20170824；英雄资料库 heroskinlist.json 的 sxsjlb_1516=20170824 一致。
+196,百里守约,2017-08-08,day,official_hero_launch_index,https://pvp.qq.com/zlkdatasys/data_zlk_xyxlby.json,0.80,false,官网新英雄上线表 data_zlk_xyxlby.json 条目 YXMC_8f=百里守约 的 lbyrq_e5(上线日期)=20170808；英雄资料库 heroskinlist.json 的 sxsjlb_1516=20170808 一致。
+197,弈星,2018-03-20,day,official_hero_launch_index,https://pvp.qq.com/zlkdatasys/data_zlk_xyxlby.json,0.80,false,官网新英雄上线表 data_zlk_xyxlby.json 条目 YXMC_8f=弈星 的 lbyrq_e5(上线日期)=20180320；注意英雄资料库 sxsjlb_1516=20210923 为后续重塑日期，非首次上线，不采用。
+198,梦奇,2017-10-23,day,official_hero_launch_index,https://pvp.qq.com/zlkdatasys/data_zlk_xyxlby.json,0.80,false,官网新英雄上线表 data_zlk_xyxlby.json 条目 YXMC_8f=梦奇 的 lbyrq_e5(上线日期)=20171023；注意英雄资料库 sxsjlb_1516=20210511 为后续重塑日期，非首次上线，不采用。
+199,公孙离,2018-01-29,day,official_hero_launch_index,https://pvp.qq.com/zlkdatasys/data_zlk_xyxlby.json,0.80,false,官网新英雄上线表 data_zlk_xyxlby.json 条目 YXMC_8f=公孙离 的 lbyrq_e5(上线日期)=20180129；英雄资料库 heroskinlist.json 的 sxsjlb_1516=20180129 一致。
+501,明世隐,2017-12-13,day,official_hero_launch_index,https://pvp.qq.com/zlkdatasys/data_zlk_xyxlby.json,0.80,false,官网新英雄上线表 data_zlk_xyxlby.json 条目 YXMC_8f=明世隐 的 lbyrq_e5(上线日期)=20171213；英雄资料库 heroskinlist.json 的 sxsjlb_1516=20171213 一致。
+502,裴擒虎,2018-02-28,day,official_hero_launch_index,https://pvp.qq.com/zlkdatasys/data_zlk_xyxlby.json,0.80,false,官网新英雄上线表 data_zlk_xyxlby.json 条目 YXMC_8f=裴擒虎 的 lbyrq_e5(上线日期)=20180228；英雄资料库 heroskinlist.json 的 sxsjlb_1516=20180228 一致。
+503,狂铁,2018-04-20,day,official_hero_launch_index,https://pvp.qq.com/zlkdatasys/data_zlk_xyxlby.json,0.80,false,官网新英雄上线表 data_zlk_xyxlby.json 条目 YXMC_8f=狂铁 的 lbyrq_e5(上线日期)=20180420；注意英雄资料库 sxsjlb_1516=20230415 为后续重塑日期，非首次上线，不采用。
+504,米莱狄,2018-05-15,day,official_hero_launch_index,https://pvp.qq.com/zlkdatasys/data_zlk_xyxlby.json,0.80,false,官网新英雄上线表 data_zlk_xyxlby.json 条目 YXMC_8f=米莱狄 的 lbyrq_e5(上线日期)=20180515；英雄资料库 heroskinlist.json 的 sxsjlb_1516=20180515 一致。
+510,孙策,2018-07-17,day,official_hero_launch_index,https://pvp.qq.com/zlkdatasys/data_zlk_xyxlby.json,0.80,false,官网新英雄上线表 data_zlk_xyxlby.json 条目 YXMC_8f=孙策 的 lbyrq_e5(上线日期)=20180717；英雄资料库 heroskinlist.json 的 sxsjlb_1516=20180717 一致。
+519,敖隐,2024-02-06,day,official_hero_launch_index,https://pvp.qq.com/zlkdatasys/data_zlk_xyxlby.json,0.80,false,官网新英雄上线表 data_zlk_xyxlby.json 条目 YXMC_8f=敖隐 的 lbyrq_e5(上线日期)=20240206；英雄资料库 heroskinlist.json 的 sxsjlb_1516=20240206 一致。
+524,蒙犽,2020-01-09,day,official_hero_launch_index,https://pvp.qq.com/zlkdatasys/data_zlk_xyxlby.json,0.80,false,官网新英雄上线表 data_zlk_xyxlby.json 条目 YXMC_8f=蒙犽 的 lbyrq_e5(上线日期)=20200109；英雄资料库 heroskinlist.json 的 sxsjlb_1516=20200109 一致。
+542,暃,2022-01-06,day,official_hero_launch_index,https://pvp.qq.com/zlkdatasys/data_zlk_xyxlby.json,0.80,false,官网新英雄上线表 data_zlk_xyxlby.json 条目 YXMC_8f=暃 的 lbyrq_e5(上线日期)=20220106；英雄资料库 heroskinlist.json 的 sxsjlb_1516=20220106 一致。
+549,心魔六耳,2026-06-25,day,official_hero_database,https://pvp.qq.com/zlkdatasys/heroskinlist.json,0.60,false,官网英雄资料库 heroskinlist.json 中 yxmclb_9965=心魔六耳 的 sxsjlb_1516(上线时间)=20260625；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。
+558,影,2024-09-27,day,official_hero_launch_index,https://pvp.qq.com/zlkdatasys/data_zlk_xyxlby.json,0.80,false,官网新英雄上线表 data_zlk_xyxlby.json 条目 YXMC_8f=影 的 lbyrq_e5(上线日期)=20240927；英雄资料库 heroskinlist.json 的 sxsjlb_1516=20240927 一致。
+584,元流之子(射手),2025-04-23,day,official_hero_database,https://pvp.qq.com/zlkdatasys/heroskinlist.json,0.60,false,官网英雄资料库 heroskinlist.json 中 yxmclb_9965=元流之子(射手) 的 sxsjlb_1516(上线时间)=20250423；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。
+585,元流之子(辅助),2025-10-09,day,official_hero_database,https://pvp.qq.com/zlkdatasys/heroskinlist.json,0.60,false,官网英雄资料库 heroskinlist.json 中 yxmclb_9965=元流之子(辅助) 的 sxsjlb_1516(上线时间)=20251009；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。
+121,芈月,2015-12-08,day,media_full_hero_launch_timeline,https://www.biubiu001.com/news/11056.html,0.60,false,媒体全英雄上架时间表正文“2015年十二月八日，第1位能够物法双修的英雄，芈月正式发布”；该文对未重塑英雄的日期与官网 heroskinlist 40+ 条逐项一致。
+124,周瑜,2015-11-10,day,media_full_hero_launch_timeline,https://www.biubiu001.com/news/11056.html,0.60,false,媒体全英雄上架时间表正文“2015年十一月十日，周瑜正式发布”。
+130,宫本武藏,2015-10-30,day,media_full_hero_launch_timeline,https://www.biubiu001.com/news/11056.html,0.60,false,媒体全英雄上架时间表正文“2015年十月三十日…宫本武藏正式发布”；快懂百科“宫本武藏于2015年10月30日上线”交叉印证。
+132,马可波罗,2016-08-23,day,media_full_hero_launch_timeline,https://www.biubiu001.com/news/11056.html,0.60,false,媒体全英雄上架时间表正文“2016年八月二十三日，马可波罗正式发布”。
+149,刘邦,2016-04-26,day,media_full_hero_launch_timeline,https://www.biubiu001.com/news/11056.html,0.60,false,媒体全英雄上架时间表正文“2016年四月二十六日，刘邦正式发布”。
+156,张良,2015-10-26,day,media_full_hero_launch_timeline,https://www.biubiu001.com/news/11056.html,0.60,false,媒体全英雄上架时间表正文“2015年十月二十六日，一名功能型法师张良正式发布”。
+167,孙悟空,2015-11-30,day,media_full_hero_launch_timeline,https://www.biubiu001.com/news/11056.html,0.60,false,媒体全英雄上架时间表正文“2015年十一月三十日，孙悟空正式发布”。
+170,刘备,2016-02-02,day,media_full_hero_launch_timeline,https://www.biubiu001.com/news/11056.html,0.60,false,媒体全英雄上架时间表正文“2016年二月二日，射手刘备正式发布”。
+177,苍,2016-09-27,day,media_full_hero_launch_timeline,https://www.biubiu001.com/news/11056.html,0.50,false,媒体全英雄上架时间表正文“2016年九月二十七日，成吉思汗正式发布”；苍即成吉思汗重做更名，官网2024-12-25为重塑更名日未采用，取首次上线日。
+182,干将莫邪,2017-05-22,day,media_full_hero_launch_timeline,https://www.biubiu001.com/news/11056.html,0.60,false,媒体全英雄上架时间表正文“2017年五月二十二日，干将莫邪正式发布”。

@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>KPL BP Agent · 单局 5-Ban</title>
+  <link rel="stylesheet" href="style.css?v=v14" />
+</head>
+<body>
+  <header class="topbar">
+    <div class="brand">
+      <span class="mark">BP</span>
+      <div>
+        <h1>KPL BP Agent</h1>
+        <p>PPO × 序列 BC · 分阶段融合 · 单局 / BO7</p>
+      </div>
+    </div>
+    <div class="controls">
+      <div class="mode-toggle" id="modeToggle">
+        <button data-mode="single" class="active">单局</button>
+        <button data-mode="bo7">BO7</button>
+      </div>
+      <div class="side-toggle" id="sideToggle">
+        <button data-side="blue" class="active">我蓝方</button>
+        <button data-side="red">我红方</button>
+      </div>
+      <button id="newGame" class="primary">新开一局</button>
+    </div>
+  </header>
+
+  <section class="lineup-panel" id="lineupPanel" hidden>
+    <div class="lineup-title">双方首发 · v12 lineup 上下文</div>
+    <label>蓝方 5 人
+      <input id="blueLineup" type="text" autocomplete="off" />
+    </label>
+    <label>红方 5 人
+      <input id="redLineup" type="text" autocomplete="off" />
+    </label>
+    <button id="applyLineup" class="ghost">应用阵容</button>
+    <span id="lineupHint" class="muted"></span>
+  </section>
+
+  <main class="board">
+    <section class="team blue" id="bluePanel">
+      <div class="team-head">
+        <h2>蓝方</h2>
+        <span class="tag" id="blueTag">你</span>
+      </div>
+      <div class="section-label">Ban</div>
+      <div class="chips bans" id="blueBans"></div>
+      <div class="section-label">Pick</div>
+      <div class="chips picks" id="bluePicks"></div>
+    </section>
+
+    <section class="center">
+      <div class="series-bar" id="seriesBar" hidden></div>
+      <div class="status" id="status">
+        <div class="phase" id="phase">等待开始</div>
+        <div class="step" id="step"></div>
+      </div>
+
+      <div class="side-choice" id="sideChoice" hidden>
+        <div class="side-choice-title">下一局选边</div>
+        <div class="side-choice-buttons">
+          <button data-side="blue">选蓝方</button>
+          <button data-side="red">选红方</button>
+        </div>
+        <div class="muted" id="sideChoiceHint"></div>
+      </div>
+
+      <div class="search-row">
+        <input id="search" type="search" placeholder="搜索英雄 / 分路…" autocomplete="off" />
+        <span id="resultCount" class="muted"></span>
+      </div>
+
+      <div class="hero-grid" id="heroGrid"></div>
+
+      <div class="suggest" id="suggestWrap">
+        <div class="suggest-head">
+          <span>Agent 推荐</span>
+          <span class="muted" id="suggestHint">当前回合 Top-3</span>
+        </div>
+        <div id="suggestions" class="suggest-list"></div>
+      </div>
+
+      <div class="agent-log" id="agentLog"></div>
+      <div class="evaluation" id="evaluation"></div>
+      <div class="error" id="error"></div>
+    </section>
+
+    <section class="team red" id="redPanel">
+      <div class="team-head">
+        <h2>红方</h2>
+        <span class="tag" id="redTag">Agent</span>
+      </div>
+      <div class="section-label">Ban</div>
+      <div class="chips bans" id="redBans"></div>
+      <div class="section-label">Pick</div>
+      <div class="chips picks" id="redPicks"></div>
+    </section>
+  </main>
+
+  <footer class="foot">
+    单局 / BO7 全局 BP · 第 7 局巅峰对决盲选 · 胜负为模拟结果<br />
+    推荐理由按意图分通道生成（胜率 / 配合 / 克制 / 绑定 / 替代）；弱标签由这些通道构造，仅作解释，非胜负保证。
+  </footer>
+
+  <script src="app.js?v=v14"></script>
+</body>
+</html>

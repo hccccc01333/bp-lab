@@ -1,0 +1,111 @@
+{
+  "experiment_id": "BP-A-REC-002",
+  "experiment_key": "A02",
+  "metric": "top3",
+  "seeds": [
+    42,
+    43,
+    44
+  ],
+  "seeds_planned": [
+    42,
+    43,
+    44
+  ],
+  "n_seeds": 3,
+  "protocol": {
+    "rolling_origin": "FINAL",
+    "eval_games_path": "",
+    "max_train_tasks": 50000,
+    "synthetic": false,
+    "sample": null,
+    "n_boot": 500,
+    "split_windows": {
+      "train": [
+        null,
+        "2026-09-01"
+      ],
+      "val": [
+        "2026-09-01",
+        "2026-10-01"
+      ],
+      "test": [
+        "2026-10-01",
+        "2026-11-01"
+      ],
+      "forward": [
+        "2026-11-01",
+        null
+      ]
+    }
+  },
+  "values": {
+    "top3": {
+      "n": 3,
+      "mean": 0.29202020202020207,
+      "sd": 0.006123411945950551,
+      "min": 0.2884848484848485,
+      "max": 0.2990909090909091
+    }
+  },
+  "paired_vs_a01": {
+    "delta": {
+      "n": 3,
+      "mean": -0.0038279132791327925,
+      "sd": 0.006550026039788479,
+      "min": -0.008231707317073173,
+      "max": 0.0036991869918699166
+    },
+    "ci_low_mean": -0.018090108401084007,
+    "ci_high_mean": 0.010684112466124657,
+    "n_seeds_with_ci": 3,
+    "note": "CI bounds are per-seed clustered bootstraps; the mean of bounds is descriptive, not a combined 95% interval."
+  },
+  "per_seed": [
+    {
+      "seed": 42,
+      "status": "ok",
+      "verdict": "no_gain",
+      "top3": 0.2990909090909091,
+      "n_clusters": 41,
+      "delta_vs_a01": 0.0036991869918699166,
+      "ci_vs_a01": [
+        -0.012333333333333326,
+        0.018306402439024386
+      ],
+      "ci_excludes_zero": false,
+      "runtime_seconds": 168.3936
+    },
+    {
+      "seed": 43,
+      "status": "ok",
+      "verdict": "no_gain",
+      "top3": 0.2884848484848485,
+      "n_clusters": 41,
+      "delta_vs_a01": -0.006951219512195121,
+      "ci_vs_a01": [
+        -0.020259654471544715,
+        0.008019817073170732
+      ],
+      "ci_excludes_zero": false,
+      "runtime_seconds": 140.284
+    },
+    {
+      "seed": 44,
+      "status": "ok",
+      "verdict": "no_gain",
+      "top3": 0.2884848484848485,
+      "n_clusters": 41,
+      "delta_vs_a01": -0.008231707317073173,
+      "ci_vs_a01": [
+        -0.02167733739837398,
+        0.0057261178861788544
+      ],
+      "ci_excludes_zero": false,
+      "runtime_seconds": 139.5182
+    }
+  ],
+  "verdict_counts": {
+    "no_gain": 3
+  }
+}

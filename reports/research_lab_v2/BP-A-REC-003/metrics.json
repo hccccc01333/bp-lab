@@ -1,0 +1,478 @@
+{
+  "experiment_id": "BP-A-REC-003",
+  "experiment_key": "A03",
+  "task": "coach_prediction",
+  "algorithm": "hero_embedding_linear",
+  "dataset_version": "bp_dataset_v1",
+  "split_version": "forward_v1",
+  "ruleset": "kpl_global_bp",
+  "validity": "rework_tier_b",
+  "games_path": "D:\\Projects\\KPLBPagentRL\\data\\processed\\hero_reworks\\games_valid_tier_b.parquet",
+  "validity_audit": {
+    "tier": "tier_b",
+    "n_games": 2450,
+    "n_stale_games": 0,
+    "stale_game_rate": 0.0,
+    "by_split": {
+      "train": {
+        "n": 2246,
+        "n_stale": 0,
+        "stale_rate": 0.0
+      },
+      "val": {
+        "n": 39,
+        "n_stale": 0,
+        "stale_rate": 0.0
+      },
+      "test": {
+        "n": 165,
+        "n_stale": 0,
+        "stale_rate": 0.0
+      },
+      "forward": {
+        "n": 0,
+        "n_stale": 0,
+        "stale_rate": NaN
+      }
+    },
+    "top_stale_heroes": [],
+    "meta_rate_asof_leak": false,
+    "meta_rate_note": "pick/ban rates rebuilt per decision date using games dated <= as_of-2d (lag >= 2 snapshots); no future corpus information",
+    "rework_source": "docs/hero_rework_filter.md (tianyuan adjustments, 3,644 records)",
+    "meta_rate_mode": "lagged"
+  },
+  "meta_rate_mode": "lagged",
+  "version_audit": {
+    "n_decisions": 480,
+    "n_stale_major_slots": 131,
+    "n_recent_change_slots": 156,
+    "recent_change_days": 7,
+    "per_split": {
+      "train": {
+        "n": 160,
+        "n_stale": 128,
+        "n_recent": 15
+      },
+      "val": {
+        "n": 160,
+        "n_stale": 3,
+        "n_recent": 43
+      },
+      "test": {
+        "n": 160,
+        "n_stale": 0,
+        "n_recent": 98
+      }
+    },
+    "top_recently_changed_heroes": [
+      {
+        "hero_id": 525,
+        "n_slots": 35
+      },
+      {
+        "hero_id": 521,
+        "n_slots": 29
+      },
+      {
+        "hero_id": 107,
+        "n_slots": 29
+      },
+      {
+        "hero_id": 577,
+        "n_slots": 21
+      },
+      {
+        "hero_id": 177,
+        "n_slots": 15
+      },
+      {
+        "hero_id": 194,
+        "n_slots": 5
+      },
+      {
+        "hero_id": 112,
+        "n_slots": 4
+      },
+      {
+        "hero_id": 518,
+        "n_slots": 4
+      }
+    ],
+    "mean_patch_distance": 4.139174027214132,
+    "note": "audit only: version-change labels include balance/buff/nerf events and are noisier than the tier_b rework ledger; this does NOT change the validity verdict"
+  },
+  "n_games_dropped": 7407,
+  "caveat": "",
+  "data_validity_sensitivity": {},
+  "candidate_policy": "full_legal_pool",
+  "seed": 42,
+  "primary_metric": "top3",
+  "baseline": "A01_frequency",
+  "max_train_tasks": 4000,
+  "hyperparams": {
+    "dim": 16,
+    "epochs": 12,
+    "lr": 0.05
+  },
+  "synthetic": false,
+  "sample": 160,
+  "n_boot": 500,
+  "research_lab_version": "kplbp-research-lab/0.1.0",
+  "git_commit": "73991b9a91e2",
+  "created_at": "2026-11-21T04:10:53.773875+00:00",
+  "status": "ok",
+  "verdict": "no_gain",
+  "failure_reason": "",
+  "warnings": [
+    "meta_rate_mode=lagged: per-decision as-of rates, no full-corpus meta leak",
+    "audit_leakage deferred: no tasks supplied to preflight",
+    "meta_rate_mode=lagged: per-decision as-of pick/ban rates replace heroes.parquet full-corpus rates",
+    "validity=rework_tier_b: stale_game_rate=0.000, n_games_dropped=7407",
+    "[train] 2023042101 g1: incomplete ban list",
+    "[train] 2025071902 g2: incomplete ban list",
+    "[train] 2026042503 g3: incomplete ban list",
+    "[train] 2026042601 g4: incomplete ban list",
+    "[train] 2026062701 g4: incomplete ban list",
+    "[train] 2026071003 g4: incomplete ban list",
+    "[train] 2026073001 g5: incomplete ban list",
+    "[train] 2026081401 g5: incomplete ban list",
+    "[train] blind_game7=True but the offline corpus has no usable 3-3 game-7 records (only 2 game_no=7 rows, none blind); use --synthetic --blind-game7 to exercise the BlindPickState path.",
+    "[train] sampled 160/44188 decisions with seed=42",
+    "[val] blind_game7=True but the offline corpus has no usable 3-3 game-7 records (only 2 game_no=7 rows, none blind); use --synthetic --blind-game7 to exercise the BlindPickState path.",
+    "[val] sampled 160/780 decisions with seed=42",
+    "[test] blind_game7=True but the offline corpus has no usable 3-3 game-7 records (only 2 game_no=7 rows, none blind); use --synthetic --blind-game7 to exercise the BlindPickState path.",
+    "[test] sampled 160/3300 decisions with seed=42"
+  ],
+  "n_train": 160,
+  "n_val": 160,
+  "n_test": 160,
+  "evaluation": {
+    "n": 160,
+    "top1": 0.06875,
+    "top3": 0.13125,
+    "top5": 0.1625,
+    "nll": 4.747782889920645,
+    "brier": 0.9912064633344573,
+    "ece": 0.05969044409487974,
+    "latency_ms_mean": 0.5877775067347102,
+    "candidate_coverage": 1.0,
+    "candidate_policy": "full_legal_pool",
+    "per_phase": {
+      "ban": {
+        "n": 82.0,
+        "top1": 0.06097560975609756,
+        "top3": 0.13414634146341464,
+        "top5": 0.15853658536585366,
+        "nll": 4.752557326728786,
+        "brier": 0.9912272008429753,
+        "ece": 0.05196121077274543,
+        "entropy": 4.766579892834339,
+        "illegal_mask_violations": 0.0,
+        "latency_ms_mean": 0.5955500073912667,
+        "latency_ms_p95": 0.8885150193236769
+      },
+      "pick": {
+        "n": 78.0,
+        "top1": 0.07692307692307693,
+        "top3": 0.1282051282051282,
+        "top5": 0.16666666666666666,
+        "nll": 4.7427636101992645,
+        "brier": 0.9911846623639636,
+        "ece": 0.06781604835661068,
+        "entropy": 4.752161851950964,
+        "illegal_mask_violations": 0.0,
+        "latency_ms_mean": 0.5796064163008944,
+        "latency_ms_p95": 0.7555400487035512
+      }
+    },
+    "per_league": {
+      "20260004": {
+        "n": 160.0,
+        "top1": 0.06875,
+        "top3": 0.13125,
+        "top5": 0.1625,
+        "nll": 4.747782889920645,
+        "brier": 0.9912064633344573,
+        "ece": 0.05969044409487974,
+        "entropy": 4.759551097903694,
+        "illegal_mask_violations": 0.0,
+        "latency_ms_mean": 0.5877775067347102,
+        "latency_ms_p95": 0.788350065704435
+      }
+    },
+    "top3_cluster_ci": {
+      "delta": 0.04323361823361823,
+      "ci": [
+        -0.014321326821326814,
+        0.10748778998778998
+      ],
+      "ci_level": 0.95,
+      "n_clusters": 39,
+      "ci_excludes_zero": false,
+      "bootstrap": true,
+      "n_boot": 500,
+      "seed": 42,
+      "comparison": "policy_top3_vs_uniform_legal_top3",
+      "cluster_kind": "series"
+    },
+    "top3_wilson_ci": {
+      "p": 0.13125,
+      "low": 0.08747218158850315,
+      "high": 0.19232000794089596,
+      "n": 160
+    },
+    "n_series": 39,
+    "n_leagues": 1,
+    "illegal_mask_violations": 0.0,
+    "legal_mass_error": 7.147060721024446e-17,
+    "warnings": []
+  },
+  "comparison": {
+    "delta": 0.05077330077330077,
+    "ci": [
+      -0.00836487586487585,
+      0.10201414326414324
+    ],
+    "ci_level": 0.95,
+    "n_clusters": 39,
+    "ci_excludes_zero": false,
+    "bootstrap": true,
+    "n_boot": 500,
+    "seed": 42,
+    "sign_test": {
+      "positive": 12,
+      "negative": 3,
+      "ties": 24,
+      "p": 0.03515625,
+      "alternative": "two-sided"
+    },
+    "metric": "top3",
+    "n": 160,
+    "cluster_kind": "series",
+    "candidate_policy_a": "full_legal_pool",
+    "candidate_policy_b": "full_legal_pool",
+    "coverage_a": 1.0,
+    "coverage_b": 1.0,
+    "warnings": []
+  },
+  "calibration": {
+    "n": 160,
+    "ece": 0.05969044409487974,
+    "top_class_ece": 0.05969044409487974,
+    "mean_confidence": 0.009059555905120264,
+    "mean_accuracy": 0.06875,
+    "n_bins": 10,
+    "bins": [
+      {
+        "bin": 0,
+        "lower": 0.0,
+        "upper": 0.1,
+        "count": 160,
+        "mean_confidence": 0.009059555905120264,
+        "empirical_accuracy": 0.06875,
+        "gap": 0.05969044409487974
+      },
+      {
+        "bin": 1,
+        "lower": 0.1,
+        "upper": 0.2,
+        "count": 0,
+        "mean_confidence": null,
+        "empirical_accuracy": null,
+        "gap": null
+      },
+      {
+        "bin": 2,
+        "lower": 0.2,
+        "upper": 0.30000000000000004,
+        "count": 0,
+        "mean_confidence": null,
+        "empirical_accuracy": null,
+        "gap": null
+      },
+      {
+        "bin": 3,
+        "lower": 0.30000000000000004,
+        "upper": 0.4,
+        "count": 0,
+        "mean_confidence": null,
+        "empirical_accuracy": null,
+        "gap": null
+      },
+      {
+        "bin": 4,
+        "lower": 0.4,
+        "upper": 0.5,
+        "count": 0,
+        "mean_confidence": null,
+        "empirical_accuracy": null,
+        "gap": null
+      },
+      {
+        "bin": 5,
+        "lower": 0.5,
+        "upper": 0.6000000000000001,
+        "count": 0,
+        "mean_confidence": null,
+        "empirical_accuracy": null,
+        "gap": null
+      },
+      {
+        "bin": 6,
+        "lower": 0.6000000000000001,
+        "upper": 0.7000000000000001,
+        "count": 0,
+        "mean_confidence": null,
+        "empirical_accuracy": null,
+        "gap": null
+      },
+      {
+        "bin": 7,
+        "lower": 0.7000000000000001,
+        "upper": 0.8,
+        "count": 0,
+        "mean_confidence": null,
+        "empirical_accuracy": null,
+        "gap": null
+      },
+      {
+        "bin": 8,
+        "lower": 0.8,
+        "upper": 0.9,
+        "count": 0,
+        "mean_confidence": null,
+        "empirical_accuracy": null,
+        "gap": null
+      },
+      {
+        "bin": 9,
+        "lower": 0.9,
+        "upper": 1.0,
+        "count": 0,
+        "mean_confidence": null,
+        "empirical_accuracy": null,
+        "gap": null
+      }
+    ],
+    "warnings": []
+  },
+  "leakage_audit": {
+    "n": 480,
+    "snapshot_lag_violations": 0,
+    "illegal_expert_violations": 0,
+    "expert_label_coverage": 1.0,
+    "duplicate_decision_ids": 0,
+    "split_date_overlaps": 0,
+    "verdict": "pass",
+    "stale_hero_rate": {
+      "train": 0.0,
+      "val": 0.0,
+      "test": 0.0,
+      "forward": NaN
+    },
+    "stale_hero_rate_basis": "validity_audit_games",
+    "meta_rate_asof_leak": false,
+    "snapshot_lag_violation_ids": [],
+    "illegal_expert_ids": [],
+    "duplicate_id_values": [],
+    "out_of_window_ids": [],
+    "split_ranges": {
+      "test": [
+        "2026-10-02",
+        "2026-10-27"
+      ],
+      "train": [
+        "2023-05-06",
+        "2026-08-29"
+      ],
+      "val": [
+        "2026-09-01",
+        "2026-09-12"
+      ]
+    },
+    "overlapping_split_pairs": [],
+    "validate_problems": [],
+    "warnings": []
+  },
+  "data_cutoff": "2026-10-27",
+  "n": 160,
+  "top1": 0.06875,
+  "top3": 0.13125,
+  "top5": 0.1625,
+  "nll": 4.747782889920645,
+  "brier": 0.9912064633344573,
+  "ece": 0.05969044409487974,
+  "latency_ms_mean": 0.5877775067347102,
+  "candidate_coverage": 1.0,
+  "per_phase": {
+    "ban": {
+      "n": 82.0,
+      "top1": 0.06097560975609756,
+      "top3": 0.13414634146341464,
+      "top5": 0.15853658536585366,
+      "nll": 4.752557326728786,
+      "brier": 0.9912272008429753,
+      "ece": 0.05196121077274543,
+      "entropy": 4.766579892834339,
+      "illegal_mask_violations": 0.0,
+      "latency_ms_mean": 0.5955500073912667,
+      "latency_ms_p95": 0.8885150193236769
+    },
+    "pick": {
+      "n": 78.0,
+      "top1": 0.07692307692307693,
+      "top3": 0.1282051282051282,
+      "top5": 0.16666666666666666,
+      "nll": 4.7427636101992645,
+      "brier": 0.9911846623639636,
+      "ece": 0.06781604835661068,
+      "entropy": 4.752161851950964,
+      "illegal_mask_violations": 0.0,
+      "latency_ms_mean": 0.5796064163008944,
+      "latency_ms_p95": 0.7555400487035512
+    }
+  },
+  "per_league": {
+    "20260004": {
+      "n": 160.0,
+      "top1": 0.06875,
+      "top3": 0.13125,
+      "top5": 0.1625,
+      "nll": 4.747782889920645,
+      "brier": 0.9912064633344573,
+      "ece": 0.05969044409487974,
+      "entropy": 4.759551097903694,
+      "illegal_mask_violations": 0.0,
+      "latency_ms_mean": 0.5877775067347102,
+      "latency_ms_p95": 0.788350065704435
+    }
+  },
+  "top3_cluster_ci": {
+    "delta": 0.04323361823361823,
+    "ci": [
+      -0.014321326821326814,
+      0.10748778998778998
+    ],
+    "ci_level": 0.95,
+    "n_clusters": 39,
+    "ci_excludes_zero": false,
+    "bootstrap": true,
+    "n_boot": 500,
+    "seed": 42,
+    "comparison": "policy_top3_vs_uniform_legal_top3",
+    "cluster_kind": "series"
+  },
+  "top3_wilson_ci": {
+    "p": 0.13125,
+    "low": 0.08747218158850315,
+    "high": 0.19232000794089596,
+    "n": 160
+  },
+  "n_series": 39,
+  "n_leagues": 1,
+  "illegal_mask_violations": 0.0,
+  "legal_mass_error": 7.147060721024446e-17,
+  "baseline_source": "archived A01 predictions (reports\\research_lab_v2\\BP-A-REC-001\\predictions.parquet)",
+  "finished_at": "2026-11-21T04:11:07.239884+00:00",
+  "runtime_seconds": 13.4666
+}

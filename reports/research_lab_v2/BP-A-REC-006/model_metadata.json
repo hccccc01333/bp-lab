@@ -1,0 +1,111 @@
+{
+  "experiment_id": "BP-A-REC-006",
+  "algorithm": "v29np",
+  "policy_name": "v29np_deployed_selector",
+  "policy_family": "selector_ensemble",
+  "hyperparams": {
+    "checkpoint": ""
+  },
+  "candidate_policy": "full_legal_pool",
+  "validity": "rework_tier_b",
+  "games_path": "D:\\Projects\\KPLBPagentRL\\data\\processed\\hero_reworks\\games_valid_tier_b.parquet",
+  "validity_audit": {
+    "tier": "tier_b",
+    "n_games": 2450,
+    "n_stale_games": 0,
+    "stale_game_rate": 0.0,
+    "by_split": {
+      "train": {
+        "n": 2246,
+        "n_stale": 0,
+        "stale_rate": 0.0
+      },
+      "val": {
+        "n": 39,
+        "n_stale": 0,
+        "stale_rate": 0.0
+      },
+      "test": {
+        "n": 165,
+        "n_stale": 0,
+        "stale_rate": 0.0
+      },
+      "forward": {
+        "n": 0,
+        "n_stale": 0,
+        "stale_rate": NaN
+      }
+    },
+    "top_stale_heroes": [],
+    "meta_rate_asof_leak": false,
+    "meta_rate_note": "pick/ban rates rebuilt per decision date using games dated <= as_of-2d (lag >= 2 snapshots); no future corpus information",
+    "rework_source": "docs/hero_rework_filter.md (tianyuan adjustments, 3,644 records)",
+    "meta_rate_mode": "lagged"
+  },
+  "meta_rate_mode": "lagged",
+  "version_audit": {
+    "n_decisions": 480,
+    "n_stale_major_slots": 131,
+    "n_recent_change_slots": 156,
+    "recent_change_days": 7,
+    "per_split": {
+      "train": {
+        "n": 160,
+        "n_stale": 128,
+        "n_recent": 15
+      },
+      "val": {
+        "n": 160,
+        "n_stale": 3,
+        "n_recent": 43
+      },
+      "test": {
+        "n": 160,
+        "n_stale": 0,
+        "n_recent": 98
+      }
+    },
+    "top_recently_changed_heroes": [
+      {
+        "hero_id": 525,
+        "n_slots": 35
+      },
+      {
+        "hero_id": 521,
+        "n_slots": 29
+      },
+      {
+        "hero_id": 107,
+        "n_slots": 29
+      },
+      {
+        "hero_id": 577,
+        "n_slots": 21
+      },
+      {
+        "hero_id": 177,
+        "n_slots": 15
+      },
+      {
+        "hero_id": 194,
+        "n_slots": 5
+      },
+      {
+        "hero_id": 112,
+        "n_slots": 4
+      },
+      {
+        "hero_id": 518,
+        "n_slots": 4
+      }
+    ],
+    "mean_patch_distance": 4.139174027214132,
+    "note": "audit only: version-change labels include balance/buff/nerf events and are noisier than the tier_b rework ledger; this does NOT change the validity verdict"
+  },
+  "n_games_dropped": 7407,
+  "n_train": 160,
+  "n_val": 160,
+  "n_test": 160,
+  "model_persisted": false,
+  "persistence_note": "V1 archives predictions and metadata; weights are not archived"
+}

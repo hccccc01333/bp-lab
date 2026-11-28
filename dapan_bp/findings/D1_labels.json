@@ -1,0 +1,13 @@
+{
+  "target_won_is_account_perspective": true,
+  "target_won_agrees_acntCamp_eq_winCamp": 1.0,
+  "target_won_agrees_gameresult": 0.6264752791068581,
+  "n_games_raw": 2971,
+  "n_games_deduped": 2968,
+  "blue_win_rate_deduped": 0.4969676549865229,
+  "n_conflicting_wincamp_games": 3,
+  "n_games_not_20_rows": 154,
+  "fresh_games": 4679,
+  "overlap_games": 34,
+  "fresh_target_won_symmetric_across_team": true
+}

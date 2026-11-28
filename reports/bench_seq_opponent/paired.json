@@ -1,0 +1,125 @@
+{
+  "protocol": "prereg_s9_sequence_opponent.md",
+  "pairs": {
+    "h1_seq_vs_meta": {
+      "top3": {
+        "delta": 0.061328125000000004,
+        "ci": [
+          0.03216145833333334,
+          0.08736979166666667
+        ],
+        "ci_level": 0.95,
+        "n_clusters": 8,
+        "sign": {
+          "positive": 7,
+          "negative": 1,
+          "ties": 0
+        }
+      },
+      "nll": {
+        "delta": -0.3572347101317043,
+        "ci": [
+          -0.4390385525665458,
+          -0.2627837785868101
+        ],
+        "ci_level": 0.95,
+        "n_clusters": 8,
+        "sign": {
+          "positive": 0,
+          "negative": 8,
+          "ties": 0
+        }
+      }
+    },
+    "h2_seq_vs_dron": {
+      "top3": {
+        "delta": 0.033854166666666664,
+        "ci": [
+          0.014583333333333334,
+          0.05234375
+        ],
+        "ci_level": 0.95,
+        "n_clusters": 8,
+        "sign": {
+          "positive": 7,
+          "negative": 1,
+          "ties": 0
+        }
+      },
+      "nll": {
+        "delta": 0.007320872212492471,
+        "ci": [
+          -0.06298931508786458,
+          0.09163691992270104
+        ],
+        "ci_level": 0.95,
+        "n_clusters": 8,
+        "sign": {
+          "positive": 2,
+          "negative": 6,
+          "ties": 0
+        }
+      }
+    },
+    "h3_recent_vs_seq": {
+      "top3": {
+        "delta": 0.08033854166666667,
+        "ci": [
+          0.0609375,
+          0.09869791666666666
+        ],
+        "ci_level": 0.95,
+        "n_clusters": 8,
+        "sign": {
+          "positive": 8,
+          "negative": 0,
+          "ties": 0
+        }
+      },
+      "nll": {
+        "delta": -0.7279635858007315,
+        "ci": [
+          -0.7954877311503192,
+          -0.6610603696259356
+        ],
+        "ci_level": 0.95,
+        "n_clusters": 8,
+        "sign": {
+          "positive": 0,
+          "negative": 8,
+          "ties": 0
+        }
+      }
+    },
+    "h4_seq_nll_vs_dron": {
+      "top3": {
+        "delta": 0.033854166666666664,
+        "ci": [
+          0.014583333333333334,
+          0.05234375
+        ],
+        "ci_level": 0.95,
+        "n_clusters": 8,
+        "sign": {
+          "positive": 7,
+          "negative": 1,
+          "ties": 0
+        }
+      },
+      "nll": {
+        "delta": 0.007320872212492471,
+        "ci": [
+          -0.06298931508786458,
+          0.09163691992270104
+        ],
+        "ci_level": 0.95,
+        "n_clusters": 8,
+        "sign": {
+          "positive": 2,
+          "negative": 6,
+          "ties": 0
+        }
+      }
+    }
+  }
+}

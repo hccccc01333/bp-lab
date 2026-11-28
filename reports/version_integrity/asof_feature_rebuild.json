@@ -1,0 +1,11 @@
+{
+  "rows": 135394,
+  "heroes": 133,
+  "watermarks": 1018,
+  "golden_watermarks": 1018,
+  "coverage": 1.0,
+  "lag_safe_watermarks": 386,
+  "window_days": 90,
+  "future_game_leaks": 0,
+  "note": "rates use games with date <= watermark; golden guarantees watermark < as_of-lag"
+}

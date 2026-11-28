@@ -1,0 +1,351 @@
+{
+  "meta": {
+    "task": "D13 Task2 information upper bounds + Task3 unpredictability decomposition",
+    "unit": "pick hands only (go 6-11, 16-19); 10 per game",
+    "frozen_train": "peak < 2026-11-01 (624 games), same as D8",
+    "windows": {
+      "peak_inwin": {
+        "n_games": 2354,
+        "window": [
+          "2026-11-01",
+          "2026-11-10"
+        ]
+      },
+      "fresh_out": {
+        "n_games": 1371,
+        "window": [
+          "2026-11-11",
+          "2026-11-19"
+        ]
+      }
+    },
+    "definitions": {
+      "UB0": "random among legal heroes (~1/124)",
+      "UB1": "popularity from ALL games incl. eval window (meta-prior leak)",
+      "UB2": "model trained on ALL 2,978 peak games (vs 624) evaluated on fresh out; legitimate extra data",
+      "UB3": "modal next hero among TRAIN games sharing prefix signature (coarse=go/actor/missing-roles; full=exact visible ban/pick sets); fallback to train popularity when unseen",
+      "UB4": "candidates restricted to the SAME game/team's actual 5 picks (leaks future team composition); rank by train popularity / frozen D8 model score",
+      "UB5": "perfect oracle = 100%"
+    },
+    "elapsed_s": 107.9
+  },
+  "peak_inwin": {
+    "n_decisions": 23540,
+    "UB0_random": 0.008283712262651552,
+    "UB1_full_sample_popularity": {
+      "top1": 0.06741716227697536,
+      "top3": 0.13793542905692438,
+      "n": 23540
+    },
+    "UB3_prefix_memory": {
+      "coarse": {
+        "accuracy": 0.056584536958368736,
+        "n": 23540,
+        "sig_seen_rate": 0.9995751911639762
+      },
+      "full": {
+        "accuracy": 0.0643160577740017,
+        "n": 23540,
+        "sig_seen_rate": 0.011724723874256585
+      },
+      "loo_coarse": {
+        "accuracy": 0.0679269328802039,
+        "n": 23540,
+        "n_groups": 123
+      }
+    },
+    "UB4_player_pool_oracle": {
+      "popularity": {
+        "top1": 0.5435853865760408,
+        "n": 23540,
+        "kind": "train_popularity"
+      },
+      "model": {
+        "top1": 0.5746389124893798,
+        "n": 23540,
+        "kind": "frozen_D8_model_score"
+      },
+      "model_global_top1_in_pool_rate": 0.15858113848768055
+    },
+    "decomposition": {
+      "coarse": {
+        "tag": "coarse(go,actor,missing-roles)",
+        "n": 23540,
+        "n_groups": 123,
+        "H_Y": 4.529662810014316,
+        "H_Y_given_S": 3.7837384291314224,
+        "I_Y_S": 0.7459243808828937,
+        "I_fraction": 0.1646754763365126,
+        "plug_in_max_acc": 0.0807561597281223,
+        "median_group_n": 169.0,
+        "median_distinct_heroes": 52.0,
+        "median_group_entropy": 3.703515900925767,
+        "n_groups_ge10": 105
+      },
+      "full": {
+        "tag": "full(visible ban/pick sets)",
+        "n": 23540,
+        "n_groups": 23110,
+        "H_Y": 4.529662810014316,
+        "H_Y_given_S": 0.026367461051498314,
+        "I_Y_S": 4.503295348962818,
+        "I_fraction": 0.9941789351310645,
+        "plug_in_max_acc": 0.9844095157177384,
+        "median_group_n": 10.0,
+        "median_distinct_heroes": 8.0,
+        "median_group_entropy": 1.9730014063936128,
+        "n_groups_ge10": 1
+      }
+    }
+  },
+  "fresh_out": {
+    "n_decisions": 13710,
+    "UB0_random": 0.008215554776166515,
+    "UB1_full_sample_popularity": {
+      "top1": 0.06185266229029905,
+      "top3": 0.12596644784828592,
+      "n": 13710
+    },
+    "UB3_prefix_memory": {
+      "coarse": {
+        "accuracy": 0.05485047410649161,
+        "n": 13710,
+        "sig_seen_rate": 0.9977388767323122
+      },
+      "full": {
+        "accuracy": 0.05645514223194748,
+        "n": 13710,
+        "sig_seen_rate": 0.008023340627279359
+      },
+      "loo_coarse": {
+        "accuracy": 0.05733041575492341,
+        "n": 13710,
+        "n_groups": 124
+      }
+    },
+    "UB4_player_pool_oracle": {
+      "popularity": {
+        "top1": 0.5347921225382932,
+        "n": 13710,
+        "kind": "train_popularity"
+      },
+      "model": {
+        "top1": 0.562363238512035,
+        "n": 13710,
+        "kind": "frozen_D8_model_score"
+      },
+      "model_global_top1_in_pool_rate": 0.1363967906637491
+    },
+    "decomposition": {
+      "coarse": {
+        "tag": "coarse(go,actor,missing-roles)",
+        "n": 13710,
+        "n_groups": 124,
+        "H_Y": 4.576356269020463,
+        "H_Y_given_S": 3.736730540862131,
+        "I_Y_S": 0.8396257281583321,
+        "I_fraction": 0.18347035912438872,
+        "plug_in_max_acc": 0.08161925601750557,
+        "median_group_n": 97.0,
+        "median_distinct_heroes": 45.0,
+        "median_group_entropy": 3.593954597700085,
+        "n_groups_ge10": 107
+      },
+      "full": {
+        "tag": "full(visible ban/pick sets)",
+        "n": 13710,
+        "n_groups": 13552,
+        "H_Y": 4.576356269020463,
+        "H_Y_given_S": 0.01609340281228422,
+        "I_Y_S": 4.560262866208179,
+        "I_fraction": 0.9964833588413498,
+        "plug_in_max_acc": 0.9898614150256083,
+        "median_group_n": null,
+        "median_distinct_heroes": null,
+        "median_group_entropy": null,
+        "n_groups_ge10": 0
+      }
+    }
+  },
+  "UB2_expanded_train_fresh": {
+    "model": {
+      "top1": 0.1025528811086798,
+      "top3": 0.2102115244347192,
+      "mrr": 0.2100214788007118,
+      "ndcg10": 0.24732892389494507,
+      "n": 13710,
+      "by_step": {
+        "6": {
+          "top1": 0.2867,
+          "top3": 0.4274,
+          "mrr": 16.2859,
+          "n": 1371
+        },
+        "7": {
+          "top1": 0.1495,
+          "top3": 0.2516,
+          "mrr": 21.9475,
+          "n": 1371
+        },
+        "8": {
+          "top1": 0.105,
+          "top3": 0.2071,
+          "mrr": 24.0328,
+          "n": 1371
+        },
+        "9": {
+          "top1": 0.0715,
+          "top3": 0.1648,
+          "mrr": 25.8315,
+          "n": 1371
+        },
+        "10": {
+          "top1": 0.0686,
+          "top3": 0.1802,
+          "mrr": 24.4099,
+          "n": 1371
+        },
+        "11": {
+          "top1": 0.0627,
+          "top3": 0.1554,
+          "mrr": 26.407,
+          "n": 1371
+        },
+        "16": {
+          "top1": 0.0569,
+          "top3": 0.1357,
+          "mrr": 24.2392,
+          "n": 1371
+        },
+        "17": {
+          "top1": 0.0489,
+          "top3": 0.1357,
+          "mrr": 25.5339,
+          "n": 1371
+        },
+        "18": {
+          "top1": 0.1094,
+          "top3": 0.2516,
+          "mrr": 17.9431,
+          "n": 1371
+        },
+        "19": {
+          "top1": 0.0664,
+          "top3": 0.1926,
+          "mrr": 19.8673,
+          "n": 1371
+        }
+      },
+      "by_kind": {
+        "pick": {
+          "top1": 0.1026,
+          "top3": 0.2102,
+          "n": 13710
+        }
+      }
+    },
+    "baseline": {
+      "top1": 0.06185266229029905,
+      "top3": 0.12596644784828592,
+      "mrr": 0.14098943865177976,
+      "ndcg10": 0.15750288747377758,
+      "n": 13710,
+      "by_step": {
+        "6": {
+          "top1": 0.167,
+          "top3": 0.2487,
+          "mrr": 21.4099,
+          "n": 1371
+        },
+        "7": {
+          "top1": 0.1043,
+          "top3": 0.1889,
+          "mrr": 24.2801,
+          "n": 1371
+        },
+        "8": {
+          "top1": 0.0861,
+          "top3": 0.1524,
+          "mrr": 28.1977,
+          "n": 1371
+        },
+        "9": {
+          "top1": 0.0452,
+          "top3": 0.1291,
+          "mrr": 29.8913,
+          "n": 1371
+        },
+        "10": {
+          "top1": 0.0474,
+          "top3": 0.1313,
+          "mrr": 30.0904,
+          "n": 1371
+        },
+        "11": {
+          "top1": 0.0467,
+          "top3": 0.1123,
+          "mrr": 32.3683,
+          "n": 1371
+        },
+        "16": {
+          "top1": 0.0299,
+          "top3": 0.0715,
+          "mrr": 34.9832,
+          "n": 1371
+        },
+        "17": {
+          "top1": 0.0255,
+          "top3": 0.0686,
+          "mrr": 38.5682,
+          "n": 1371
+        },
+        "18": {
+          "top1": 0.0387,
+          "top3": 0.0839,
+          "mrr": 34.9672,
+          "n": 1371
+        },
+        "19": {
+          "top1": 0.0277,
+          "top3": 0.0729,
+          "mrr": 36.8767,
+          "n": 1371
+        }
+      },
+      "by_kind": {
+        "pick": {
+          "top1": 0.0619,
+          "top3": 0.126,
+          "n": 13710
+        }
+      }
+    },
+    "train": "all 2,978 peak games (<11-11), legitimate extra data vs frozen 624",
+    "note": "corrected: train and test feature matrices both built with the SAME all-peak stats (first run mixed stats and understated performance)"
+  },
+  "player_attribution": {
+    "peak_games": 2975,
+    "median_distinct_hash_per_game": 1.0,
+    "share_games_single_hash": 0.9489075630252101,
+    "note": "D5/D7: player_hash is the capture logger, not the pick executor; 95% games share one hash -> no per-player hero pool can be built."
+  },
+  "UB3_all_peak_memory_fresh": {
+    "accuracy": 0.05485047410649161,
+    "sig_seen_rate": 0.029613420860685632,
+    "n": 13710,
+    "note": "modal full-prefix next hero from all 2,978 peak games, evaluated leave-window-out on fresh >=11-11"
+  },
+  "UB_role_oracle": {
+    "peak_inwin": {
+      "top1": 0.19022939677145284,
+      "n": 23540,
+      "kind": "train_popularity"
+    },
+    "fresh_out": {
+      "top1": 0.18212983223924142,
+      "n": 13710,
+      "kind": "train_popularity"
+    },
+    "note": "candidates = legal heroes sharing the TRUE next hero's default role (leaks the role but not the hero)"
+  }
+}

@@ -1,0 +1,241 @@
+{
+  "status": "D19_exploratory",
+  "boundary": [
+    "BP rows lack explicit order; row order within game used as pick sequence",
+    "KPL combo counts in strategy C use all 2026 games (weak transfer, not as-of)",
+    "no win signal in D18/D16; lineup strategies evaluated by behavioral agreement only",
+    "all results descriptive, not causal, not a product"
+  ],
+  "A_structure": {
+    "mass": {
+      "n_lineups": 9376,
+      "distinct_roles_mean": 4.304,
+      "five_distinct_roles": 0.4424,
+      "top_heroes": [
+        577,
+        519,
+        135,
+        518,
+        312,
+        584,
+        502,
+        515,
+        190,
+        191
+      ]
+    },
+    "kpl_2026": {
+      "n_lineups": 2958,
+      "distinct_roles_mean": 4.172,
+      "five_distinct_roles": 0.3286,
+      "top_heroes": [
+        548,
+        312,
+        519,
+        194,
+        503,
+        536,
+        171,
+        577,
+        106,
+        128
+      ]
+    },
+    "top20_pair_jaccard": 0.1,
+    "mass_top_pairs": [
+      [
+        577,
+        584,
+        221
+      ],
+      [
+        519,
+        577,
+        200
+      ],
+      [
+        312,
+        577,
+        180
+      ],
+      [
+        135,
+        519,
+        178
+      ],
+      [
+        518,
+        577,
+        169
+      ],
+      [
+        503,
+        577,
+        168
+      ],
+      [
+        518,
+        519,
+        164
+      ],
+      [
+        312,
+        519,
+        163
+      ],
+      [
+        515,
+        577,
+        161
+      ],
+      [
+        502,
+        577,
+        159
+      ]
+    ],
+    "kpl_top_pairs": [
+      [
+        155,
+        509,
+        227
+      ],
+      [
+        194,
+        548,
+        136
+      ],
+      [
+        194,
+        312,
+        133
+      ],
+      [
+        106,
+        175,
+        113
+      ],
+      [
+        519,
+        536,
+        107
+      ],
+      [
+        171,
+        312,
+        105
+      ],
+      [
+        312,
+        536,
+        98
+      ],
+      [
+        503,
+        577,
+        98
+      ],
+      [
+        111,
+        186,
+        94
+      ],
+      [
+        171,
+        548,
+        94
+      ]
+    ],
+    "kpl_top_pairs_in_mass_rank": {
+      "155-509": 76,
+      "194-548": 75,
+      "194-312": 129,
+      "106-175": 829,
+      "519-536": 204,
+      "171-312": 100,
+      "312-536": 375,
+      "503-577": 6,
+      "111-186": 1221,
+      "171-548": 166
+    }
+  },
+  "B_lineup_win_signal": {
+    "test_games": 1433,
+    "single_feature_auc": {
+      "wr": 0.5649,
+      "heat": 0.5507,
+      "roles": 0.4888,
+      "pairlift": 0.5196
+    },
+    "combined_auc": 0.5544,
+    "single_feature_ci95": {
+      "wr": [
+        0.5353,
+        0.5937
+      ],
+      "heat": [
+        0.5233,
+        0.5807
+      ],
+      "roles": [
+        0.4594,
+        0.5164
+      ],
+      "pairlift": [
+        0.487,
+        0.5503
+      ]
+    }
+  },
+  "C_lineup_completion": {
+    "test_games": 3728,
+    "random_baseline_set_recall5": 0.0005,
+    "random_baseline_set_recall10": 0.0064,
+    "strategies": {
+      "heat": {
+        "set_recall5": 0.0054,
+        "set_recall10": 0.0268,
+        "next_top1": 0.0097,
+        "next_top3": 0.0453
+      },
+      "ban_rate": {
+        "set_recall5": 0.0046,
+        "set_recall10": 0.0217,
+        "next_top1": 0.0091,
+        "next_top3": 0.0402
+      },
+      "mass_pair": {
+        "set_recall5": 0.0225,
+        "set_recall10": 0.0646,
+        "next_top1": 0.0335,
+        "next_top3": 0.0947
+      },
+      "kpl_pair": {
+        "set_recall5": 0.0099,
+        "set_recall10": 0.037,
+        "next_top1": 0.0333,
+        "next_top3": 0.077
+      },
+      "role_fill": {
+        "set_recall5": 0.0207,
+        "set_recall10": 0.0837,
+        "next_top1": 0.0282,
+        "next_top3": 0.0952
+      },
+      "hybrid": {
+        "set_recall5": 0.008,
+        "set_recall10": 0.0418,
+        "next_top1": 0.0161,
+        "next_top3": 0.0638
+      }
+    },
+    "note": "set_recall=后两手都被前K建议覆盖的比例（每局按队伍计）"
+  },
+  "E_heat_by_pick_position": {
+    "pick_1": 0.3734,
+    "pick_2": 0.1711,
+    "pick_3": 0.1274,
+    "pick_4": 0.045,
+    "pick_5": 0.04
+  }
+}

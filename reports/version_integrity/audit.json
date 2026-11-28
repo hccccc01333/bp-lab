@@ -1,0 +1,1235 @@
+{
+  "schema": "kpl-version-integrity-audit-v1",
+  "contract_version": "v1.2",
+  "generated_at": "2026-11-21T06:07:29.541503+00:00",
+  "as_of_date": "2026-10-27",
+  "inputs": {
+    "games": "D:\\Projects\\KPLBPagentRL\\data\\processed\\games.parquet",
+    "heroes": "D:\\Projects\\KPLBPagentRL\\data\\processed\\heroes.parquet",
+    "versioning_dir": "D:\\Projects\\KPLBPagentRL\\data\\processed\\versioning",
+    "games_audited": 9857
+  },
+  "data_sources": {
+    "patch_events": {
+      "path": "D:\\Projects\\KPLBPagentRL\\data\\processed\\versioning\\patch_events.parquet",
+      "exists": true
+    },
+    "hero_revision": {
+      "path": "D:\\Projects\\KPLBPagentRL\\data\\processed\\versioning\\hero_revision.parquet",
+      "exists": true
+    },
+    "hero_registry": {
+      "path": "D:\\Projects\\KPLBPagentRL\\data\\processed\\versioning\\hero_registry.parquet",
+      "exists": true
+    },
+    "bp_decision_asof": {
+      "path": "D:\\Projects\\KPLBPagentRL\\data\\processed\\versioning\\bp_decision_asof.parquet",
+      "exists": true
+    },
+    "build_manifest": {
+      "path": "D:\\Projects\\KPLBPagentRL\\data\\processed\\versioning\\build_manifest.json",
+      "exists": true
+    },
+    "versioning_dir": "D:\\Projects\\KPLBPagentRL\\data\\processed\\versioning"
+  },
+  "dataset_quality": "degraded",
+  "verdict": "blocked",
+  "certifiable_for_main_conclusions": false,
+  "status_counts": {
+    "pass": 1,
+    "blocked": 1,
+    "warn": 4
+  },
+  "items": [
+    {
+      "item": 0,
+      "name": "英雄身份与上线时间",
+      "status": "pass",
+      "metrics": {
+        "independent_first_seen_source": true,
+        "first_seen_known_provenance": {
+          "source": "hero_registry.parquet",
+          "registry_known_with_confidence": 127,
+          "registry_disagrees_with_crawl_manifest": false,
+          "note": ""
+        },
+        "first_seen_improvement": "127/133 independent first-seen dates (95.5%)",
+        "first_seen_known": 127,
+        "first_seen_unverified": 6,
+        "first_seen_quarantined": 0,
+        "dataset_quality": "degraded",
+        "hero_pool_size": 133,
+        "proxy_first_use_heroes": 133,
+        "proxy_suspected_games": 9692,
+        "proxy_suspected_game_rate": 0.983261,
+        "proxy_suspected_hero_slots": 197923,
+        "proxy_mean_suspected_per_game": 20.079,
+        "proxy_max_suspected_in_one_game": 86,
+        "proxy_suspected_decisions": 181004,
+        "proxy_mean_by_year": {
+          "2020": 46.32,
+          "2021": 30.6,
+          "2022": 25.17,
+          "2023": 20.0,
+          "2024": 13.11,
+          "2025": 7.94,
+          "2026": 3.03
+        },
+        "proxy_first_use_year_counts": {
+          "2020": 97,
+          "2021": 9,
+          "2022": 3,
+          "2023": 5,
+          "2024": 9,
+          "2025": 5,
+          "2026": 5
+        },
+        "self_referential_first_year_check_games": 0,
+        "self_referential_first_year_is_valid_evidence": false,
+        "true_future_hero_picks_or_bans": null
+      },
+      "evidence": [
+        "data/processed/heroes.parquet:first_year 由 build_dataset.load_heroes() 从 games 反推；用它自查得到 0 局是同义反复，不构成通过证据",
+        "data/external/hero_launch_dates/hero_launch_dates.csv: 128 行独立查证上线日期，confidence 0.5~0.8，127 个落在 133 英雄池内（95.5%）",
+        "来源：官网新英雄上线表/资料库 + 经官网 40+ 条交叉校验的媒体时间表；hero_registry 已回写 first_seen / first_seen_source / confidence / status",
+        ".tmp/quantify_candidate_pool_contamination.py（交叉核查）：9,692/9,857 局、均值 20.08、最大 86",
+        "reports/version_integrity/suspected_future_heroes.csv（契约 v1.2）"
+      ],
+      "remediation": [
+        "P0: 把 47 条独立上线日期回写到 hero_registry.parquet（first_seen / first_seen_source / first_seen_confidence / first_seen_status），修复表与 _ingest_stats 不一致；只有 known 占比 >=95% 且无 quarantined 才能升级为 certified",
+        "P0: 当前 degraded 数据只允许诊断，禁止进入主结论；按 schema.unverified_hero_ids() 与 schema.low_confidence_buffer_decisions() 生成隔离清单",
+        "P1: 把 proxy_first_use_date 仅作为上界写入敏感性分析，禁止当作上线日期硬排除比赛"
+      ]
+    },
+    {
+      "item": 1,
+      "name": "赛事版本映射",
+      "status": "blocked",
+      "metrics": {
+        "games": 9857,
+        "authoritative_patch_event_rows": 3647,
+        "patch_events_source_counts": {
+          "tianyuan": 2114,
+          "camp": 1533
+        },
+        "patch_events_quarantined_or_unknown_date_rows": 2,
+        "patch_events_has_match_id_link": false,
+        "event_version_mapping_is_match_level": false,
+        "games_with_verified_event_version": 0,
+        "games_missing_exact_event_version": 9857,
+        "missing_exact_event_version_rate": 1.0,
+        "fallback_patch_count": 35,
+        "fallback_first_patch": "2024-01-04",
+        "fallback_last_patch": "2026-10-29",
+        "games_with_date_inferred_patch": 4586,
+        "games_without_any_patch_coverage": 5271,
+        "date_coverage_rate": 0.465253,
+        "hero_client_version_labels": 49,
+        "event_version_equals_client_version_verified": false,
+        "by_year": {
+          "2020": {
+            "games": 1237,
+            "date_covered": 0,
+            "no_date_coverage": 1237,
+            "missing_exact_event_version": 1237
+          },
+          "2021": {
+            "games": 1534,
+            "date_covered": 0,
+            "no_date_coverage": 1534,
+            "missing_exact_event_version": 1534
+          },
+          "2022": {
+            "games": 1259,
+            "date_covered": 0,
+            "no_date_coverage": 1259,
+            "missing_exact_event_version": 1259
+          },
+          "2023": {
+            "games": 1241,
+            "date_covered": 0,
+            "no_date_coverage": 1241,
+            "missing_exact_event_version": 1241
+          },
+          "2024": {
+            "games": 1550,
+            "date_covered": 1550,
+            "no_date_coverage": 0,
+            "missing_exact_event_version": 1550
+          },
+          "2025": {
+            "games": 1557,
+            "date_covered": 1557,
+            "no_date_coverage": 0,
+            "missing_exact_event_version": 1557
+          },
+          "2026": {
+            "games": 1479,
+            "date_covered": 1479,
+            "no_date_coverage": 0,
+            "missing_exact_event_version": 1479
+          }
+        },
+        "top_seasons_by_missing": {
+          "2023/20230001": 569,
+          "2021/20210004": 566,
+          "2022/20220002": 566,
+          "2023/20230002": 558,
+          "2022/20220001": 552,
+          "2020/20200001": 538,
+          "2020/20200004": 521,
+          "2021/202100201": 517
+        }
+      },
+      "evidence": [
+        "data/processed/versioning/patch_events.parquet: 3,647 行（tianyuan 2,114 / camp 1,533），为英雄客户端调整事件，无 match_id，不能充当赛事版本映射",
+        "reports/patch_calendar.json: 35 个正式服 patch，2024-01-04 ~ 2026-10-29",
+        "data/processed/hero_version_changes.parquet: 49 个 Vxx 客户端版本标签（英雄级，非赛事级）",
+        "data/processed/tianyuan/2026-11-19/versions.csv: 仅 3 个版本段（2026-10-22 起）",
+        "reports/leak_audit.md: 第三方日期标签不可直接信任，需用真实结果反向校准"
+      ],
+      "remediation": [
+        "P0: 建立 match_id -> event_version 的权威映射，字段 patch_events.event_id/source/source_id/version_label/effective_date/date_precision/evidence/content_hash；禁止用比赛日期或赛季号推断",
+        "P0: pre-2024 的 5,271 局（53.47%）无任何 patch 日历覆盖，先标 quarantined；2024+ 的 4,586 局仅 date-inferred，同样不能声称准确赛事版本",
+        "P1: 明确 KPL 赛事实际版本 ≠ 当天正式服版本；需赛事方版本公告或回放客户端 build 号确认"
+      ]
+    },
+    {
+      "item": 2,
+      "name": "技能机制版本",
+      "status": "warn",
+      "metrics": {
+        "revision_table_rows": 1763,
+        "mechanism_break_revisions": 1683,
+        "rework_class_revisions": 99,
+        "revision_heroes": 134,
+        "games_with_any_later_revision_break": 9855,
+        "hero_slots_with_any_later_revision_break": 155361,
+        "fallback_major_events": 90,
+        "fallback_heroes_with_change": 69,
+        "games_with_pre_break_mechanism": 7407,
+        "games_with_pre_break_mechanism_rate": 0.751446,
+        "stale_hero_slots": 24978,
+        "decisions_with_verified_revision_map": 163352,
+        "golden_decisions_total": 183568,
+        "revision_map_slot_verification_rate": 0.993939,
+        "revision_map_decision_verification_rate": 0.889872,
+        "feature_snapshot_events_evaluated": 21,
+        "feature_snapshot_events_unchanged_on_break": 0,
+        "by_year": {
+          "2020": {
+            "games": 1237,
+            "stale_games": 1237,
+            "stale_slots": 6456
+          },
+          "2021": {
+            "games": 1534,
+            "stale_games": 1529,
+            "stale_slots": 6034
+          },
+          "2022": {
+            "games": 1259,
+            "stale_games": 1257,
+            "stale_slots": 4572
+          },
+          "2023": {
+            "games": 1241,
+            "stale_games": 1224,
+            "stale_slots": 2987
+          },
+          "2024": {
+            "games": 1550,
+            "stale_games": 1495,
+            "stale_slots": 3869
+          },
+          "2025": {
+            "games": 1557,
+            "stale_games": 658,
+            "stale_slots": 1053
+          },
+          "2026": {
+            "games": 1479,
+            "stale_games": 7,
+            "stale_slots": 7
+          }
+        }
+      },
+      "evidence": [
+        "data/processed/hero_reworks/impact_report.txt: tier_b 90 events / 69 heroes, 7,407/9,857 games dropped, 24,978 stale hero-slots, retained 2,450 (24.9%)",
+        "src/kplbp/data/hero_reworks.py: 一次性静态过滤，valid_from 只从最后一次 major date 推导",
+        "data/processed/hero_version_features.npz: 逐日英雄特征缓存（dates/hero_ids/features）"
+      ],
+      "remediation": [
+        "P1: 生成 hero_revision.parquet，字段 hero_id/revision_id/valid_from/valid_to/mechanism_break/revision_index/change_class/first_change_id，并给出每条 break 的 evidence 与 source_id",
+        "P1: 在 bp_decision_asof.revision_map 中记录每个决策时点各英雄的 revision_id；没有 revision_map 无法判定‘重做后仍用旧机制’这一方向",
+        "P2: 对重做日前后做特征差分回归，确认 hero_version_features 的快照是否在 mechanism_break 处真正切换"
+      ]
+    },
+    {
+      "item": 3,
+      "name": "历史统计时间穿越",
+      "status": "warn",
+      "metrics": {
+        "games": 9857,
+        "bp_decisions": 184304,
+        "global_meta_table_source": "src/kplbp/data/build_dataset.py:259-316 load_heroes() 使用全量 games",
+        "hero_game_observations": 184160,
+        "mean_abs_pick_rate_drift": 0.04561,
+        "mean_abs_ban_rate_drift": 0.05686,
+        "p95_abs_pick_rate_drift": 0.15385,
+        "fraction_obs_drift_gt_0.02": 0.5918,
+        "drift_by_year": {
+          "2020": {
+            "hero_game_observations": 22120,
+            "mean_abs_drift": 0.1143,
+            "fraction_gt_0.02": 0.8532
+          },
+          "2021": {
+            "hero_game_observations": 27593,
+            "mean_abs_drift": 0.07845,
+            "fraction_gt_0.02": 0.784
+          },
+          "2022": {
+            "hero_game_observations": 22656,
+            "mean_abs_drift": 0.06324,
+            "fraction_gt_0.02": 0.7723
+          },
+          "2023": {
+            "hero_game_observations": 22329,
+            "mean_abs_drift": 0.04827,
+            "fraction_gt_0.02": 0.6899
+          },
+          "2024": {
+            "hero_game_observations": 28760,
+            "mean_abs_drift": 0.03825,
+            "fraction_gt_0.02": 0.5821
+          },
+          "2025": {
+            "hero_game_observations": 31137,
+            "mean_abs_drift": 0.02463,
+            "fraction_gt_0.02": 0.4597
+          },
+          "2026": {
+            "hero_game_observations": 29565,
+            "mean_abs_drift": 0.0099,
+            "fraction_gt_0.02": 0.1531
+          }
+        },
+        "placebo_lag_results": [
+          {
+            "lag_days": 0,
+            "signal": "win_rate",
+            "n": 6469,
+            "corr": 0.48565,
+            "auc": 0.8018
+          },
+          {
+            "lag_days": 0,
+            "signal": "presence",
+            "n": 6471,
+            "corr": 0.05524,
+            "auc": 0.53278
+          },
+          {
+            "lag_days": 1,
+            "signal": "win_rate",
+            "n": 6469,
+            "corr": 0.00989,
+            "auc": 0.51238
+          },
+          {
+            "lag_days": 1,
+            "signal": "presence",
+            "n": 6470,
+            "corr": 0.05778,
+            "auc": 0.53195
+          },
+          {
+            "lag_days": 3,
+            "signal": "win_rate",
+            "n": 6469,
+            "corr": 0.02103,
+            "auc": 0.51609
+          },
+          {
+            "lag_days": 3,
+            "signal": "presence",
+            "n": 6469,
+            "corr": 0.05901,
+            "auc": 0.5318
+          },
+          {
+            "lag_days": 7,
+            "signal": "win_rate",
+            "n": 6469,
+            "corr": 0.02025,
+            "auc": 0.51466
+          },
+          {
+            "lag_days": 7,
+            "signal": "presence",
+            "n": 6470,
+            "corr": 0.05354,
+            "auc": 0.52906
+          }
+        ],
+        "placebo_knife_edge_detected": true,
+        "withdrawn_conclusions_in_leak_audit": 4,
+        "asof_feature_rebuilt": true,
+        "cross_check_lead_row_prefix_definition": {
+          "mean_abs_pick": 0.04241,
+          "mean_abs_ban": 0.04988,
+          "p95_pick": 0.14734,
+          "fraction_gt_0.02": 0.568,
+          "script": ".tmp/quantify_meta_leakage.py",
+          "note": "口径为按日期排序后的逐行前缀且每局英雄去重；本检查主口径为按日期严格早于当日的 expanding as-of"
+        },
+        "asof_feature_rows": 135394,
+        "asof_feature_golden_coverage": 1.0
+      },
+      "evidence": [
+        "src/kplbp/data/build_dataset.py:259-316 -- pick_rate/ban_rate 由全量 9,857 局计算，再由 HeroTable.from_frame() 注入每个决策（确定性全局泄漏）",
+        "reports/leak_audit.md -- 91m 赛事胜率 lag=0 AUC 0.808，lag=1 AUC 0.497，已撤回 4 条结论",
+        "data/processed/91m/hero_daily.parquet -- bracket='赛事' 日快照，用于本检查独立复现 lag 0/1/3/7",
+        "research/evaluation/leakage_audit.py -- 决策任务级快照滞后审计（只读复用，未修改）"
+      ],
+      "remediation": [
+        "P0: 以 feature_watermark 为主键重建 as-of 统计表；禁止把 heroes.parquet.pick_rate/ban_rate 当作 as-of 特征，bp_decision_asof.feature_watermark 必须严格早于 as_of_ts",
+        "P0: 所有 as-of 特征强制 lag>=2 并做 lag=0/1/3/7 安慰剂；出现刀刃衰减即判泄漏并隔离下游结论",
+        "P0: 撤回 leak_audit.md 标记的 4 条结论，重跑依赖 91m 赛事胜率的实验与报告"
+      ]
+    },
+    {
+      "item": 4,
+      "name": "规则与合法性",
+      "status": "warn",
+      "metrics": {
+        "games": 9857,
+        "games_skipped_unsupported_ban_count_or_picks": 11,
+        "ban_count_distribution": {
+          "0": 3,
+          "3": 8,
+          "4": 6383,
+          "5": 3463
+        },
+        "bo_distribution": {
+          "3": 473,
+          "5": 7484,
+          "7": 1879,
+          "9": 21
+        },
+        "steps_replayed": 184012,
+        "real_actions_judged_illegal": 168,
+        "illegal_rate": 0.00091298,
+        "games_with_at_least_one_illegal": 63,
+        "reason_counts": {
+          "cross_game_opp_ban": 78,
+          "short_queue": 21,
+          "cross_game_own_pick": 90
+        },
+        "illegal_by_year": {
+          "2020": 1,
+          "2021": 12,
+          "2022": 96,
+          "2024": 3,
+          "2025": 30,
+          "2026": 26
+        },
+        "sample_illegal_actions": [
+          {
+            "battle_id": "35193345_32_1603875868",
+            "step": 12,
+            "kind": "ban",
+            "side": "red",
+            "hero_id": 157,
+            "reason": "cross_game_opp_ban"
+          },
+          {
+            "battle_id": "35193345_4_1619082317",
+            "step": 2,
+            "kind": "ban",
+            "side": "blue",
+            "hero_id": 162,
+            "reason": "cross_game_opp_ban"
+          },
+          {
+            "battle_id": "656015873_1_1619698018",
+            "step": 1,
+            "kind": "ban",
+            "side": "red",
+            "hero_id": 528,
+            "reason": "cross_game_opp_ban"
+          },
+          {
+            "battle_id": "656015873_1_1619698018",
+            "step": 12,
+            "kind": "ban",
+            "side": "red",
+            "hero_id": 148,
+            "reason": "cross_game_opp_ban"
+          },
+          {
+            "battle_id": "656015873_1_1619698018",
+            "step": 17,
+            "kind": "pick",
+            "side": "red",
+            "hero_id": 196,
+            "reason": "cross_game_own_pick"
+          }
+        ],
+        "cross_check_ban_pool_rule": {
+          "bans": 26160,
+          "viol_opp": 31,
+          "rate_opp": 0.0011850152905198777,
+          "note": "scripts/audit_ban_pool_rule.py 按 team1/team2 口径统计跨局 ban；本项按蓝红方逐手回放，口径不同但方向一致"
+        }
+      },
+      "evidence": [
+        "src/kplbp/bench/tasks.py:383-394 -- TaskBuilder 在 expert 非法时静默换序，会掩盖真实选择被判非法的次数（本项使用不换序的只读回放）",
+        "scripts/audit_ban_pool_rule.py / reports/ban_pool_rule_audit.json -- 独立交叉验证，违规 ban 31 条",
+        "scripts/audit_true_sequence.py -- 归档 list order 与官方 bp_list 的偏差仅限同队双选块"
+      ],
+      "remediation": [
+        "P1: 对齐 legal_hero_ids 与历史赛制：4-ban/5-ban 模板、跨局 fearless、跨局 ban 池、game7 盲选；bp_decision_asof.legal_hero_ids/expert_action 必须逐手可复核",
+        "P1: 禁止在 TaskBuilder 中静默换序；被规则引擎判非法的真实动作进入 quarantine 并单独统计，避免标签被悄悄改写",
+        "P2: 复核 63 局 168 次非法动作，确认是记录噪声还是规则版本差异（不同赛制）"
+      ]
+    },
+    {
+      "item": 5,
+      "name": "下游数据血缘",
+      "status": "warn",
+      "metrics": {
+        "artifacts_scanned": 1365,
+        "retro_untraceable_artifacts": 1337,
+        "artifacts_with_data_version": 1365,
+        "artifacts_missing_data_version": 0,
+        "missing_rate": 0.0,
+        "by_group": {
+          "data/models": {
+            "total": 16,
+            "with_data_version": 16,
+            "missing": 0
+          },
+          "data/processed/npz": {
+            "total": 8,
+            "with_data_version": 8,
+            "missing": 0
+          },
+          "reports": {
+            "total": 804,
+            "with_data_version": 804,
+            "missing": 0
+          },
+          "runs": {
+            "total": 537,
+            "with_data_version": 537,
+            "missing": 0
+          }
+        },
+        "high_value_artifacts_total": 408,
+        "high_value_artifacts_missing_data_version": 0,
+        "build_manifest_present": true,
+        "build_manifest_records_data_version": true,
+        "examples_without_data_version": [],
+        "scope": "data/models(排除第三方Qwen3-0.6B)、runs 的 checkpoint/特征/结果文件、reports 的结果表、data/processed/*.npz"
+      },
+      "evidence": [
+        "data/models/feature_spec.json, lineup_win_model*.json, outcome_*.joblib -- 无 data_version 字段",
+        "runs/*/policy_seq.pt / hero_meta.npz -- 无 build_manifest 旁车文件",
+        "reports/*.json -- 结果文件普遍只记录指标，不记录数据版本",
+        "data/processed/versioning/build_manifest.json 已存在并记录 data_version，但仅覆盖新版本表，未传播到任何下游产物"
+      ],
+      "remediation": [
+        "P0: 每个产物写入 build_manifest.json 旁车，字段 data_version/built_at/source_files/watermark/row_counts/contract_version；checkpoint 与 npz 必须与 manifest 同名前缀",
+        "P1: 在 CI 中加血缘 gate：缺少 data_version 的产物禁止进入 runs/ 与 reports/ 的主结果目录",
+        "P1: 为历史产物补写 retro-manifest，无法追溯数据来源的统一标 unknown 并隔离"
+      ]
+    }
+  ],
+  "per_season": [
+    {
+      "season": "2020/20200001",
+      "year": 2020,
+      "league_id": "20200001",
+      "games": 538,
+      "decisions": 9684,
+      "missing_exact_event_version": 538,
+      "no_patch_date_coverage": 538,
+      "suspected_future_hero_games": 538,
+      "suspected_future_hero_slots": 30009,
+      "pre_break_mechanism_games": 538,
+      "pre_break_mechanism_slots": 2592,
+      "rule_engine_illegal_actions": 0
+    },
+    {
+      "season": "2020/20200002",
+      "year": 2020,
+      "league_id": "20200002",
+      "games": 69,
+      "decisions": 1242,
+      "missing_exact_event_version": 69,
+      "no_patch_date_coverage": 69,
+      "suspected_future_hero_games": 69,
+      "suspected_future_hero_slots": 2908,
+      "pre_break_mechanism_games": 69,
+      "pre_break_mechanism_slots": 373,
+      "rule_engine_illegal_actions": 0
+    },
+    {
+      "season": "2020/20200003",
+      "year": 2020,
+      "league_id": "20200003",
+      "games": 109,
+      "decisions": 1962,
+      "missing_exact_event_version": 109,
+      "no_patch_date_coverage": 109,
+      "suspected_future_hero_games": 109,
+      "suspected_future_hero_slots": 4578,
+      "pre_break_mechanism_games": 109,
+      "pre_break_mechanism_slots": 557,
+      "rule_engine_illegal_actions": 0
+    },
+    {
+      "season": "2020/20200004",
+      "year": 2020,
+      "league_id": "20200004",
+      "games": 521,
+      "decisions": 9376,
+      "missing_exact_event_version": 521,
+      "no_patch_date_coverage": 521,
+      "suspected_future_hero_games": 521,
+      "suspected_future_hero_slots": 19808,
+      "pre_break_mechanism_games": 521,
+      "pre_break_mechanism_slots": 2934,
+      "rule_engine_illegal_actions": 1
+    },
+    {
+      "season": "2021/20200005",
+      "year": 2021,
+      "league_id": "20200005",
+      "games": 83,
+      "decisions": 1494,
+      "missing_exact_event_version": 83,
+      "no_patch_date_coverage": 83,
+      "suspected_future_hero_games": 83,
+      "suspected_future_hero_slots": 2988,
+      "pre_break_mechanism_games": 82,
+      "pre_break_mechanism_slots": 407,
+      "rule_engine_illegal_actions": 0
+    },
+    {
+      "season": "2021/20210003",
+      "year": 2021,
+      "league_id": "20210003",
+      "games": 224,
+      "decisions": 4026,
+      "missing_exact_event_version": 224,
+      "no_patch_date_coverage": 224,
+      "suspected_future_hero_games": 224,
+      "suspected_future_hero_slots": 6496,
+      "pre_break_mechanism_games": 224,
+      "pre_break_mechanism_slots": 884,
+      "rule_engine_illegal_actions": 0
+    },
+    {
+      "season": "2021/20210004",
+      "year": 2021,
+      "league_id": "20210004",
+      "games": 566,
+      "decisions": 10176,
+      "missing_exact_event_version": 566,
+      "no_patch_date_coverage": 566,
+      "suspected_future_hero_games": 566,
+      "suspected_future_hero_slots": 15880,
+      "pre_break_mechanism_games": 564,
+      "pre_break_mechanism_slots": 2242,
+      "rule_engine_illegal_actions": 2
+    },
+    {
+      "season": "2021/20210005",
+      "year": 2021,
+      "league_id": "20210005",
+      "games": 9,
+      "decisions": 162,
+      "missing_exact_event_version": 9,
+      "no_patch_date_coverage": 9,
+      "suspected_future_hero_games": 9,
+      "suspected_future_hero_slots": 243,
+      "pre_break_mechanism_games": 9,
+      "pre_break_mechanism_slots": 30,
+      "rule_engine_illegal_actions": 0
+    },
+    {
+      "season": "2021/202100201",
+      "year": 2021,
+      "league_id": "202100201",
+      "games": 517,
+      "decisions": 9305,
+      "missing_exact_event_version": 517,
+      "no_patch_date_coverage": 517,
+      "suspected_future_hero_games": 517,
+      "suspected_future_hero_slots": 16615,
+      "pre_break_mechanism_games": 515,
+      "pre_break_mechanism_slots": 1943,
+      "rule_engine_illegal_actions": 10
+    },
+    {
+      "season": "2021/20210021",
+      "year": 2021,
+      "league_id": "20210021",
+      "games": 135,
+      "decisions": 2430,
+      "missing_exact_event_version": 135,
+      "no_patch_date_coverage": 135,
+      "suspected_future_hero_games": 135,
+      "suspected_future_hero_slots": 4725,
+      "pre_break_mechanism_games": 135,
+      "pre_break_mechanism_slots": 528,
+      "rule_engine_illegal_actions": 0
+    },
+    {
+      "season": "2022/20210005",
+      "year": 2022,
+      "league_id": "20210005",
+      "games": 63,
+      "decisions": 1134,
+      "missing_exact_event_version": 63,
+      "no_patch_date_coverage": 63,
+      "suspected_future_hero_games": 63,
+      "suspected_future_hero_slots": 1701,
+      "pre_break_mechanism_games": 63,
+      "pre_break_mechanism_slots": 222,
+      "rule_engine_illegal_actions": 0
+    },
+    {
+      "season": "2022/20220001",
+      "year": 2022,
+      "league_id": "20220001",
+      "games": 552,
+      "decisions": 9930,
+      "missing_exact_event_version": 552,
+      "no_patch_date_coverage": 552,
+      "suspected_future_hero_games": 552,
+      "suspected_future_hero_slots": 14293,
+      "pre_break_mechanism_games": 551,
+      "pre_break_mechanism_slots": 2191,
+      "rule_engine_illegal_actions": 0
+    },
+    {
+      "season": "2022/20220002",
+      "year": 2022,
+      "league_id": "20220002",
+      "games": 566,
+      "decisions": 10188,
+      "missing_exact_event_version": 566,
+      "no_patch_date_coverage": 566,
+      "suspected_future_hero_games": 566,
+      "suspected_future_hero_slots": 13822,
+      "pre_break_mechanism_games": 565,
+      "pre_break_mechanism_slots": 1919,
+      "rule_engine_illegal_actions": 0
+    },
+    {
+      "season": "2022/20220003",
+      "year": 2022,
+      "league_id": "20220003",
+      "games": 78,
+      "decisions": 1404,
+      "missing_exact_event_version": 78,
+      "no_patch_date_coverage": 78,
+      "suspected_future_hero_games": 78,
+      "suspected_future_hero_slots": 1872,
+      "pre_break_mechanism_games": 78,
+      "pre_break_mechanism_slots": 240,
+      "rule_engine_illegal_actions": 96
+    },
+    {
+      "season": "2023/20230001",
+      "year": 2023,
+      "league_id": "20230001",
+      "games": 569,
+      "decisions": 10236,
+      "missing_exact_event_version": 569,
+      "no_patch_date_coverage": 569,
+      "suspected_future_hero_games": 569,
+      "suspected_future_hero_slots": 11879,
+      "pre_break_mechanism_games": 556,
+      "pre_break_mechanism_slots": 1192,
+      "rule_engine_illegal_actions": 0
+    },
+    {
+      "season": "2023/20230002",
+      "year": 2023,
+      "league_id": "20230002",
+      "games": 558,
+      "decisions": 10042,
+      "missing_exact_event_version": 558,
+      "no_patch_date_coverage": 558,
+      "suspected_future_hero_games": 558,
+      "suspected_future_hero_slots": 10770,
+      "pre_break_mechanism_games": 555,
+      "pre_break_mechanism_slots": 1540,
+      "rule_engine_illegal_actions": 0
+    },
+    {
+      "season": "2023/20230003",
+      "year": 2023,
+      "league_id": "20230003",
+      "games": 114,
+      "decisions": 2051,
+      "missing_exact_event_version": 114,
+      "no_patch_date_coverage": 114,
+      "suspected_future_hero_games": 114,
+      "suspected_future_hero_slots": 2166,
+      "pre_break_mechanism_games": 113,
+      "pre_break_mechanism_slots": 255,
+      "rule_engine_illegal_actions": 0
+    },
+    {
+      "season": "2024/20240001",
+      "year": 2024,
+      "league_id": "20240001",
+      "games": 549,
+      "decisions": 9882,
+      "missing_exact_event_version": 549,
+      "no_patch_date_coverage": 0,
+      "suspected_future_hero_games": 549,
+      "suspected_future_hero_slots": 8645,
+      "pre_break_mechanism_games": 526,
+      "pre_break_mechanism_slots": 1265,
+      "rule_engine_illegal_actions": 0
+    },
+    {
+      "season": "2024/20240002",
+      "year": 2024,
+      "league_id": "20240002",
+      "games": 570,
+      "decisions": 10258,
+      "missing_exact_event_version": 570,
+      "no_patch_date_coverage": 0,
+      "suspected_future_hero_games": 570,
+      "suspected_future_hero_slots": 7260,
+      "pre_break_mechanism_games": 563,
+      "pre_break_mechanism_slots": 1572,
+      "rule_engine_illegal_actions": 0
+    },
+    {
+      "season": "2024/20240003",
+      "year": 2024,
+      "league_id": "20240003",
+      "games": 235,
+      "decisions": 4700,
+      "missing_exact_event_version": 235,
+      "no_patch_date_coverage": 0,
+      "suspected_future_hero_games": 235,
+      "suspected_future_hero_slots": 2458,
+      "pre_break_mechanism_games": 228,
+      "pre_break_mechanism_slots": 656,
+      "rule_engine_illegal_actions": 0
+    },
+    {
+      "season": "2024/20240004",
+      "year": 2024,
+      "league_id": "20240004",
+      "games": 196,
+      "decisions": 3920,
+      "missing_exact_event_version": 196,
+      "no_patch_date_coverage": 0,
+      "suspected_future_hero_games": 196,
+      "suspected_future_hero_slots": 1960,
+      "pre_break_mechanism_games": 178,
+      "pre_break_mechanism_slots": 376,
+      "rule_engine_illegal_actions": 3
+    },
+    {
+      "season": "2025/20240004",
+      "year": 2025,
+      "league_id": "20240004",
+      "games": 30,
+      "decisions": 600,
+      "missing_exact_event_version": 30,
+      "no_patch_date_coverage": 0,
+      "suspected_future_hero_games": 30,
+      "suspected_future_hero_slots": 300,
+      "pre_break_mechanism_games": 29,
+      "pre_break_mechanism_slots": 53,
+      "rule_engine_illegal_actions": 0
+    },
+    {
+      "season": "2025/20250001",
+      "year": 2025,
+      "league_id": "20250001",
+      "games": 572,
+      "decisions": 11439,
+      "missing_exact_event_version": 572,
+      "no_patch_date_coverage": 0,
+      "suspected_future_hero_games": 572,
+      "suspected_future_hero_slots": 5609,
+      "pre_break_mechanism_games": 515,
+      "pre_break_mechanism_slots": 876,
+      "rule_engine_illegal_actions": 0
+    },
+    {
+      "season": "2025/20250002",
+      "year": 2025,
+      "league_id": "20250002",
+      "games": 559,
+      "decisions": 11179,
+      "missing_exact_event_version": 559,
+      "no_patch_date_coverage": 0,
+      "suspected_future_hero_games": 559,
+      "suspected_future_hero_slots": 4226,
+      "pre_break_mechanism_games": 105,
+      "pre_break_mechanism_slots": 115,
+      "rule_engine_illegal_actions": 0
+    },
+    {
+      "season": "2025/20250003",
+      "year": 2025,
+      "league_id": "20250003",
+      "games": 233,
+      "decisions": 4659,
+      "missing_exact_event_version": 233,
+      "no_patch_date_coverage": 0,
+      "suspected_future_hero_games": 233,
+      "suspected_future_hero_slots": 1398,
+      "pre_break_mechanism_games": 7,
+      "pre_break_mechanism_slots": 7,
+      "rule_engine_illegal_actions": 0
+    },
+    {
+      "season": "2025/20250004",
+      "year": 2025,
+      "league_id": "20250004",
+      "games": 163,
+      "decisions": 3260,
+      "missing_exact_event_version": 163,
+      "no_patch_date_coverage": 0,
+      "suspected_future_hero_games": 163,
+      "suspected_future_hero_slots": 830,
+      "pre_break_mechanism_games": 2,
+      "pre_break_mechanism_slots": 2,
+      "rule_engine_illegal_actions": 30
+    },
+    {
+      "season": "2026/20250004",
+      "year": 2026,
+      "league_id": "20250004",
+      "games": 5,
+      "decisions": 100,
+      "missing_exact_event_version": 5,
+      "no_patch_date_coverage": 0,
+      "suspected_future_hero_games": 5,
+      "suspected_future_hero_slots": 25,
+      "pre_break_mechanism_games": 1,
+      "pre_break_mechanism_slots": 1,
+      "rule_engine_illegal_actions": 0
+    },
+    {
+      "season": "2026/20260001",
+      "year": 2026,
+      "league_id": "20260001",
+      "games": 569,
+      "decisions": 11380,
+      "missing_exact_event_version": 569,
+      "no_patch_date_coverage": 0,
+      "suspected_future_hero_games": 569,
+      "suspected_future_hero_slots": 2685,
+      "pre_break_mechanism_games": 6,
+      "pre_break_mechanism_slots": 6,
+      "rule_engine_illegal_actions": 0
+    },
+    {
+      "season": "2026/20260002",
+      "year": 2026,
+      "league_id": "20260002",
+      "games": 183,
+      "decisions": 3649,
+      "missing_exact_event_version": 183,
+      "no_patch_date_coverage": 0,
+      "suspected_future_hero_games": 183,
+      "suspected_future_hero_slots": 549,
+      "pre_break_mechanism_games": 0,
+      "pre_break_mechanism_slots": 0,
+      "rule_engine_illegal_actions": 26
+    },
+    {
+      "season": "2026/20260003",
+      "year": 2026,
+      "league_id": "20260003",
+      "games": 557,
+      "decisions": 11136,
+      "missing_exact_event_version": 557,
+      "no_patch_date_coverage": 0,
+      "suspected_future_hero_games": 557,
+      "suspected_future_hero_slots": 1225,
+      "pre_break_mechanism_games": 0,
+      "pre_break_mechanism_slots": 0,
+      "rule_engine_illegal_actions": 0
+    },
+    {
+      "season": "2026/20260004",
+      "year": 2026,
+      "league_id": "20260004",
+      "games": 165,
+      "decisions": 3300,
+      "missing_exact_event_version": 165,
+      "no_patch_date_coverage": 0,
+      "suspected_future_hero_games": 0,
+      "suspected_future_hero_slots": 0,
+      "pre_break_mechanism_games": 0,
+      "pre_break_mechanism_slots": 0,
+      "rule_engine_illegal_actions": 0
+    }
+  ],
+  "quarantine_list": [
+    {
+      "reason": "赛事版本未验证（全部比赛）",
+      "games": 9857,
+      "sample_battle_ids": [
+        "420282881_13_1584526067",
+        "420282881_14_1584528085",
+        "420282881_15_1584530330",
+        "386728449_1_1584533125",
+        "386728449_2_1584535043"
+      ],
+      "action": "quarantined for main conclusions; diagnostic use only"
+    },
+    {
+      "reason": "候选池含疑似未来英雄（proxy_first_use_date 上界，三态 unknown）",
+      "games": 9692,
+      "sample_battle_ids": [
+        "420282881_13_1584526067",
+        "420282881_14_1584528085",
+        "420282881_15_1584530330",
+        "386728449_1_1584533125",
+        "386728449_2_1584535043"
+      ],
+      "action": "degraded，保留候选池但禁止认证"
+    },
+    {
+      "reason": "英雄机制在比赛之后才发生重做（tier_b 静态口径）",
+      "games": 7407,
+      "sample_battle_ids": [
+        "420282881_13_1584526067",
+        "420282881_14_1584528085",
+        "420282881_15_1584530330",
+        "386728449_1_1584533125",
+        "386728449_2_1584535043"
+      ],
+      "action": "隔离或按 revision_map 重建特征"
+    },
+    {
+      "reason": "真实动作被规则引擎判非法",
+      "games": 63,
+      "sample_battle_ids": [
+        "35193345_32_1603875868",
+        "35193345_4_1619082317",
+        "656015873_1_1619698018",
+        "655819265_2_1619700938",
+        "656015873_2_1619703204"
+      ],
+      "action": "逐手复核，不静默换序"
+    },
+    {
+      "reason": "leak_audit.md 已撤回结论",
+      "games": null,
+      "sample_battle_ids": [],
+      "action": "从主结论中移除并重跑相关实验"
+    }
+  ],
+  "fix_priority": [
+    {
+      "priority": "P0",
+      "action": "独立英雄上线日期源（解除 item0 blocked）",
+      "contract_fields": "hero_registry.first_seen / source / evidence / first_seen_status",
+      "affected": "9,692 局 / 181,004 决策 / proxy 均值 20.08 个英雄/局"
+    },
+    {
+      "priority": "P0",
+      "action": "权威赛事版本映射（解除 item1 blocked）",
+      "contract_fields": "patch_events.event_id / source_id / version_label / effective_date / date_precision / evidence / content_hash",
+      "affected": "9,857 局无一具备已验证赛事版本；其中 5,271 局连日期日历都无覆盖"
+    },
+    {
+      "priority": "P0",
+      "action": "as-of 特征与安慰剂闸门（item3 fail）",
+      "contract_fields": "bp_decision_asof.feature_watermark / as_of_ts / split；build_manifest.data_version",
+      "affected": "9,857 局 / 184,304 决策 / 4 条已撤回结论"
+    },
+    {
+      "priority": "P0",
+      "action": "产物血缘 manifest（item5 fail）",
+      "contract_fields": "build_manifest.data_version / built_at / source_files / watermark / row_counts / contract_version",
+      "affected": "0 个产物无 data_version"
+    },
+    {
+      "priority": "P1",
+      "action": "英雄 revision 映射（解除 item2 blocked）",
+      "contract_fields": "hero_revision.revision_id / mechanism_break / valid_from / valid_to / first_change_id；bp_decision_asof.revision_map",
+      "affected": "7,407 局 / 24,978 stale hero-slots / 90 个 tier_b 重做事件"
+    },
+    {
+      "priority": "P1",
+      "action": "规则引擎对齐与非法动作隔离（item4 warn）",
+      "contract_fields": "bp_decision_asof.legal_hero_ids / expert_action / as_of_ts",
+      "affected": "63 局 / 168 次真实动作被判非法"
+    },
+    {
+      "priority": "P1",
+      "action": "重做前后预测偏差评估（blocked）",
+      "contract_fields": "bp_decision_asof.decision_id, bp_decision_asof.as_of_date, bp_decision_asof.revision_map, hero_revision.mechanism_break, artifact.data_version, prediction.top1_hit / top3_hit",
+      "affected": "0 个按决策预测产物；需按 mechanism_break 分段重算"
+    }
+  ],
+  "certified_gate": {
+    "met": 2,
+    "total": 4,
+    "verdict": "not_certified",
+    "current_dataset_quality": "degraded",
+    "criteria": [
+      {
+        "id": 1,
+        "gate": "first_seen 已知且 confidence>=0.5 的英雄占比",
+        "threshold": "已锁定 >=95%（99.2% 的英雄有 mechanism_break，原建议 80% 与门槛②不一致）",
+        "measured": "127/133 = 95.49%",
+        "status": "pass",
+        "known_provenance": {
+          "source": "hero_registry.parquet",
+          "registry_known_with_confidence": 127,
+          "registry_disagrees_with_crawl_manifest": false,
+          "note": ""
+        },
+        "note": "confidence>=0.5 且必须有 source/evidence；当前 47 known 属实质增益但未达认证门槛"
+      },
+      {
+        "id": 2,
+        "gate": "test/forward 出场英雄与 mechanism_break 英雄覆盖",
+        "threshold": "已锁定 test 2026-10 = 87/87 (100%)、mechanism_break 英雄 = 132/132 (100%)、forward 2026-11 >=90%",
+        "measured": "test 2026-10: 82/87 = 94.25%; break 英雄: 125/132 = 94.70%; forward 2026-11: 119/124 = 95.97%",
+        "status": "fail",
+        "forward_subgate_status": "blocked",
+        "forward_source": {
+          "source": "reports\\bo7_blind_states_oos.json",
+          "available": true,
+          "confidence": "medium",
+          "note": "name-based 且 availableHeroes 为截断的 Python list 字符串；中等置信度，未来需替换为 ID 级归档",
+          "series": 8,
+          "games": 44,
+          "rows": 880,
+          "distinct_names": 124,
+          "mapped_hero_ids": 124,
+          "unmapped_names": 0,
+          "pool_coverage": 0.932331,
+          "date_range": "2026-11-01..2026-11-08"
+        },
+        "forward_required_source": "当前使用 name-based 截断归档 reports/bo7_blind_states_oos.json（中等置信度）；未来应替换为 ID 级逐日 BP 日志（hero_id + as_of_date + match_id）",
+        "note": "test 2026-10 可计算：165 局、87 个出场英雄；break 英雄可计算：132 个；forward 分母取自 2026-11-01..08 归档的 124 个英雄名，0 未映射"
+      },
+      {
+        "id": 3,
+        "gate": "审计项 0 由 blocked 转 pass",
+        "threshold": "item0.status == pass",
+        "measured": "item0.status = pass",
+        "status": "pass",
+        "note": "当前独立上线日期源不存在，禁止因 degraded 而跳过"
+      },
+      {
+        "id": 4,
+        "gate": "审计项 1-5 无 blocked/fail",
+        "threshold": "item1..item5 全部为 pass/warn",
+        "measured": "blocked/fail 项：item1=blocked",
+        "status": "fail",
+        "note": "当前 item1、item2 blocked；item3、item5 fail；item4 warn"
+      }
+    ],
+    "forward_evidence": {
+      "source": "reports\\bo7_blind_states_oos.json",
+      "available": true,
+      "confidence": "medium",
+      "note": "name-based 且 availableHeroes 为截断的 Python list 字符串；中等置信度，未来需替换为 ID 级归档",
+      "series": 8,
+      "games": 44,
+      "rows": 880,
+      "distinct_names": 124,
+      "mapped_hero_ids": 124,
+      "unmapped_names": 0,
+      "pool_coverage": 0.932331,
+      "date_range": "2026-11-01..2026-11-08"
+    },
+    "known_provenance": {
+      "source": "hero_registry.parquet",
+      "registry_known_with_confidence": 127,
+      "registry_disagrees_with_crawl_manifest": false,
+      "note": ""
+    },
+    "lineage_missing_rate": 0.0,
+    "unverified_first_seen_csv": "D:\\Projects\\KPLBPagentRL\\reports\\version_integrity\\unverified_first_seen.csv"
+  },
+  "rework_prediction_bias": {
+    "status": "blocked",
+    "metrics": {
+      "per_decision_prediction_artifacts": 0,
+      "break_events_with_before_after_top1_top3": 0,
+      "aggregate_top1_top3_reports_found": 6,
+      "samples": [
+        {
+          "path": "reports\\bc_seq_ft_metrics.json",
+          "top1": 0.1443,
+          "top3": 0.2879,
+          "temporally_split_by_mechanism_break": false
+        },
+        {
+          "path": "reports\\bc_seq_oct42_metrics.json",
+          "top1": 0.23182,
+          "top3": 0.40545,
+          "temporally_split_by_mechanism_break": false
+        },
+        {
+          "path": "reports\\bc_seq_oct43_metrics.json",
+          "top1": 0.22121,
+          "top3": 0.4,
+          "temporally_split_by_mechanism_break": false
+        },
+        {
+          "path": "reports\\bc_seq_oos_metrics.json",
+          "top1": 0.14708,
+          "top3": 0.26671,
+          "temporally_split_by_mechanism_break": false
+        },
+        {
+          "path": "reports\\bc_seq_rank_metrics.json",
+          "top1": 0.198,
+          "top3": 0.36127,
+          "temporally_split_by_mechanism_break": false
+        },
+        {
+          "path": "reports\\bc_seq_rank_s43_metrics.json",
+          "top1": 0.20292,
+          "top3": 0.36219,
+          "temporally_split_by_mechanism_break": false
+        }
+      ]
+    },
+    "reason": "现有 top1/top3 均为整体或按阶段聚合；没有 decision_id/as_of_date/revision_id 级预测，无法把重做前数据的影响与机制断点对齐",
+    "required_contract_fields": [
+      "bp_decision_asof.decision_id",
+      "bp_decision_asof.as_of_date",
+      "bp_decision_asof.revision_map",
+      "hero_revision.mechanism_break",
+      "artifact.data_version",
+      "prediction.top1_hit / top3_hit"
+    ],
+    "remediation": [
+      "P1: 保存每个决策的 top-1/top-3 命中与 revision_id，按 mechanism_break 前后各 ±14/30 天做配对评估",
+      "P1: 对每个重要 break 报告 ΔTop-1/ΔTop-3 与 bootstrap CI，并注明 data_version 与 feature_watermark"
+    ]
+  },
+  "cross_validation": {
+    "leak_audit_md": "91m 赛事胜率 lag=0 AUC 0.808 -> lag=1 AUC 0.497；4 条结论撤回",
+    "ban_pool_rule_audit_json": "team1/team2 口径 31/26,160 ban 命中对手已用（0.12%）",
+    "hero_reworks_impact_report": "tier_b 保留 2,450/9,857 (24.9%)，24,978 stale hero-slots",
+    "note": "只读复用现有脚本与报告结论，未修改任何既有文件"
+  }
+}

@@ -1,0 +1,103 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 660" width="1200" height="660" role="img" aria-label="KPL-BP-RL system overview, Chinese and English">
+  <defs>
+    <style>
+      .h  { font-family: -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif; font-size: 36px; font-weight: 700; fill: #0f172a; }
+      .sub{ font-family: -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif; font-size: 20px; fill: #64748b; }
+      .ct { font-family: -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif; font-size: 23px; font-weight: 700; fill: #0f172a; }
+      .cs { font-family: -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif; font-size: 19px; fill: #334155; }
+      .tag{ font-family: -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif; font-size: 18px; font-weight: 700; letter-spacing: .4px; }
+      .arw{ fill: none; stroke: #94a3b8; stroke-width: 3; marker-end: url(#a); }
+      .dash{ fill: none; stroke: #d97706; stroke-width: 3; stroke-dasharray: 7 6; marker-end: url(#b); }
+    </style>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#d97706"/></marker>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ecfdf5"/><stop offset="1" stop-color="#d1fae5"/></linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eff6ff"/><stop offset="1" stop-color="#dbeafe"/></linearGradient>
+    <linearGradient id="amber" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffbeb"/><stop offset="1" stop-color="#fef3c7"/></linearGradient>
+  </defs>
+
+  <rect width="1200" height="660" rx="18" fill="#f8fafc"/>
+  <text x="40" y="54" class="h">系统全景 · System Overview</text>
+  <text x="40" y="86" class="sub">实线 = 已部署模仿轨道；虚线 = 仅研究 · Solid = deployed; dashed = research only</text>
+  <line x1="40" y1="104" x2="1160" y2="104" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- ① 数据 -->
+  <rect x="40" y="124" width="270" height="490" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
+  <rect x="40" y="124" width="270" height="50" rx="14" fill="url(#blue)"/>
+  <text x="58" y="158" class="ct">① 数据 / Data</text>
+  <text x="58" y="200" class="cs">• KPL 9,857 局</text>
+  <text x="58" y="235" class="cs">• 有序 9,959 局</text>
+  <text x="58" y="270" class="cs">• 91m 逐日 meta / 对位</text>
+  <text x="58" y="305" class="cs">• 选手 / 阵容 / 关系</text>
+  <text x="58" y="340" class="cs">• 营地赛事先验</text>
+  <line x1="58" y1="360" x2="292" y2="360" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="58" y="394" class="cs">方向铁律：</text>
+  <text x="58" y="429" class="cs">*1/*2 = team</text>
+  <text x="58" y="464" class="cs">翻边同时翻 y</text>
+  <text x="58" y="499" class="cs">集合 ≠ 顺序</text>
+  <text x="58" y="534" class="cs">同队连选块不可辨识</text>
+  <text x="58" y="584" class="cs" fill="#64748b">9,857 局 · 2,571 系列赛</text>
+
+  <!-- ② 规则 + BC 基座 -->
+  <rect x="330" y="124" width="270" height="490" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
+  <rect x="330" y="124" width="270" height="50" rx="14" fill="url(#blue)"/>
+  <text x="348" y="158" class="ct">② 规则 + BC 基座</text>
+  <text x="348" y="200" class="cs">DraftState / SeriesState</text>
+  <text x="348" y="235" class="cs">全局 BP · 盲选 · 选边</text>
+  <text x="348" y="270" class="cs">候选由规则掩码给出</text>
+  <line x1="348" y1="290" x2="582" y2="290" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="348" y="324" class="cs">v9 / v12 序列 BC</text>
+  <text x="348" y="359" class="cs">hard-negative ranking</text>
+  <text x="348" y="394" class="cs">双 seed logits 集成</text>
+  <text x="348" y="429" class="cs">v12：lineup + patch</text>
+  <line x1="348" y1="449" x2="582" y2="449" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="348" y="483" class="cs">候选池 Top-15</text>
+  <text x="348" y="518" class="cs">v12 ∪ v9</text>
+  <text x="348" y="553" class="cs">覆盖 87.6 / 85.2</text>
+  <text x="348" y="588" class="cs" fill="#64748b">top-k 掩码后的可选集</text>
+
+  <!-- ③ 冻结选择器 -->
+  <rect x="620" y="124" width="270" height="490" rx="14" fill="#ffffff" stroke="#e2e8f0"/>
+  <rect x="620" y="124" width="270" height="50" rx="14" fill="url(#green)"/>
+  <text x="638" y="158" class="ct">③ 冻结选择器</text>
+  <text x="638" y="200" class="cs">ban：attention + 宽池</text>
+  <text x="638" y="235" class="cs">v29_ens_ban.pt</text>
+  <text x="638" y="270" class="cs">pick：masked MLP</text>
+  <text x="638" y="305" class="cs">v29np_ens_pick.pt</text>
+  <line x1="638" y1="325" x2="872" y2="325" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="638" y="359" class="cs">8-seed 集成</text>
+  <text x="638" y="394" class="cs">LOTO 8 赛事 bootstrap</text>
+  <text x="638" y="429" class="cs">10 月留出：</text>
+  <text x="638" y="464" class="cs">Ban 52.85 / Pick 47.45</text>
+  <text x="638" y="499" class="cs">Top-3 合计 50.15%</text>
+  <line x1="638" y1="519" x2="872" y2="519" stroke="#e2e8f0" stroke-width="2"/>
+  <text x="638" y="553" class="cs">置信度真实</text>
+  <text x="638" y="588" class="cs">ban 75.2% / pick 77.3%</text>
+
+  <!-- ④ 已部署 (green) -->
+  <rect x="910" y="124" width="250" height="220" rx="14" fill="url(#green)" stroke="#10b981" stroke-width="2"/>
+  <text x="928" y="158" class="tag" fill="#047857">DEPLOYED · 已部署</text>
+  <text x="928" y="194" class="ct">Top-3 推荐 / Serving</text>
+  <text x="928" y="228" class="cs">draft_server.py :8787</text>
+  <text x="928" y="263" class="cs">score_today_match.py</text>
+  <text x="928" y="298" class="cs">serve 10 月 49.15%</text>
+  <text x="928" y="333" class="cs">11 月 forward 45.23%</text>
+
+  <!-- ⑤ 研究分支 (amber, dashed) -->
+  <rect x="910" y="364" width="250" height="250" rx="14" fill="url(#amber)" stroke="#d97706" stroke-dasharray="7 6" stroke-width="2"/>
+  <text x="928" y="398" class="tag" fill="#b45309">RESEARCH · 未部署</text>
+  <text x="928" y="434" class="ct">研究分支</text>
+  <text x="928" y="468" class="cs">V_SEARCH / V_AUDIT</text>
+  <text x="928" y="503" class="cs">对手模型 · beam / PUCT</text>
+  <text x="928" y="538" class="cs">系列赛 DP · 资源规划</text>
+  <line x1="928" y1="556" x2="1142" y2="556" stroke="#fcd34d" stroke-width="2"/>
+  <text x="928" y="590" class="cs" fill="#b45309">价值闸门：NO-GO</text>
+
+  <!-- arrows -->
+  <path class="arw" d="M310 360 H326"/>
+  <path class="arw" d="M600 360 H616"/>
+  <path class="arw" d="M890 240 H906"/>
+  <path class="dash" d="M890 470 H906"/>
+
+  <text x="40" y="640" class="sub">实线 = 已部署路径　·　虚线 = 仅研究，收益只能称“代理目标收益”</text>
+</svg>

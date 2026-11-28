@@ -1,0 +1,309 @@
+{
+  "study": "D6-order",
+  "data": {},
+  "results": {
+    "global_order_template": [
+      {
+        "global_order": 0,
+        "phase": "ban1",
+        "team": "blue",
+        "kind": "ban",
+        "team_order_index": 0,
+        "consistent": true,
+        "n_rows": 3139
+      },
+      {
+        "global_order": 1,
+        "phase": "ban1",
+        "team": "red",
+        "kind": "ban",
+        "team_order_index": 0,
+        "consistent": true,
+        "n_rows": 3139
+      },
+      {
+        "global_order": 2,
+        "phase": "ban1",
+        "team": "blue",
+        "kind": "ban",
+        "team_order_index": 1,
+        "consistent": true,
+        "n_rows": 3139
+      },
+      {
+        "global_order": 3,
+        "phase": "ban1",
+        "team": "red",
+        "kind": "ban",
+        "team_order_index": 1,
+        "consistent": true,
+        "n_rows": 3139
+      },
+      {
+        "global_order": 4,
+        "phase": "ban1",
+        "team": "blue",
+        "kind": "ban",
+        "team_order_index": 2,
+        "consistent": true,
+        "n_rows": 3139
+      },
+      {
+        "global_order": 5,
+        "phase": "ban1",
+        "team": "red",
+        "kind": "ban",
+        "team_order_index": 2,
+        "consistent": true,
+        "n_rows": 3139
+      },
+      {
+        "global_order": 6,
+        "phase": "pick1",
+        "team": "blue",
+        "kind": "pick",
+        "team_order_index": 0,
+        "consistent": true,
+        "n_rows": 3139
+      },
+      {
+        "global_order": 7,
+        "phase": "pick1",
+        "team": "red",
+        "kind": "pick",
+        "team_order_index": 0,
+        "consistent": true,
+        "n_rows": 3139
+      },
+      {
+        "global_order": 8,
+        "phase": "pick1",
+        "team": "red",
+        "kind": "pick",
+        "team_order_index": 1,
+        "consistent": true,
+        "n_rows": 3139
+      },
+      {
+        "global_order": 9,
+        "phase": "pick1",
+        "team": "blue",
+        "kind": "pick",
+        "team_order_index": 1,
+        "consistent": true,
+        "n_rows": 3139
+      },
+      {
+        "global_order": 10,
+        "phase": "pick1",
+        "team": "blue",
+        "kind": "pick",
+        "team_order_index": 2,
+        "consistent": true,
+        "n_rows": 3139
+      },
+      {
+        "global_order": 11,
+        "phase": "pick1",
+        "team": "red",
+        "kind": "pick",
+        "team_order_index": 2,
+        "consistent": true,
+        "n_rows": 3139
+      },
+      {
+        "global_order": 12,
+        "phase": "ban2",
+        "team": "red",
+        "kind": "ban",
+        "team_order_index": 3,
+        "consistent": true,
+        "n_rows": 3139
+      },
+      {
+        "global_order": 13,
+        "phase": "ban2",
+        "team": "blue",
+        "kind": "ban",
+        "team_order_index": 3,
+        "consistent": true,
+        "n_rows": 3139
+      },
+      {
+        "global_order": 14,
+        "phase": "ban2",
+        "team": "red",
+        "kind": "ban",
+        "team_order_index": 4,
+        "consistent": true,
+        "n_rows": 3139
+      },
+      {
+        "global_order": 15,
+        "phase": "ban2",
+        "team": "blue",
+        "kind": "ban",
+        "team_order_index": 4,
+        "consistent": true,
+        "n_rows": 3139
+      },
+      {
+        "global_order": 16,
+        "phase": "pick2",
+        "team": "red",
+        "kind": "pick",
+        "team_order_index": 3,
+        "consistent": true,
+        "n_rows": 3139
+      },
+      {
+        "global_order": 17,
+        "phase": "pick2",
+        "team": "blue",
+        "kind": "pick",
+        "team_order_index": 3,
+        "consistent": true,
+        "n_rows": 3139
+      },
+      {
+        "global_order": 18,
+        "phase": "pick2",
+        "team": "blue",
+        "kind": "pick",
+        "team_order_index": 4,
+        "consistent": true,
+        "n_rows": 3139
+      },
+      {
+        "global_order": 19,
+        "phase": "pick2",
+        "team": "red",
+        "kind": "pick",
+        "team_order_index": 4,
+        "consistent": true,
+        "n_rows": 3139
+      }
+    ],
+    "template_unique": true,
+    "segments": [
+      {
+        "phase": "ban1",
+        "go_range": [
+          0,
+          5
+        ],
+        "team_seq": "蓝红蓝红蓝红",
+        "blue": 3,
+        "red": 3,
+        "pick_pattern": ""
+      },
+      {
+        "phase": "pick1",
+        "go_range": [
+          6,
+          11
+        ],
+        "team_seq": "蓝红红蓝蓝红",
+        "blue": 3,
+        "red": 3,
+        "pick_pattern": "1-2-2-1"
+      },
+      {
+        "phase": "ban2",
+        "go_range": [
+          12,
+          15
+        ],
+        "team_seq": "红蓝红蓝",
+        "blue": 2,
+        "red": 2,
+        "pick_pattern": ""
+      },
+      {
+        "phase": "pick2",
+        "go_range": [
+          16,
+          19
+        ],
+        "team_seq": "红蓝蓝红",
+        "blue": 2,
+        "red": 2,
+        "pick_pattern": "1-2-1"
+      }
+    ],
+    "fresh_cross_check": {
+      "n_games": 4688,
+      "kind_seq_unique": 1,
+      "team_seq_unique": 1,
+      "kind_match_rate": 1.0,
+      "team_match_rate": 1.0,
+      "expected_kind": "BBBBBBPPPPPPBBBBPPPP",
+      "expected_team": "brbrbrbrrbbrrbrbrbbr"
+    },
+    "ban_audit": {
+      "team_ban_cnt_values": [
+        3
+      ],
+      "ban_slots_global": 10,
+      "ban_per_team_total": 5,
+      "ban1_per_team": 3,
+      "ban2_per_team": 2,
+      "team_pick_cnt_all_nan": true,
+      "hero_banned_and_picked_rate": 0.0,
+      "verdict": "team_ban_cnt=3 仅首轮，总ban每队5"
+    },
+    "mode_audit": {
+      "pvpType": [
+        5
+      ],
+      "battleType": [
+        32
+      ],
+      "mapName": [
+        "巅峰赛"
+      ],
+      "battle_index_values": [
+        1,
+        2,
+        3,
+        4
+      ],
+      "kpl_ban_count_ref": {
+        "4": 6383,
+        "5": 3463,
+        "3": 8,
+        "0": 3
+      },
+      "ranked_games_present": false,
+      "verdict": "无排位数据，Q9不可回答；排位状态机为规格实现非数据验证"
+    }
+  },
+  "findings": [
+    {
+      "id": "D6-ORDER",
+      "type": "正",
+      "conclusion": "BP顺序模板被数据100%确认：3ban(蓝先)→pick1-2-2-1(蓝先)→2ban(红先)→pick1-2-1(红先)",
+      "数字": "3,139实例×20槽位全一致 + fresh 4,688局行序匹配100%；每局10ban/10pick",
+      "深挖": "泄漏/过拟合检查：两套独立数据(peak+fresh)互相印证，非单一数据源拟合；ban2/pick2红先手是假设未覆盖的补充。"
+    },
+    {
+      "id": "D6-BAN-CNT",
+      "type": "正",
+      "conclusion": "team_ban_cnt=3 是字段语义陷阱：仅首轮每队3ban，总ban每队5",
+      "数字": "10 ban槽/局=6(ban1)+4(ban2)；每队5；team_pick_cnt全NaN；同局hero未既ban又pick",
+      "深挖": "下游若用 team_ban_cnt 当总ban会少算40%；状态机必须显式两阶段。"
+    },
+    {
+      "id": "D6-MODE",
+      "type": "负",
+      "conclusion": "数据无排位对局，三种顺序的模式对比不可做",
+      "数字": "pvpType恒5,battleType恒32,mapName恒巅峰赛；fresh同样；KPL ban_count分布仅作只读参照",
+      "深挖": "挖到底：battle_index非模式标识；排位状态机只能按规格实现，需新数据验证。"
+    }
+  ],
+  "caveats": [
+    "peak 有重复抓包：game_key 2,978 个但完整 BP 实例 3,139；fresh 4,688 局独立。",
+    "fresh 无 global_order，靠行序验证模板，依赖该文件保持原始导出顺序。",
+    "KPL games.parquet 只读对照，不进入大盘结论。"
+  ]
+}

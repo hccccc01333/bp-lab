@@ -1,0 +1,143 @@
+{
+  "experiment_id": "BP-A-REC-001",
+  "experiment_key": "A01",
+  "metric": "top3",
+  "seeds": [
+    45,
+    46,
+    47,
+    48,
+    49
+  ],
+  "seeds_planned": [
+    45,
+    46,
+    47,
+    48,
+    49
+  ],
+  "n_seeds": 5,
+  "protocol": {
+    "rolling_origin": "NOV_BLIND",
+    "eval_games_path": "data\\processed\\games_with_nov.parquet",
+    "max_train_tasks": 50000,
+    "synthetic": false,
+    "sample": null,
+    "n_boot": 500,
+    "split_windows": {
+      "train": [
+        null,
+        "2026-09-01"
+      ],
+      "val": [
+        "2026-09-01",
+        "2026-10-01"
+      ],
+      "test": [
+        "2026-11-01",
+        "2026-12-01"
+      ],
+      "forward": [
+        "2026-11-01",
+        null
+      ]
+    }
+  },
+  "values": {
+    "top3": {
+      "n": 5,
+      "mean": 0.2806818181818182,
+      "sd": 0.0,
+      "min": 0.2806818181818182,
+      "max": 0.2806818181818182
+    }
+  },
+  "paired_vs_a01": {
+    "delta": {
+      "n": 0,
+      "mean": null,
+      "sd": null,
+      "min": null,
+      "max": null
+    },
+    "ci_low_mean": null,
+    "ci_high_mean": null,
+    "n_seeds_with_ci": 0,
+    "note": "CI bounds are per-seed clustered bootstraps; the mean of bounds is descriptive, not a combined 95% interval."
+  },
+  "per_seed": [
+    {
+      "seed": 45,
+      "status": "ok",
+      "verdict": "supports_improvement",
+      "top3": 0.2806818181818182,
+      "n_clusters": 8,
+      "delta_vs_a01": null,
+      "ci_vs_a01": [
+        0.2078125,
+        0.23020833333333335
+      ],
+      "ci_excludes_zero": true,
+      "runtime_seconds": 25.4557
+    },
+    {
+      "seed": 46,
+      "status": "ok",
+      "verdict": "supports_improvement",
+      "top3": 0.2806818181818182,
+      "n_clusters": 8,
+      "delta_vs_a01": null,
+      "ci_vs_a01": [
+        0.20649739583333335,
+        0.23125
+      ],
+      "ci_excludes_zero": true,
+      "runtime_seconds": 20.2244
+    },
+    {
+      "seed": 47,
+      "status": "ok",
+      "verdict": "supports_improvement",
+      "top3": 0.2806818181818182,
+      "n_clusters": 8,
+      "delta_vs_a01": null,
+      "ci_vs_a01": [
+        0.20677083333333335,
+        0.23125
+      ],
+      "ci_excludes_zero": true,
+      "runtime_seconds": 20.0671
+    },
+    {
+      "seed": 48,
+      "status": "ok",
+      "verdict": "supports_improvement",
+      "top3": 0.2806818181818182,
+      "n_clusters": 8,
+      "delta_vs_a01": null,
+      "ci_vs_a01": [
+        0.20677083333333335,
+        0.23229166666666667
+      ],
+      "ci_excludes_zero": true,
+      "runtime_seconds": 23.5155
+    },
+    {
+      "seed": 49,
+      "status": "ok",
+      "verdict": "supports_improvement",
+      "top3": 0.2806818181818182,
+      "n_clusters": 8,
+      "delta_vs_a01": null,
+      "ci_vs_a01": [
+        0.20677083333333335,
+        0.23125
+      ],
+      "ci_excludes_zero": true,
+      "runtime_seconds": 22.196
+    }
+  ],
+  "verdict_counts": {
+    "supports_improvement": 5
+  }
+}

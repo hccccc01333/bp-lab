@@ -1,0 +1,266 @@
+{
+  "registry_version": "1.0",
+  "note": "Different research lines use different datasets. Always declare dataset_id + split_protocol in experiment configs; never compare metrics across lines.",
+  "research_lines": {
+    "game_level_bc_outcome": "Our BC Agent / outcome-model experiments (8 variants)",
+    "research_lab_v1": "BP Research Lab V1 benchmark (bp_dataset_v1 / forward_v1)",
+    "versioning_asof": "Rolling version-integrity foundation (decision-level as-of)",
+    "auxiliary": "Shared side tables; not training units"
+  },
+  "entries": [
+    {
+      "id": "kpl_games_v1",
+      "path": "data/processed/games.parquet",
+      "research_line": "game_level_bc_outcome",
+      "unit": "game",
+      "split_protocol": "bc: <2026-01-01 train / 2026 holdout test; outcome: <2026-01-01 train / 01-01..04-25 calib / >=04-25 test",
+      "validity": "unfiltered baseline",
+      "generator": "scripts/build_dataset.py",
+      "allowed_use": "BC imitation + outcome baseline (our 8-arm experiments)",
+      "forbidden_use": "Do not compare its metrics with Research Lab V1 (different split/pool)",
+      "bytes": 941305,
+      "sha256": "722e8932a735aa073b39a38fcbe680e93974e285697a49d398c74c7f13802ab8",
+      "rows": 9857,
+      "cols": 48,
+      "date_range": [
+        "2020-03-18",
+        "2026-10-27"
+      ]
+    },
+    {
+      "id": "rework_tier_b",
+      "path": "data/processed/hero_reworks/games_valid_tier_b.parquet",
+      "research_line": "game_level_bc_outcome;research_lab_v1",
+      "unit": "game",
+      "split_protocol": "inherits kpl_games_v1 (BC) OR bp_dataset_v1/forward_v1 (Lab V1)",
+      "validity": "strict hero-level rework filter (90 events / 69 heroes)",
+      "generator": "scripts/analyze_hero_reworks.py",
+      "allowed_use": "BC/outcome strict ablation; Lab V1 default validity gate",
+      "forbidden_use": "Never mix its BC metrics with Lab V1 metrics",
+      "bytes": 261501,
+      "sha256": "9b41cbc7771ff4e84e795aaa5439b7308f8f1c97928e92b944d42a7ba062b9ef",
+      "rows": 2450,
+      "cols": 48,
+      "date_range": [
+        "2021-01-17",
+        "2026-10-27"
+      ]
+    },
+    {
+      "id": "rework_tier_a",
+      "path": "data/processed/hero_reworks/games_valid_tier_a.parquet",
+      "research_line": "game_level_bc_outcome",
+      "unit": "game",
+      "split_protocol": "inherits kpl_games_v1",
+      "validity": "broad filter (171 events / 96 heroes); only 500 games",
+      "generator": "scripts/analyze_hero_reworks.py",
+      "allowed_use": "sensitivity only",
+      "forbidden_use": "Not for training (10 pre-2026 games)",
+      "bytes": 85985,
+      "sha256": "98b813332bec56f141ba955c5c998b53cdc0502f782981134b5af3649f975aa4",
+      "rows": 500,
+      "cols": 48,
+      "date_range": [
+        "2025-06-21",
+        "2026-10-27"
+      ]
+    },
+    {
+      "id": "rework_hero_b",
+      "path": "data/processed/hero_reworks/games_hero_b.parquet",
+      "research_line": "game_level_bc_outcome",
+      "unit": "game",
+      "split_protocol": "inherits kpl_games_v1",
+      "validity": "LEGACY=0 placeholders; requires DraftState.skip support",
+      "generator": "scripts/build_rework_variants.py",
+      "allowed_use": "hero-mask ablation",
+      "forbidden_use": "Lab V1 runner explicitly rejects hero_mask",
+      "bytes": 905709,
+      "sha256": "6d4306580c6cbddd6bc8ed884e33cad2e13fdabc928ed5f14c34670157d7701b",
+      "rows": 9857,
+      "cols": 48,
+      "date_range": [
+        "2020-03-18",
+        "2026-10-27"
+      ]
+    },
+    {
+      "id": "rework_soft_b",
+      "path": "data/processed/hero_reworks/games_soft_b.parquet",
+      "research_line": "game_level_bc_outcome",
+      "unit": "game",
+      "split_protocol": "inherits kpl_games_v1",
+      "validity": "has sample_weight column; requires --weighted",
+      "generator": "scripts/build_rework_variants.py",
+      "allowed_use": "soft-weight ablation (BC + outcome)",
+      "forbidden_use": "Lab V1 runner explicitly rejects weights",
+      "bytes": 946033,
+      "sha256": "d14576c676fb4962455de3dac5f61d2a64db04cbc786fab359e3c0f29b016dfe",
+      "rows": 9857,
+      "cols": 49,
+      "date_range": [
+        "2020-03-18",
+        "2026-10-27"
+      ]
+    },
+    {
+      "id": "rework_hero_soft_b",
+      "path": "data/processed/hero_reworks/games_hero_soft_b.parquet",
+      "research_line": "game_level_bc_outcome",
+      "unit": "game",
+      "split_protocol": "inherits kpl_games_v1",
+      "validity": "LEGACY + sample_weight",
+      "generator": "scripts/build_rework_variants.py",
+      "allowed_use": "combined ablation",
+      "forbidden_use": "Both restrictions of hero_b and soft_b apply",
+      "bytes": 910437,
+      "sha256": "9f7e2b42f90b632f5e9ae6152ac105ef1e2c01365022e0d1a7a233a10d50fedc",
+      "rows": 9857,
+      "cols": 49,
+      "date_range": [
+        "2020-03-18",
+        "2026-10-27"
+      ]
+    },
+    {
+      "id": "rework_global",
+      "path": "data/processed/hero_reworks/games_global.parquet",
+      "research_line": "game_level_bc_outcome",
+      "unit": "game",
+      "split_protocol": "inherits kpl_games_v1",
+      "validity": "global cutoff 2025-09-25 (V10x->V11x)",
+      "generator": "scripts/build_global_variants.py",
+      "allowed_use": "global-version ablation",
+      "forbidden_use": "Only 396 train games; noisy",
+      "bytes": 197109,
+      "sha256": "1b4daba897aaa1ea88a109b252f0353cf3e39a46567bc4ab0bdcdc86d8551745",
+      "rows": 1875,
+      "cols": 48,
+      "date_range": [
+        "2025-09-28",
+        "2026-10-27"
+      ]
+    },
+    {
+      "id": "rework_global_strict_b",
+      "path": "data/processed/hero_reworks/games_global_strict_b.parquet",
+      "research_line": "game_level_bc_outcome",
+      "unit": "game",
+      "split_protocol": "inherits kpl_games_v1",
+      "validity": "global cutoff + hero strict",
+      "generator": "scripts/build_global_variants.py",
+      "allowed_use": "hardest 'golden' variant for BC/outcome",
+      "forbidden_use": "387 train games; top1 drop",
+      "bytes": 195930,
+      "sha256": "d5ea832ab920b757ca99907bacc28117a6553ba1b2f5f3445e34aa9f7676678e",
+      "rows": 1859,
+      "cols": 48,
+      "date_range": [
+        "2025-09-28",
+        "2026-10-27"
+      ]
+    },
+    {
+      "id": "rework_global_hero_soft",
+      "path": "data/processed/hero_reworks/games_global_hero_soft_b.parquet",
+      "research_line": "game_level_bc_outcome",
+      "unit": "game",
+      "split_protocol": "inherits kpl_games_v1",
+      "validity": "global cutoff + LEGACY + weights",
+      "generator": "scripts/build_global_variants.py",
+      "allowed_use": "completeness only",
+      "forbidden_use": "Near-identical to rework_global (16 stale slots)",
+      "bytes": 197728,
+      "sha256": "2f735f24737bce7bc9d23a6a7db84cc3afce8f992a6ab1c42c084aa1d235c63e",
+      "rows": 1875,
+      "cols": 49,
+      "date_range": [
+        "2025-09-28",
+        "2026-10-27"
+      ]
+    },
+    {
+      "id": "bp_decision_asof_v1",
+      "path": "data/processed/versioning/bp_decision_asof.parquet",
+      "research_line": "versioning_asof",
+      "unit": "decision",
+      "split_protocol": "split column inside dataset; certified gate NOT met",
+      "validity": "degraded (audit 1 pass/1 blocked/4 warn; gate 2/4); 127/133 launch dates",
+      "generator": "scripts/build_rolling_dataset.py",
+      "allowed_use": "as-of diagnostics / sensitivity only",
+      "forbidden_use": "NOT for main conclusions until certified (see ROLLING_DATA_FOUNDATION.md)",
+      "bytes": 2820649,
+      "sha256": "83863bc03da4cb679a7436f0f9c8b4b155d056d3d724223e249e6974b0934932",
+      "rows": 183568,
+      "cols": 20,
+      "date_range": [
+        "2020-03-19",
+        "2026-10-27"
+      ]
+    },
+    {
+      "id": "asof_hero_features_v1",
+      "path": "data/processed/versioning/asof_hero_features.parquet",
+      "research_line": "versioning_asof",
+      "unit": "watermark x hero",
+      "split_protocol": "keyed by bp_decision_asof.feature_watermark; lag_safe flag for >=2d",
+      "validity": "100% golden watermark coverage, 0 future-game leaks",
+      "generator": "scripts/build_asof_features.py",
+      "allowed_use": "leak-free replacement for all-history pick/ban rates",
+      "forbidden_use": "Filter lag_safe=1 when external-snapshot lag discipline is required",
+      "bytes": 810989,
+      "sha256": "5e7ab413fee34ab0a79d2edec5bdd5abdf96971702ddf23cafcfbe783dd584aa",
+      "rows": 135394,
+      "cols": 6
+    },
+    {
+      "id": "kpl_series_v1",
+      "path": "data/processed/series.parquet",
+      "research_line": "auxiliary",
+      "unit": "series",
+      "split_protocol": "n/a",
+      "validity": "series-level auxiliary table",
+      "generator": "scripts/build_dataset.py",
+      "allowed_use": "series features for all lines (join by match_id)",
+      "forbidden_use": "Do not treat as independent training rows",
+      "bytes": 270058,
+      "sha256": "fe00325f4308931ac688f1224297ba1ed45314a53e06a09f5ef55c54b0955790",
+      "rows": 2892,
+      "cols": 25,
+      "date_range": [
+        "2019-03-06",
+        "2026-11-03"
+      ]
+    },
+    {
+      "id": "kpl_heroes_v1",
+      "path": "data/processed/heroes.parquet",
+      "research_line": "auxiliary",
+      "unit": "hero",
+      "split_protocol": "n/a",
+      "validity": "133 heroes; pick/ban rates are all-history (as-of leak)",
+      "generator": "scripts/build_dataset.py",
+      "allowed_use": "hero metadata",
+      "forbidden_use": "Known as-of leak shared by all methods; do not cite as clean",
+      "bytes": 14030,
+      "sha256": "ed6d367484bc0ad1eb49727995a45de0497565ec0fbbb012e9435c2aad07f403",
+      "rows": 133,
+      "cols": 11
+    },
+    {
+      "id": "tianyuan_snapshot_20261119",
+      "path": "data/processed/tianyuan/2026-11-19/summary.csv",
+      "research_line": "auxiliary",
+      "unit": "hero-snapshot",
+      "split_protocol": "queryDate=2026-11-19",
+      "validity": "134 heroes; 30 CSV tables in same dir",
+      "generator": "scripts/scrape_tianyuan.py",
+      "allowed_use": "hero stats / adjustment history / relations",
+      "forbidden_use": "Snapshot is used as feature source, never as BP training rows",
+      "bytes": 44340,
+      "sha256": "143f39b33cdee69e5908c85b31d736eba9da5ddda26c446d3fb68679a9eaf5ce",
+      "rows": 134,
+      "cols": -1
+    }
+  ]
+}

@@ -1,0 +1,272 @@
+{
+  "meta": {
+    "line": "D7",
+    "date": "2026-11-23",
+    "data": [
+      "player_bp_peak.parquet",
+      "peak_bp_fresh.parquet",
+      "camp_player_roles.parquet (read-only copy from KPL side)"
+    ],
+    "python": "D:\\Projects\\KPLBPagentRL\\.venv_llm\\Scripts\\python.exe",
+    "warning": "masterScore/newMasterMatchScore is a POST-game rating (winner +~13, loser -~13). All same-game skill AUCs are inflated ~0.06; use as-of previous-game score for pre-game skill."
+  },
+  "robustness": {
+    "peak": {
+      "n": 2678,
+      "base_rate": 0.4974,
+      "all": [
+        0.6931,
+        0.6734,
+        0.7125
+      ],
+      "train_lt_1101": {
+        "n": 572,
+        "auc_ci": [
+          0.803,
+          0.7641,
+          0.8383
+        ]
+      },
+      "test_ge_1101": {
+        "n": 2106,
+        "auc_ci": [
+          0.6575,
+          0.6336,
+          0.6808
+        ]
+      }
+    },
+    "fresh_labeled": {
+      "n": 2976,
+      "base_rate": 0.497,
+      "all": [
+        0.6838,
+        0.6643,
+        0.7019
+      ],
+      "train_lt_1101": {
+        "n": 624,
+        "auc_ci": [
+          0.7921,
+          0.7529,
+          0.8281
+        ]
+      },
+      "test_ge_1101": {
+        "n": 2352,
+        "auc_ci": [
+          0.6501,
+          0.6289,
+          0.6706
+        ]
+      }
+    },
+    "union": {
+      "n": 5654,
+      "base_rate": 0.4972,
+      "all": [
+        0.6882,
+        0.6747,
+        0.7024
+      ],
+      "train_lt_1101": {
+        "n": 1196,
+        "auc_ci": [
+          0.7973,
+          0.7719,
+          0.8234
+        ]
+      },
+      "test_ge_1101": {
+        "n": 4458,
+        "auc_ci": [
+          0.6536,
+          0.6385,
+          0.6694
+        ]
+      }
+    },
+    "fresh_label_integrity": {
+      "source_won_eq_expected": 0.9714,
+      "note": "2.9% source_won mismatch; winCamp label used"
+    },
+    "peak_fresh_key_overlap": 0,
+    "d1_exact_口径_nan0": {
+      "n_test": 2369,
+      "auc": 0.642,
+      "note": "reproduces D1 0.6420; nan skill imputed to 0. Dropping nan gives 0.6575 on n=2106"
+    }
+  },
+  "identifiability": {
+    "source_user_id_nunique": 1187,
+    "player_hash_nunique": 1187,
+    "one_to_one": true,
+    "median_games_per_hash": 2,
+    "hashes_in_both_camps": 660,
+    "games_by_n_account": {
+      "1": 2817,
+      "2": 140,
+      "3": 14
+    },
+    "multi_account_games": 154,
+    "multi_account_both_camps": 66,
+    "cpr_games": 3786,
+    "cpr_rows": 38685,
+    "cpr_hash_overlap_with_peak": 1185,
+    "peak_games_matched_exact_hash_score_minute": 2675,
+    "peak_games_uniquely_mapped": 2666,
+    "validation": {
+      "camp_match": 1.0,
+      "win_match": 1.0,
+      "source_hero_in_picks": 1.0
+    },
+    "games_with_exactly_10_players": 2307,
+    "verdict": "IDENTIFIABLE for ~90% of peak games (2,666/2,971) via exact join; BUT same-game master_score is POST-GAME (AUC 1.0) and unusable as a pre-game feature.",
+    "data_needed_for_true_pre_game_10p": "as-of pre-draft snapshot of all 10 players' ratings, or a rating field that excludes current-game update"
+  },
+  "leak_audit": {
+    "mechanism": "newMasterMatchScore is battleStats post-game rating: winner +~13, loser -~13 per game",
+    "score_delta_after_win": 12.98,
+    "score_delta_after_loss": -11.49,
+    "n_transitions_gap_lt_6h": 12487,
+    "team_mean_win_gt_loss_fraction": 0.998,
+    "ten_player_same_game_skill_AUC": [
+      1.0,
+      1.0,
+      1.0
+    ],
+    "same_sample_single_player": {
+      "n": 2205,
+      "post_auc": [
+        0.6902,
+        0.6676,
+        0.7136
+      ],
+      "asof_auc": [
+        0.6316,
+        0.6076,
+        0.656
+      ]
+    },
+    "same_sample_ten_player_asof_full_coverage": {
+      "n": 129,
+      "auc": [
+        0.6178,
+        0.5148,
+        0.7166
+      ]
+    },
+    "asof_10p_imputed_n1555_AUC": [
+      0.6099,
+      0.5812,
+      0.6385
+    ],
+    "conclusion": "POST-game inflation ~+0.06 AUC; true as-of single-player ~0.60; 10-player as-of does NOT show the hoped-for jump to 0.7+ (0.588 on n=159, CI crosses 0.5)"
+  },
+  "incremental": {
+    "source_script": "scripts/d7_incremental.py",
+    "train_n": 572,
+    "test_n": 2106,
+    "base_auc": 0.6575,
+    "deltas_auc": {
+      "V_lineup": {
+        "delta": -0.005,
+        "ci": [
+          -0.0084,
+          -0.0016
+        ],
+        "univariate_auc": 0.4859
+      },
+      "ban_strength_diff": {
+        "delta": -0.0244,
+        "ci": [
+          -0.0355,
+          -0.0138
+        ]
+      },
+      "ban_top20_diff": {
+        "delta": -0.0504,
+        "ci": [
+          -0.0648,
+          -0.0362
+        ]
+      },
+      "own_ban_top20": {
+        "delta": -0.0385,
+        "ci": [
+          -0.051,
+          -0.0261
+        ]
+      },
+      "opp_ban_top20": {
+        "delta": -0.0429,
+        "ci": [
+          -0.0562,
+          -0.0291
+        ]
+      },
+      "lane_div_diff": {
+        "delta": -0.0544,
+        "ci": [
+          -0.0676,
+          -0.0402
+        ]
+      },
+      "full5_diff": {
+        "delta": -0.0554,
+        "ci": [
+          -0.0688,
+          -0.041
+        ]
+      },
+      "bp_order_side": {
+        "delta": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "note": "constant: 2678/2678 blue first"
+      },
+      "all_non_skill": {
+        "delta": -0.0692,
+        "ci": [
+          -0.0859,
+          -0.0535
+        ]
+      },
+      "repeat_pick_proxy_cpr_subset": {
+        "delta": -0.0494,
+        "test_n": 1999
+      }
+    },
+    "negative_diagnosis": "All added features are noise on test (univariate AUC 0.476-0.514); deltas stable across C=0.001..100 (not overfitting); skill-vs-y corr drops 0.564(train)->0.184(test) and added noise dilutes the strong skill score"
+  },
+  "interaction": {
+    "source_script": "scripts/d7_interaction.py",
+    "D4_crosscheck_t_rank_all_vs_peak": {
+      "rho": -0.136,
+      "p": 0.525,
+      "n": 24,
+      "matches_D4_minus014": true
+    },
+    "V_peak_ban_high_skill_segment": {
+      "n": 880,
+      "auc": 0.5469,
+      "ci": [
+        0.509,
+        0.583
+      ],
+      "BH_FDR": "not significant (p=0.161, 0/21 significant)",
+      "split_half_test_auc": [
+        0.5492,
+        0.5458
+      ]
+    },
+    "hero_wr_rank_low_vs_high_skill": {
+      "rho": 0.0931,
+      "p": 0.3696,
+      "n_common_heroes": 95
+    },
+    "verdict": "No robust skill x meta interaction; all 21 segment-AUC tests fail BH-FDR"
+  }
+}

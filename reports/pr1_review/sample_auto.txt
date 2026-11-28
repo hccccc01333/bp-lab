@@ -1,0 +1,236 @@
+{
+  "id": "official_105_countered_by_2_141",
+  "source_hero": {
+    "id": 105,
+    "name": "廉颇",
+    "role": "对抗路",
+    "style": "坦边",
+    "mechanism_capabilities": [
+      "前排",
+      "承伤",
+      "开团",
+      "控制"
+    ]
+  },
+  "other_hero": {
+    "id": 141,
+    "name": "貂蝉",
+    "role": "中路",
+    "style": "法核",
+    "mechanism_capabilities": [
+      "持续输出",
+      "机动",
+      "切入",
+      "续航"
+    ]
+  },
+  "relation": "countered_by",
+  "attacker": "貂蝉",
+  "defender": "廉颇",
+  "primary_mechanism": "控制限制行动",
+  "mechanism_tags": [
+    "控制限制行动",
+    "机动躲避与风筝"
+  ],
+  "coach_comment": "貂蝉针对廉颇的官方克制关系，初步机制归为「控制限制行动」。证据要点：廉颇不能很容易控制到灵活的貂蝉。",
+  "official_reason": "廉颇不能很容易控制到灵活的貂蝉",
+  "official_source_url": "https://pvp.qq.com/web201605/herodetail/lianpo.shtml",
+  "source_captured_at": "2026-11-18T11:58:55",
+  "annotation_method": "source_anchored_auto_v1",
+  "evidence_type": "official_design_relation",
+  "statistical_matchup_win_rate": null,
+  "statistical_combo_win_rate": null,
+  "statistical_sample_n": null,
+  "estimated_effect_pp": null,
+  "effect_validated_by_outcomes": false
+}
+
+{
+  "id": "official_133_counters_1_146",
+  "source_hero": {
+    "id": 133,
+    "name": "狄仁杰",
+    "role": "发育路",
+    "style": "呆射",
+    "mechanism_capabilities": [
+      "控制",
+      "持续输出",
+      "推进"
+    ]
+  },
+  "other_hero": {
+    "id": 146,
+    "name": "露娜",
+    "role": "打野",
+    "style": "刺野",
+    "mechanism_capabilities": [
+      "持续输出",
+      "机动",
+      "切入",
+      "续航"
+    ]
+  },
+  "relation": "counters",
+  "attacker": "狄仁杰",
+  "defender": "露娜",
+  "primary_mechanism": "开团与跟进收割",
+  "mechanism_tags": [
+    "开团与跟进收割",
+    "技能范围与命中"
+  ],
+  "coach_comment": "狄仁杰针对露娜的官方克制关系，初步机制归为「开团与跟进收割」。证据要点：狄仁杰的一旦控住露娜，配合高额输出能够瞬间击杀露娜，即使无法击杀也能压低血线，露娜已经入场1技能或者2技能标记狄仁杰时，狄仁杰使用二技能净化也能很容易让露娜断大。",
+  "official_reason": "狄仁杰的一旦控住露娜，配合高额输出能够瞬间击杀露娜，即使无法击杀也能压低血线，露娜已经入场1技能或者2技能标记狄仁杰时，狄仁杰使用二技能净化也能很容易让露娜断大",
+  "official_source_url": "https://pvp.qq.com/web201605/herodetail/direnjie.shtml",
+  "source_captured_at": "2026-11-18T11:58:55",
+  "annotation_method": "source_anchored_auto_v1",
+  "evidence_type": "official_design_relation",
+  "statistical_matchup_win_rate": null,
+  "statistical_combo_win_rate": null,
+  "statistical_sample_n": null,
+  "estimated_effect_pp": null,
+  "effect_validated_by_outcomes": false
+}
+
+{
+  "id": "official_168_counters_1_152",
+  "source_hero": {
+    "id": 168,
+    "name": "牛魔",
+    "role": "游走",
+    "style": "开团辅",
+    "mechanism_capabilities": [
+      "前排",
+      "开团",
+      "保护",
+      "控制"
+    ]
+  },
+  "other_hero": {
+    "id": 152,
+    "name": "王昭君",
+    "role": "中路",
+    "style": "工具人",
+    "mechanism_capabilities": [
+      "反开",
+      "控制",
+      "消耗",
+      "清线"
+    ]
+  },
+  "relation": "counters",
+  "attacker": "牛魔",
+  "defender": "王昭君",
+  "primary_mechanism": "技能打断与沉默",
+  "mechanism_tags": [
+    "技能打断与沉默",
+    "远程消耗与压制",
+    "技能范围与命中"
+  ],
+  "coach_comment": "牛魔针对王昭君的官方克制关系，初步机制归为「技能打断与沉默」。证据要点：在团战中牛魔可以利用被动增加自己和一名队友的双抗，让王昭君的消耗能力降低，当敌方王昭君开大时牛魔可以利用2.3技能来打断王昭君，随后配合队友将其击杀。",
+  "official_reason": "在团战中牛魔可以利用被动增加自己和一名队友的双抗，让王昭君的消耗能力降低，当敌方王昭君开大时牛魔可以利用2.3技能来打断王昭君，随后配合队友将其击杀。",
+  "official_source_url": "https://pvp.qq.com/web201605/herodetail/niumo.shtml",
+  "source_captured_at": "2026-11-18T11:58:55",
+  "annotation_method": "source_anchored_auto_v1",
+  "evidence_type": "official_design_relation",
+  "statistical_matchup_win_rate": null,
+  "statistical_combo_win_rate": null,
+  "statistical_sample_n": null,
+  "estimated_effect_pp": null,
+  "effect_validated_by_outcomes": false
+}
+
+{
+  "id": "official_197_counters_1_126",
+  "source_hero": {
+    "id": 197,
+    "name": "弈星",
+    "role": "中路",
+    "style": "工具人",
+    "mechanism_capabilities": [
+      "反开",
+      "控制",
+      "清线",
+      "团队增益"
+    ]
+  },
+  "other_hero": {
+    "id": 126,
+    "name": "夏侯惇",
+    "role": "对抗路",
+    "style": "坦边",
+    "mechanism_capabilities": [
+      "前排",
+      "开团",
+      "控制",
+      "续航"
+    ]
+  },
+  "relation": "counters",
+  "attacker": "弈星",
+  "defender": "夏侯惇",
+  "primary_mechanism": "前排承伤保护",
+  "mechanism_tags": [
+    "前排承伤保护",
+    "开团与跟进收割",
+    "远程消耗与压制"
+  ],
+  "coach_comment": "弈星针对夏侯惇的官方克制关系，初步机制归为「前排承伤保护」。证据要点：弈星的施法距离和生存性能，可以持续远距离消耗较难切入的战士、坦克。",
+  "official_reason": "弈星的施法距离和生存性能，可以持续远距离消耗较难切入的战士、坦克",
+  "official_source_url": "https://pvp.qq.com/web201605/herodetail/yixing.shtml",
+  "source_captured_at": "2026-11-18T11:58:55",
+  "annotation_method": "source_anchored_auto_v1",
+  "evidence_type": "official_design_relation",
+  "statistical_matchup_win_rate": null,
+  "statistical_combo_win_rate": null,
+  "statistical_sample_n": null,
+  "estimated_effect_pp": null,
+  "effect_validated_by_outcomes": false
+}
+
+{
+  "id": "official_528_countered_by_1_107",
+  "source_hero": {
+    "id": 528,
+    "name": "澜",
+    "role": "打野",
+    "style": "刺野",
+    "mechanism_capabilities": [
+      "爆发",
+      "机动",
+      "切入",
+      "续航"
+    ]
+  },
+  "other_hero": {
+    "id": 107,
+    "name": "赵云",
+    "role": "打野",
+    "style": "战野",
+    "mechanism_capabilities": [
+      "开团",
+      "控制",
+      "爆发",
+      "机动"
+    ]
+  },
+  "relation": "countered_by",
+  "attacker": "赵云",
+  "defender": "澜",
+  "primary_mechanism": "爆发惩罚脆皮",
+  "mechanism_tags": [
+    "爆发惩罚脆皮",
+    "前排承伤保护",
+    "技能范围与命中"
+  ],
+  "coach_comment": "赵云针对澜的官方克制关系，初步机制归为「爆发惩罚脆皮」。证据要点：赵云这种既有坦度，又有爆发输出的英雄，澜不仅打不动，而且容易被秒。",
+  "official_reason": "赵云这种既有坦度，又有爆发输出的英雄，澜不仅打不动，而且容易被秒。",
+  "official_source_url": "https://pvp.qq.com/web201605/herodetail/lan.shtml",
+  "source_captured_at": "2026-11-18T11:58:55",
+  "annotation_method": "source_anchored_auto_v1",
+  "evidence_type": "official_design_relation",
+  "statistical_matchup_win_rate": null,
+  "statistical_combo_win_rate": null,
+  "statistical_sample_n": null,
+  "estimated_effect_pp": null,
+  "effect_validated_by_outcomes": false
+}

@@ -1,0 +1,225 @@
+{
+  "meta": {
+    "snapshot_date_91m": "2026-11-09",
+    "snapshot_window_approx": "2026-10-10..2026-11-09 (last 30 days)",
+    "dapan_window": "2026-10-18..2026-11-10",
+    "masterscore_tertile_cuts": [
+      2258.0,
+      2303.0
+    ],
+    "note": "91m table has no game IDs -> exact overlap games unidentifiable; each 91m pair n>=200, our <=~10 games per pair => contamination bound <5%",
+    "n_games_by_window": {
+      "overlap_1018_1109": 5446,
+      "post_1110_1119": 506
+    },
+    "n_games_by_tier": {
+      "high": 1998,
+      "low": 1990,
+      "mid": 1964
+    }
+  },
+  "by_window": {
+    "d3_kpl_role|overlap_1018_1109": {
+      "label": "d3_kpl_role|overlap_1018_1109",
+      "n_entries": 189,
+      "n_subjects": 24,
+      "total_dapan_matchups": 1319,
+      "median_n_dapan": 4.0,
+      "reproduced": 73,
+      "rate": 0.3862,
+      "ci95": [
+        0.3208,
+        0.4457
+      ],
+      "p_vs_050": 0.002166,
+      "good_n": 100,
+      "good_rate": 0.35,
+      "hard_n": 89,
+      "hard_rate": 0.427,
+      "spearman_rho": -0.1195,
+      "expected_if_91m_true": 0.495
+    },
+    "d3_kpl_role|post_1110_1119": {
+      "label": "d3_kpl_role|post_1110_1119",
+      "n_entries": 77,
+      "n_subjects": 23,
+      "total_dapan_matchups": 125,
+      "median_n_dapan": 1.0,
+      "reproduced": 38,
+      "rate": 0.4935,
+      "ci95": [
+        0.3929,
+        0.6001
+      ],
+      "p_vs_050": 1.0,
+      "good_n": 37,
+      "good_rate": 0.4324,
+      "hard_n": 40,
+      "hard_rate": 0.55,
+      "spearman_rho": 0.1096,
+      "expected_if_91m_true": 0.4868
+    },
+    "table_lane|overlap_1018_1109": {
+      "label": "table_lane|overlap_1018_1109",
+      "n_entries": 370,
+      "n_subjects": 39,
+      "total_dapan_matchups": 3345,
+      "median_n_dapan": 5.0,
+      "reproduced": 169,
+      "rate": 0.4568,
+      "ci95": [
+        0.4108,
+        0.5068
+      ],
+      "p_vs_050": 0.10692,
+      "good_n": 182,
+      "good_rate": 0.456,
+      "hard_n": 188,
+      "hard_rate": 0.4574,
+      "spearman_rho": 0.0364,
+      "expected_if_91m_true": 0.5064
+    },
+    "table_lane|post_1110_1119": {
+      "label": "table_lane|post_1110_1119",
+      "n_entries": 171,
+      "n_subjects": 39,
+      "total_dapan_matchups": 296,
+      "median_n_dapan": 1.0,
+      "reproduced": 74,
+      "rate": 0.4327,
+      "ci95": [
+        0.3631,
+        0.506
+      ],
+      "p_vs_050": 0.092204,
+      "good_n": 71,
+      "good_rate": 0.3803,
+      "hard_n": 100,
+      "hard_rate": 0.47,
+      "spearman_rho": -0.0661,
+      "expected_if_91m_true": 0.4817
+    }
+  },
+  "by_tier": {
+    "d3_kpl_role|tier=low": {
+      "label": "d3_kpl_role|tier=low",
+      "n_entries": 149,
+      "n_subjects": 23,
+      "total_dapan_matchups": 441,
+      "median_n_dapan": 2.0,
+      "reproduced": 62,
+      "rate": 0.4161,
+      "ci95": [
+        0.3191,
+        0.5034
+      ],
+      "p_vs_050": 0.048915,
+      "good_n": 75,
+      "good_rate": 0.36,
+      "hard_n": 74,
+      "hard_rate": 0.473,
+      "spearman_rho": 0.0025,
+      "expected_if_91m_true": 0.4585
+    },
+    "d3_kpl_role|tier=mid": {
+      "label": "d3_kpl_role|tier=mid",
+      "n_entries": 146,
+      "n_subjects": 23,
+      "total_dapan_matchups": 465,
+      "median_n_dapan": 2.0,
+      "reproduced": 53,
+      "rate": 0.363,
+      "ci95": [
+        0.2794,
+        0.4545
+      ],
+      "p_vs_050": 0.001173,
+      "good_n": 71,
+      "good_rate": 0.3944,
+      "hard_n": 75,
+      "hard_rate": 0.3333,
+      "spearman_rho": -0.0813,
+      "expected_if_91m_true": 0.4655
+    },
+    "d3_kpl_role|tier=high": {
+      "label": "d3_kpl_role|tier=high",
+      "n_entries": 152,
+      "n_subjects": 24,
+      "total_dapan_matchups": 538,
+      "median_n_dapan": 2.0,
+      "reproduced": 62,
+      "rate": 0.4079,
+      "ci95": [
+        0.3457,
+        0.4675
+      ],
+      "p_vs_050": 0.028193,
+      "good_n": 79,
+      "good_rate": 0.4051,
+      "hard_n": 73,
+      "hard_rate": 0.411,
+      "spearman_rho": -0.0607,
+      "expected_if_91m_true": 0.4739
+    },
+    "table_lane|tier=low": {
+      "label": "table_lane|tier=low",
+      "n_entries": 310,
+      "n_subjects": 39,
+      "total_dapan_matchups": 1162,
+      "median_n_dapan": 2.0,
+      "reproduced": 143,
+      "rate": 0.4613,
+      "ci95": [
+        0.3955,
+        0.5243
+      ],
+      "p_vs_050": 0.191362,
+      "good_n": 145,
+      "good_rate": 0.4414,
+      "hard_n": 165,
+      "hard_rate": 0.4788,
+      "spearman_rho": 0.0877,
+      "expected_if_91m_true": 0.4677
+    },
+    "table_lane|tier=mid": {
+      "label": "table_lane|tier=mid",
+      "n_entries": 297,
+      "n_subjects": 39,
+      "total_dapan_matchups": 1176,
+      "median_n_dapan": 3.0,
+      "reproduced": 130,
+      "rate": 0.4377,
+      "ci95": [
+        0.3885,
+        0.4884
+      ],
+      "p_vs_050": 0.036536,
+      "good_n": 137,
+      "good_rate": 0.4599,
+      "hard_n": 160,
+      "hard_rate": 0.4188,
+      "spearman_rho": 0.0347,
+      "expected_if_91m_true": 0.4726
+    },
+    "table_lane|tier=high": {
+      "label": "table_lane|tier=high",
+      "n_entries": 310,
+      "n_subjects": 39,
+      "total_dapan_matchups": 1303,
+      "median_n_dapan": 3.0,
+      "reproduced": 140,
+      "rate": 0.4516,
+      "ci95": [
+        0.3906,
+        0.5174
+      ],
+      "p_vs_050": 0.099384,
+      "good_n": 143,
+      "good_rate": 0.4685,
+      "hard_n": 167,
+      "hard_rate": 0.4371,
+      "spearman_rho": -0.0317,
+      "expected_if_91m_true": 0.4786
+    }
+  }
+}

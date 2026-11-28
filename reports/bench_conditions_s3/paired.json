@@ -1,0 +1,341 @@
+{
+  "protocol": "prereg_conditions_s3.md",
+  "modes": {
+    "uniform_legal": {
+      "nll": {
+        "delta": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "ci_level": 0.95,
+        "n_clusters": 36,
+        "sign": {
+          "positive": 0,
+          "negative": 0,
+          "ties": 36
+        }
+      },
+      "top3": {
+        "delta": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "ci_level": 0.95,
+        "n_clusters": 36,
+        "sign": {
+          "positive": 0,
+          "negative": 0,
+          "ties": 36
+        }
+      }
+    },
+    "recent_window_prior": {
+      "nll": {
+        "delta": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "ci_level": 0.95,
+        "n_clusters": 36,
+        "sign": {
+          "positive": 0,
+          "negative": 0,
+          "ties": 36
+        }
+      },
+      "top3": {
+        "delta": 0.0,
+        "ci": [
+          0.0,
+          0.0
+        ],
+        "ci_level": 0.95,
+        "n_clusters": 36,
+        "sign": {
+          "positive": 0,
+          "negative": 0,
+          "ties": 36
+        }
+      }
+    },
+    "pimc_determinization": {
+      "nll": {
+        "delta": -1.3269278923023604,
+        "ci": [
+          -1.822754947853832,
+          -0.8372107058590023
+        ],
+        "ci_level": 0.95,
+        "n_clusters": 36,
+        "sign": {
+          "positive": 5,
+          "negative": 27,
+          "ties": 4
+        }
+      },
+      "top3": {
+        "delta": -0.03240740740740741,
+        "ci": [
+          -0.1087962962962963,
+          0.027777777777777776
+        ],
+        "ci_level": 0.95,
+        "n_clusters": 36,
+        "sign": {
+          "positive": 3,
+          "negative": 5,
+          "ties": 28
+        }
+      }
+    },
+    "gumbel_mcts_lite": {
+      "nll": {
+        "delta": 0.006261967609235779,
+        "ci": [
+          -0.014571631564742865,
+          0.02599024938473559
+        ],
+        "ci_level": 0.95,
+        "n_clusters": 36,
+        "sign": {
+          "positive": 26,
+          "negative": 6,
+          "ties": 4
+        }
+      },
+      "top3": {
+        "delta": -0.006944444444444444,
+        "ci": [
+          -0.037037037037037035,
+          0.020833333333333332
+        ],
+        "ci_level": 0.95,
+        "n_clusters": 36,
+        "sign": {
+          "positive": 1,
+          "negative": 2,
+          "ties": 33
+        }
+      }
+    },
+    "one_step_rosmo": {
+      "nll": {
+        "delta": 0.02155758497631742,
+        "ci": [
+          -0.02567089850477949,
+          0.0677891248263732
+        ],
+        "ci_level": 0.95,
+        "n_clusters": 36,
+        "sign": {
+          "positive": 16,
+          "negative": 16,
+          "ties": 4
+        }
+      },
+      "top3": {
+        "delta": 0.01851851851851852,
+        "ci": [
+          -0.037037037037037035,
+          0.0925925925925926
+        ],
+        "ci_level": 0.95,
+        "n_clusters": 36,
+        "sign": {
+          "positive": 3,
+          "negative": 3,
+          "ties": 30
+        }
+      }
+    }
+  },
+  "gap_vs_window": {
+    "full": {
+      "pimc_determinization": {
+        "nll": {
+          "delta": 5.033389794481563,
+          "ci": [
+            4.163946547167149,
+            5.863107389512841
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 36,
+          "sign": {
+            "positive": 35,
+            "negative": 1,
+            "ties": 0
+          }
+        },
+        "top3": {
+          "delta": -0.062499999999999986,
+          "ci": [
+            -0.1111111111111111,
+            -0.016203703703703703
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 36,
+          "sign": {
+            "positive": 2,
+            "negative": 9,
+            "ties": 25
+          }
+        }
+      },
+      "gumbel_mcts_lite": {
+        "nll": {
+          "delta": 0.22369033728401672,
+          "ci": [
+            0.1323959504652279,
+            0.30619298691852764
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 36,
+          "sign": {
+            "positive": 30,
+            "negative": 6,
+            "ties": 0
+          }
+        },
+        "top3": {
+          "delta": -0.0486111111111111,
+          "ci": [
+            -0.1388888888888889,
+            0.041666666666666664
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 36,
+          "sign": {
+            "positive": 2,
+            "negative": 7,
+            "ties": 27
+          }
+        }
+      },
+      "one_step_rosmo": {
+        "nll": {
+          "delta": 0.16999898106422284,
+          "ci": [
+            0.07533281903771116,
+            0.26776976663059887
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 36,
+          "sign": {
+            "positive": 27,
+            "negative": 9,
+            "ties": 0
+          }
+        },
+        "top3": {
+          "delta": -0.05555555555555555,
+          "ci": [
+            -0.1412037037037037,
+            0.03240740740740741
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 36,
+          "sign": {
+            "positive": 1,
+            "negative": 8,
+            "ties": 27
+          }
+        }
+      }
+    },
+    "hidden": {
+      "pimc_determinization": {
+        "nll": {
+          "delta": 3.706461902179204,
+          "ci": [
+            2.992773123444645,
+            4.3708722286044255
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 36,
+          "sign": {
+            "positive": 34,
+            "negative": 2,
+            "ties": 0
+          }
+        },
+        "top3": {
+          "delta": -0.09490740740740741,
+          "ci": [
+            -0.17598379629629604,
+            -0.025462962962962958
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 36,
+          "sign": {
+            "positive": 2,
+            "negative": 10,
+            "ties": 24
+          }
+        }
+      },
+      "gumbel_mcts_lite": {
+        "nll": {
+          "delta": 0.2299523048932524,
+          "ci": [
+            0.14483152699169868,
+            0.3096606406683374
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 36,
+          "sign": {
+            "positive": 30,
+            "negative": 6,
+            "ties": 0
+          }
+        },
+        "top3": {
+          "delta": -0.055555555555555546,
+          "ci": [
+            -0.15052083333333308,
+            0.03935185185185185
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 36,
+          "sign": {
+            "positive": 2,
+            "negative": 7,
+            "ties": 27
+          }
+        }
+      },
+      "one_step_rosmo": {
+        "nll": {
+          "delta": 0.19155656604054025,
+          "ci": [
+            0.09885230622552284,
+            0.28342044271643396
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 36,
+          "sign": {
+            "positive": 27,
+            "negative": 9,
+            "ties": 0
+          }
+        },
+        "top3": {
+          "delta": -0.03703703703703703,
+          "ci": [
+            -0.11348379629629607,
+            0.04861111111111111
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 36,
+          "sign": {
+            "positive": 2,
+            "negative": 7,
+            "ties": 27
+          }
+        }
+      }
+    }
+  }
+}

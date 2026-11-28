@@ -1,0 +1,123 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 2000 620" width="2000" height="620" role="img" aria-label="研究范式：从能学吗到该信吗 — 从左到右的流程图">
+  <defs>
+    <style>
+      .h   { font-family: -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif; font-size: 40px; font-weight: 700; fill: #0f172a; }
+      .sub { font-family: -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif; font-size: 22px; fill: #64748b; }
+      .tt  { font-family: -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif; font-size: 22px; font-weight: 700; fill: #0f172a; }
+      .tx  { font-family: -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif; font-size: 18px; fill: #475569; }
+      .tag { font-family: -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif; font-size: 17px; font-weight: 700; letter-spacing: .5px; }
+      .arw { fill: none; stroke: #94a3b8; stroke-width: 3; marker-end: url(#a); }
+      .dash { fill: none; stroke: #d97706; stroke-width: 3; stroke-dasharray: 8 6; marker-end: url(#b); }
+    </style>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/></marker>
+    <marker id="b" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#d97706"/></marker>
+    <linearGradient id="green" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#ecfdf5"/><stop offset="1" stop-color="#d1fae5"/></linearGradient>
+    <linearGradient id="blue" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#eff6ff"/><stop offset="1" stop-color="#dbeafe"/></linearGradient>
+    <linearGradient id="amber" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fffbeb"/><stop offset="1" stop-color="#fef3c7"/></linearGradient>
+  </defs>
+
+  <rect width="2000" height="620" rx="18" fill="#f8fafc"/>
+  <text x="48" y="62" class="h">1. 研究范式：从“能学吗”到“该信吗”</text>
+  <line x1="48" y1="84" x2="1952" y2="84" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- 5 main stages (solid / deployed) at y=120 -->
+  <!-- 1 历史BP数据 -->
+  <g>
+    <rect x="40" y="150" width="200" height="150" rx="12" fill="url(#blue)" stroke="#3b82f6"/>
+    <text x="140" y="190" class="tt" text-anchor="middle">历史 BP 数据</text>
+    <text x="140" y="226" class="tx" text-anchor="middle">9,857 局</text>
+    <text x="140" y="256" class="tx" text-anchor="middle">9,959 局有序</text>
+    <text x="140" y="284" class="tx" text-anchor="middle">有监督</text>
+  </g>
+
+  <!-- 2 规则环境 -->
+  <g>
+    <rect x="310" y="150" width="200" height="150" rx="12" fill="url(#blue)" stroke="#3b82f6"/>
+    <text x="410" y="190" class="tt" text-anchor="middle">规则环境</text>
+    <text x="410" y="226" class="tx" text-anchor="middle">全局 BP</text>
+    <text x="410" y="256" class="tx" text-anchor="middle">筛选 · 选边</text>
+    <text x="410" y="284" class="tx" text-anchor="middle">逐局</text>
+  </g>
+
+  <!-- 3 对手BC先验 -->
+  <g>
+    <rect x="580" y="150" width="200" height="150" rx="12" fill="url(#blue)" stroke="#3b82f6"/>
+    <text x="680" y="190" class="tt" text-anchor="middle">对手 BC 先验</text>
+    <text x="680" y="226" class="tx" text-anchor="middle">v9 / v12</text>
+    <text x="680" y="256" class="tx" text-anchor="middle">序列模型</text>
+    <text x="680" y="284" class="tx" text-anchor="middle">hard-negative</text>
+  </g>
+
+  <!-- 4 候选池Top-16 -->
+  <g>
+    <rect x="850" y="150" width="200" height="150" rx="12" fill="url(#blue)" stroke="#3b82f6"/>
+    <text x="950" y="190" class="tt" text-anchor="middle">候选池 Top-16</text>
+    <text x="950" y="226" class="tx" text-anchor="middle">v9 ∪ v12</text>
+    <text x="950" y="256" class="tx" text-anchor="middle">覆盖 87.6 / 85.2</text>
+    <text x="950" y="284" class="tx" text-anchor="middle">规则掩码</text>
+  </g>
+
+  <!-- 5 冻结selector -->
+  <g>
+    <rect x="1120" y="150" width="220" height="150" rx="12" fill="url(#blue)" stroke="#3b82f6"/>
+    <text x="1230" y="190" class="tt" text-anchor="middle">冻结 selector</text>
+    <text x="1230" y="226" class="tx" text-anchor="middle">v29 ban / v29np pick</text>
+    <text x="1230" y="256" class="tx" text-anchor="middle">8-seed 集成</text>
+    <text x="1230" y="284" class="tx" text-anchor="middle">Top-3 50.15%</text>
+  </g>
+
+  <!-- 6 已部署 Top-3 (green) -->
+  <g>
+    <rect x="1410" y="150" width="220" height="150" rx="12" fill="url(#green)" stroke="#10b981" stroke-width="2"/>
+    <text x="1520" y="180" class="tag" fill="#047857" text-anchor="middle">已部署 · DEPLOYED</text>
+    <text x="1520" y="214" class="tt" text-anchor="middle">Top-3 推荐</text>
+    <text x="1520" y="250" class="tx" text-anchor="middle">initial checkpoint</text>
+    <text x="1520" y="282" class="tx" text-anchor="middle">serve 49.15% / 45.23%</text>
+  </g>
+
+  <!-- solid arrows row 1 -->
+  <path class="arw" d="M240 225 H306"/>
+  <path class="arw" d="M510 225 H576"/>
+  <path class="arw" d="M780 225 H846"/>
+  <path class="arw" d="M1050 225 H1116"/>
+  <path class="arw" d="M1340 225 H1406"/>
+
+  <!-- research branch (dashed) at y=390 -->
+  <text x="48" y="366" class="tag" fill="#b45309">研究分支（未部署）/ Research — gated out</text>
+
+  <!-- 7 校准价值 -->
+  <g>
+    <rect x="580" y="390" width="220" height="150" rx="12" fill="url(#amber)" stroke="#d97706" stroke-dasharray="8 6"/>
+    <text x="690" y="430" class="tt" text-anchor="middle">校准价值</text>
+    <text x="690" y="466" class="tx" text-anchor="middle">V_SEARCH / V_AUDIT</text>
+    <text x="690" y="496" class="tx" text-anchor="middle">增量进化</text>
+    <text x="690" y="524" class="tx" text-anchor="middle">r ≈ 0 · NO-GO</text>
+  </g>
+
+  <!-- 8 对手模型 -->
+  <g>
+    <rect x="880" y="390" width="220" height="150" rx="12" fill="url(#amber)" stroke="#d97706" stroke-dasharray="8 6"/>
+    <text x="990" y="430" class="tt" text-anchor="middle">对手模型</text>
+    <text x="990" y="466" class="tx" text-anchor="middle">team / HCT</text>
+    <text x="990" y="496" class="tx" text-anchor="middle">beam / PUCT</text>
+    <text x="990" y="524" class="tx" text-anchor="middle">无稳健代理收益</text>
+  </g>
+
+  <!-- 9 对局引擎 -->
+  <g>
+    <rect x="1180" y="390" width="220" height="150" rx="12" fill="url(#amber)" stroke="#d97706" stroke-dasharray="8 6"/>
+    <text x="1290" y="430" class="tt" text-anchor="middle">对局引擎 / 深度演练</text>
+    <text x="1290" y="466" class="tx" text-anchor="middle">系列赛 DP</text>
+    <text x="1290" y="496" class="tx" text-anchor="middle">资源规划</text>
+    <text x="1290" y="524" class="tx" text-anchor="middle">不得写回部署权重</text>
+  </g>
+
+  <!-- dashed arrows row 2 -->
+  <path class="dash" d="M800 465 H876"/>
+  <path class="dash" d="M1100 465 H1176"/>
+
+  <!-- branch connector from selector down to calibration -->
+  <path class="dash" d="M1230 300 V348 H690 V386"/>
+
+  <text x="48" y="596" class="sub">实线 = 已部署模仿轨道　·　虚线 = 仅研究（价值/搜索未过可信度闸门）　/　Solid = deployed imitation; dashed = research gated out</text>
+</svg>

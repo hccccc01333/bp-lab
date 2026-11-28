@@ -1,0 +1,3003 @@
+{
+  "experiment_id": "BP-RW-REC-005",
+  "experiment_key": "",
+  "variant_key": "hero_soft_b",
+  "variant_description": "LEGACY mask + per-decision sample_weight",
+  "task": "coach_prediction",
+  "algorithm": "frequency",
+  "carrier_algorithm": "A01 Frequency/Markov (deterministic)",
+  "dataset_version": "bp_dataset_v1",
+  "split_version": "forward_v1",
+  "ruleset": "kpl_global_bp",
+  "validity": "rework_hero_soft_b",
+  "task_adjustment": "both",
+  "task_adjustment_support": "rework_runner_v1",
+  "games_path": "D:\\Projects\\KPLBPagentRL\\data\\processed\\games.parquet",
+  "variant_provenance": {
+    "D:\\Projects\\KPLBPagentRL\\data\\processed\\games.parquet": "722e8932a735aa07",
+    "D:\\Projects\\KPLBPagentRL\\data\\processed\\hero_reworks\\games_hero_b.parquet": "6d4306580c6cbddd",
+    "D:\\Projects\\KPLBPagentRL\\data\\processed\\hero_reworks\\games_soft_b.parquet": "d14576c676fb4962",
+    "D:\\Projects\\KPLBPagentRL\\data\\processed\\hero_reworks\\games_hero_soft_b.parquet": "9f7e2b42f90b632f",
+    "adjustment": "both",
+    "sidecar_family": "base"
+  },
+  "validity_audit": {
+    "tier": "tier_b",
+    "n_games": 9857,
+    "n_stale_games": 7407,
+    "stale_game_rate": 0.7514456731256974,
+    "by_split": {
+      "train": {
+        "n": 9653,
+        "n_stale": 7407,
+        "stale_rate": 0.7673262198280327
+      },
+      "val": {
+        "n": 39,
+        "n_stale": 0,
+        "stale_rate": 0.0
+      },
+      "test": {
+        "n": 165,
+        "n_stale": 0,
+        "stale_rate": 0.0
+      },
+      "forward": {
+        "n": 0,
+        "n_stale": 0,
+        "stale_rate": NaN
+      }
+    },
+    "top_stale_heroes": [
+      {
+        "hero_id": 312,
+        "n_games": 4278
+      },
+      {
+        "hero_id": 531,
+        "n_games": 3005
+      },
+      {
+        "hero_id": 509,
+        "n_games": 2926
+      },
+      {
+        "hero_id": 140,
+        "n_games": 2484
+      },
+      {
+        "hero_id": 533,
+        "n_games": 2142
+      },
+      {
+        "hero_id": 148,
+        "n_games": 1454
+      },
+      {
+        "hero_id": 163,
+        "n_games": 1419
+      },
+      {
+        "hero_id": 525,
+        "n_games": 1230
+      },
+      {
+        "hero_id": 564,
+        "n_games": 1074
+      },
+      {
+        "hero_id": 128,
+        "n_games": 889
+      }
+    ],
+    "meta_rate_asof_leak": true,
+    "meta_rate_note": "heroes.parquet pick/ban rates span the whole corpus; experiments using them as as-of features need a lagged table (TODO: V2) or must be labelled leaked",
+    "rework_source": "docs/hero_rework_filter.md (tianyuan adjustments, 3,644 records)"
+  },
+  "meta_rate_mode": "full_corpus",
+  "version_audit": {
+    "n_decisions": 480,
+    "n_stale_major_slots": 218,
+    "n_recent_change_slots": 148,
+    "recent_change_days": 7,
+    "per_split": {
+      "train": {
+        "n": 160,
+        "n_stale": 215,
+        "n_recent": 7,
+        "n_outside_interval": 13,
+        "n_short_interval": 0,
+        "n_interval_issue": 12
+      },
+      "val": {
+        "n": 160,
+        "n_stale": 3,
+        "n_recent": 43,
+        "n_outside_interval": 8,
+        "n_short_interval": 0,
+        "n_interval_issue": 8
+      },
+      "test": {
+        "n": 160,
+        "n_stale": 0,
+        "n_recent": 98,
+        "n_outside_interval": 9,
+        "n_short_interval": 0,
+        "n_interval_issue": 9
+      }
+    },
+    "top_recently_changed_heroes": [
+      {
+        "hero_id": 525,
+        "n_slots": 35
+      },
+      {
+        "hero_id": 521,
+        "n_slots": 29
+      },
+      {
+        "hero_id": 107,
+        "n_slots": 29
+      },
+      {
+        "hero_id": 577,
+        "n_slots": 21
+      },
+      {
+        "hero_id": 177,
+        "n_slots": 15
+      },
+      {
+        "hero_id": 112,
+        "n_slots": 4
+      },
+      {
+        "hero_id": 518,
+        "n_slots": 4
+      },
+      {
+        "hero_id": 133,
+        "n_slots": 3
+      }
+    ],
+    "mean_patch_distance": 4.535615171137835,
+    "note": "audit only: version-change labels include balance/buff/nerf events and are noisier than the tier_b rework ledger; this does NOT change the validity verdict",
+    "use_intervals": true,
+    "interval_buffer_days": 7,
+    "min_interval_days": 30,
+    "n_outside_interval_slots": 30,
+    "n_short_interval_slots": 0,
+    "n_decisions_with_interval_issue": 29,
+    "per_decision": [
+      {
+        "decision_id": "2020032801-g3-s17-red-pick",
+        "n_outside_interval": 1,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2020043002-g3-s11-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2020050602-g3-s01-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2020051001-g1-s08-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2020052101-g4-s03-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2020062609-g1-s04-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2020071802-g2-s09-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2020072602-g3-s03-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2020092002-g4-s14-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2020092601-g1-s06-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2020100402-g3-s12-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2020101002-g1-s07-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2020101102-g3-s02-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2020101501-g4-s03-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2020101703-g1-s05-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2020102301-g4-s16-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2020111802-g3-s12-red-ban",
+        "n_outside_interval": 1,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2021010808-g1-s08-blue-pick",
+        "n_outside_interval": 1,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2021011001-g1-s11-blue-ban",
+        "n_outside_interval": 1,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2021011302-g3-s17-red-pick",
+        "n_outside_interval": 2,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2021002103146-g2-s11-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2021002103147-g1-s04-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "20210020104072-g2-s07-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "20210020104171-g2-s01-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "20210020104241-g1-s12-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2021052002-g1-s03-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2021052802-g2-s05-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2021061101-g6-s05-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2021070602-g3-s02-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2021070811-g1-s09-red-pick",
+        "n_outside_interval": 1,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2021080702-g1-s01-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2021093002-g5-s09-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2021093003-g3-s03-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2021100602-g2-s02-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2021101401-g2-s03-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2021102202-g1-s03-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2021122501-g5-s11-blue-ban",
+        "n_outside_interval": 1,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2021123101-g1-s02-blue-ban",
+        "n_outside_interval": 1,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2021123105-g1-s14-red-pick",
+        "n_outside_interval": 1,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2022010601-g2-s13-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2022021203-g1-s12-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2022021901-g2-s15-blue-pick",
+        "n_outside_interval": 1,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2022030601-g1-s04-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2022031802-g3-s16-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2022040901-g1-s16-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2022041501-g4-s08-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2022061702-g2-s03-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2022062403-g2-s00-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2022070802-g5-s03-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2022071301-g5-s09-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2022071702-g1-s08-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2022071702-g3-s15-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2022081301-g1-s12-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2023021003-g3-s05-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2023021902-g1-s10-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2023022303-g4-s14-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2023032603-g3-s01-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2023033002-g4-s10-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2023033102-g3-s17-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2023040203-g2-s00-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2023040203-g4-s16-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2023040502-g1-s02-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2023040802-g1-s05-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2023041302-g2-s13-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2023041601-g1-s12-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2023042203-g1-s10-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2023042203-g2-s10-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2023061401-g5-s09-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2023061702-g2-s06-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2023062202-g5-s06-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2023062403-g4-s15-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2023062803-g2-s09-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2023062901-g3-s14-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2023070701-g2-s17-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2023080601-g5-s06-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2023081002-g2-s14-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2023081702-g4-s15-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2023081802-g1-s09-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2023090201-g3-s04-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2024013101-g3-s07-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2024030902-g3-s14-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2024031002-g3-s16-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2024032202-g1-s13-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2024032301-g3-s12-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2024032401-g4-s11-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2024032801-g1-s13-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2024033003-g1-s10-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2024041202-g3-s06-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2024041302-g3-s02-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2024041302-g4-s11-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2024042001-g1-s10-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2024042803-g2-s01-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2024070503-g1-s06-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2024082302-g4-s10-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2024082502-g4-s15-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2024090301-g2-s05-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2024090601-g4-s08-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2024100602-g5-s06-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2024102003-g3-s01-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2024102101-g2-s14-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2024110601-g6-s13-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2024111601-g6-s05-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2024120903-g1-s08-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2024121002-g3-s12-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2024122001-g3-s17-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2024122701-g4-s07-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2024122702-g3-s00-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2024123102-g4-s02-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2025021901-g3-s19-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2025022102-g3-s10-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2025022102-g4-s06-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2025022701-g4-s01-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2025031302-g4-s11-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2025040602-g2-s09-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2025041801-g2-s03-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2025041902-g2-s13-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2025060703-g2-s15-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2025061102-g2-s06-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2025061201-g2-s19-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2025061502-g4-s14-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2025061903-g1-s12-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2025062701-g1-s16-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2025070202-g3-s03-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2025070403-g3-s01-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2025070501-g3-s10-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2025070502-g4-s11-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2025071001-g2-s13-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2025071102-g3-s06-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2025071202-g1-s11-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2025072001-g3-s01-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2025072002-g1-s07-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2025080203-g2-s02-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2025081401-g1-s05-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2025081401-g2-s18-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2025100202-g5-s10-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2025100203-g5-s05-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2025100603-g4-s02-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2025101102-g3-s11-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2025101201-g1-s00-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2025101201-g2-s05-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2025102901-g3-s07-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2025110201-g3-s16-red-pick",
+        "n_outside_interval": 1,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2025121902-g1-s12-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2025122101-g1-s13-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2025122102-g2-s01-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2025122601-g4-s11-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2025122602-g1-s19-red-pick",
+        "n_outside_interval": 1,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026021001-g2-s09-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026022401-g1-s14-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026022703-g3-s03-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026030802-g1-s07-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026032601-g6-s08-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026040301-g2-s13-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026042603-g1-s15-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026051501-g5-s04-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026071501-g2-s04-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026071702-g1-s16-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026072103-g2-s01-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026072702-g3-s17-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026082001-g4-s15-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090101-g1-s05-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090101-g2-s03-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090101-g2-s06-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090101-g2-s07-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090101-g2-s09-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090101-g3-s01-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090101-g3-s04-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090101-g3-s05-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090101-g3-s12-red-ban",
+        "n_outside_interval": 1,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090101-g3-s13-blue-ban",
+        "n_outside_interval": 1,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090101-g3-s15-blue-ban",
+        "n_outside_interval": 1,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090101-g3-s19-red-pick",
+        "n_outside_interval": 1,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090101-g4-s00-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090101-g4-s08-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090101-g5-s01-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090101-g5-s04-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090101-g5-s10-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090101-g5-s18-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090201-g1-s00-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090201-g1-s03-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090201-g1-s04-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090201-g1-s09-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090201-g1-s12-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090201-g1-s17-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090201-g2-s06-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090201-g2-s10-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090201-g2-s11-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090201-g3-s04-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090201-g3-s08-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090201-g3-s18-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090201-g4-s03-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090201-g4-s11-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090201-g4-s19-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090201-g5-s01-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090201-g5-s02-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090201-g6-s02-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090201-g6-s06-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090201-g6-s11-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090201-g6-s17-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090301-g1-s01-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090301-g1-s03-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090301-g1-s07-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090301-g1-s09-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090301-g1-s10-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090301-g1-s15-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090301-g1-s18-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090301-g2-s04-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090301-g2-s10-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090301-g2-s14-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090301-g3-s00-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090301-g3-s03-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090301-g3-s10-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090301-g3-s13-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090301-g3-s16-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090301-g4-s01-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090301-g4-s08-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090301-g4-s13-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090301-g4-s17-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090301-g5-s06-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090301-g5-s09-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090301-g5-s12-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090301-g5-s14-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090301-g6-s00-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090301-g6-s03-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090301-g6-s05-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090301-g6-s06-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090301-g6-s11-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090301-g6-s12-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090301-g6-s16-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090401-g1-s03-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090401-g1-s10-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090401-g1-s13-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090401-g2-s02-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090401-g2-s10-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090401-g2-s11-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090401-g3-s13-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090401-g3-s14-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090401-g4-s07-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090401-g4-s15-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090401-g4-s16-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090401-g4-s18-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090401-g5-s01-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090401-g5-s04-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090401-g5-s10-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090401-g5-s13-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090401-g5-s17-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090501-g1-s03-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090501-g1-s13-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090501-g1-s15-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090501-g1-s16-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090501-g1-s17-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090501-g2-s04-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090501-g2-s05-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090501-g2-s08-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090501-g2-s16-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090501-g2-s17-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090501-g3-s01-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090501-g3-s02-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090501-g3-s04-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090501-g3-s06-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090501-g3-s10-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090501-g3-s14-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090501-g3-s15-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090501-g3-s19-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090501-g4-s01-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090501-g4-s04-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090501-g4-s07-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090501-g4-s09-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090501-g4-s13-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090501-g4-s14-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090501-g5-s01-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090501-g5-s13-blue-ban",
+        "n_outside_interval": 1,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090501-g5-s16-red-pick",
+        "n_outside_interval": 1,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090501-g5-s17-blue-pick",
+        "n_outside_interval": 1,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090601-g1-s04-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090601-g1-s09-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090601-g2-s03-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090601-g2-s07-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090601-g2-s11-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090601-g2-s12-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090601-g2-s17-blue-pick",
+        "n_outside_interval": 1,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090601-g3-s01-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090601-g3-s06-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090601-g3-s10-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090601-g3-s16-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090601-g4-s00-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090601-g4-s11-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090601-g4-s16-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090601-g5-s02-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090601-g5-s08-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090601-g5-s11-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090601-g5-s17-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090601-g6-s02-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090601-g6-s06-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090601-g6-s09-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090601-g6-s13-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026090601-g6-s19-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026091201-g1-s01-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026091201-g1-s07-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026091201-g1-s18-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026091201-g1-s19-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026091201-g2-s12-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026091201-g3-s08-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026091201-g3-s09-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026091201-g4-s00-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026091201-g4-s02-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026091201-g4-s11-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026091201-g4-s12-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026091201-g4-s13-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026091201-g5-s06-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026091201-g5-s07-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026091201-g5-s11-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026091201-g5-s12-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026091201-g5-s13-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026091201-g5-s14-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026091201-g5-s19-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026091201-g6-s00-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026091201-g6-s04-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026091201-g6-s10-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026091201-g6-s14-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100201-g2-s03-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100202-g3-s01-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100202-g3-s14-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100203-g1-s01-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100203-g1-s19-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100203-g4-s11-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100301-g1-s02-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100301-g1-s16-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100301-g3-s04-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100301-g3-s18-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100301-g4-s10-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100302-g1-s00-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100302-g1-s12-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100302-g1-s16-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100302-g2-s13-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100302-g5-s13-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100303-g2-s04-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100303-g2-s16-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100303-g2-s17-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100303-g4-s12-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100303-g4-s15-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100401-g1-s13-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100401-g2-s17-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100401-g3-s05-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100402-g2-s17-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100402-g4-s08-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100402-g5-s01-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100402-g5-s14-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100403-g1-s08-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100501-g1-s04-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100501-g2-s00-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100501-g2-s10-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100501-g4-s09-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100501-g4-s15-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100502-g1-s00-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100503-g1-s19-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100503-g3-s00-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100503-g3-s07-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100503-g4-s06-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100503-g4-s13-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100601-g2-s07-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100601-g3-s15-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100602-g1-s08-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100602-g3-s04-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100603-g1-s02-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100603-g4-s08-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100603-g4-s19-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100701-g2-s01-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100701-g2-s12-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100701-g2-s14-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100701-g3-s08-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100702-g3-s13-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100702-g4-s14-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100703-g2-s16-red-pick",
+        "n_outside_interval": 1,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100703-g4-s01-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100703-g5-s01-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100703-g5-s19-red-pick",
+        "n_outside_interval": 1,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100901-g2-s05-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100901-g2-s06-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100901-g2-s08-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100901-g3-s00-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100901-g3-s03-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100901-g3-s08-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100901-g3-s11-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100901-g3-s12-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100901-g3-s13-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100902-g1-s07-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100902-g1-s10-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100902-g1-s13-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100902-g2-s07-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100902-g3-s09-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100902-g3-s12-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026100902-g3-s17-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101001-g3-s01-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101001-g3-s10-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101001-g5-s00-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101002-g1-s05-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101002-g1-s18-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101002-g2-s06-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101002-g5-s08-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101101-g1-s07-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101101-g2-s00-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101101-g4-s07-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101101-g4-s11-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101101-g4-s17-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101101-g5-s10-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101101-g5-s17-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101102-g1-s06-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101102-g1-s09-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101102-g1-s11-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101102-g2-s18-blue-pick",
+        "n_outside_interval": 1,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101201-g2-s15-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101202-g1-s08-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101202-g2-s10-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101202-g2-s18-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101202-g3-s17-blue-pick",
+        "n_outside_interval": 1,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101202-g4-s02-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101202-g4-s15-blue-ban",
+        "n_outside_interval": 1,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101401-g2-s15-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101401-g3-s16-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101401-g3-s19-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101402-g1-s01-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101402-g2-s00-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101402-g2-s01-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101402-g2-s05-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101402-g2-s15-blue-ban",
+        "n_outside_interval": 1,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101402-g3-s07-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101402-g3-s09-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101402-g4-s09-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101501-g1-s19-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101501-g2-s03-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101501-g3-s11-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101501-g4-s19-red-pick",
+        "n_outside_interval": 1,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101502-g2-s18-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101502-g3-s04-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101502-g4-s00-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101502-g4-s12-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101502-g5-s04-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101502-g5-s11-blue-ban",
+        "n_outside_interval": 1,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101601-g2-s13-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101601-g2-s19-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101601-g3-s00-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101601-g3-s03-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101602-g1-s00-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101602-g2-s13-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101602-g2-s18-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101602-g3-s14-red-ban",
+        "n_outside_interval": 1,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101701-g1-s05-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101701-g1-s06-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101701-g2-s00-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101701-g2-s03-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101701-g2-s06-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101701-g2-s10-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101701-g3-s10-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101702-g1-s12-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101702-g3-s04-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101702-g3-s08-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101702-g3-s18-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101801-g1-s01-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101801-g1-s02-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101801-g2-s01-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101801-g2-s06-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101802-g1-s11-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101802-g2-s04-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101802-g2-s16-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101802-g2-s19-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026101802-g4-s07-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026102001-g2-s04-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026102001-g2-s05-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026102001-g3-s12-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026102001-g4-s13-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026102101-g3-s01-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026102101-g3-s08-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026102101-g5-s15-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026102101-g6-s12-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026102101-g6-s19-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026102701-g3-s04-blue-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026102701-g4-s05-red-pick",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026102701-g5-s00-blue-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      },
+      {
+        "decision_id": "2026102701-g5-s12-red-ban",
+        "n_outside_interval": 0,
+        "n_short_interval": 0
+      }
+    ],
+    "interval_note": "intervals are heuristic: announcement date + buffer_days approximates server activation; heroes with no change history are counted as outside; patch_id is None outside the patch calendar"
+  },
+  "n_games_dropped": 0,
+  "caveat": "Validity audit declares meta_rate_asof_leak=True: heroes.parquet pick/ban rates span the whole corpus. Any positive result is at most supports_improvement, never a verified win.",
+  "candidate_policy": "full_legal_pool",
+  "seed": 42,
+  "primary_metric": "top3",
+  "baseline": "A01_frequency",
+  "max_train_tasks": 4000,
+  "hyperparams": {
+    "alpha": 1.0,
+    "markov_weight": 0.25
+  },
+  "synthetic": false,
+  "sample": 160,
+  "n_boot": 500,
+  "research_lab_version": "kplbp-research-lab/0.1.0",
+  "created_at": "2026-11-21T04:45:34.655248+00:00",
+  "status": "ok",
+  "verdict": "supports_improvement",
+  "failure_reason": "",
+  "warnings": [
+    "validity='rework_hero_soft_b' requires per-decision adjustments; the rework-aware runner must materialise them from the variant sidecars and pass them to fit",
+    "audit_leakage deferred: no tasks supplied to preflight",
+    "meta_rate_asof_leak: heroes.parquet pick/ban rates span the whole corpus; experiments using them as as-of features need a lagged table (TODO: V2) or must be labelled leaked (documented V1 limitation)",
+    "validity=rework_hero_soft_b: stale_game_rate=0.751, n_games_dropped=0",
+    "[train] 2020100101 g1: incomplete ban list",
+    "[train] 2020110601 g3: incomplete ban list",
+    "[train] 20210020104302 g1: incomplete ban list",
+    "[train] 2021073003 g3: incomplete ban list",
+    "[train] 2021080703 g1: incomplete ban list",
+    "[train] 2021081201 g1: incomplete ban list",
+    "[train] 2021092301 g1: incomplete ban list",
+    "[train] 2021100101 g2: incomplete ban list",
+    "[train] 2021102801 g2: incomplete ban list",
+    "[train] 2021110701 g1: incomplete ban list",
+    "[train] 2021110702 g1: incomplete ban list",
+    "[train] 2021112101 g3: incomplete ban list",
+    "[train] 2022020901 g1: incomplete ban list",
+    "[train] 2022021202 g2: incomplete ban list",
+    "[train] 2022022402 g1: incomplete ban list",
+    "[train] 2022022701 g3: incomplete ban list",
+    "[train] 2022030302 g1: incomplete ban list",
+    "[train] 2022041702 g1: incomplete ban list",
+    "[train] 2023031001 g3: incomplete ban list",
+    "[train] 2023042101 g1: incomplete ban list",
+    "[train] 2023050701 g4: incomplete ban list",
+    "[train] 2023072701 g2: incomplete ban list",
+    "[train] 2023073001 g2: incomplete ban list",
+    "[train] 2023101602 g1: incomplete ban list",
+    "[train] 2024081103 g2: incomplete ban list",
+    "[train] 2024082201 g3: incomplete ban list",
+    "[train] 2025040603 g2: incomplete ban list",
+    "[train] 2025071902 g2: incomplete ban list",
+    "[train] 2025101201 g4: incomplete ban list",
+    "[train] 2026042503 g3: incomplete ban list",
+    "[train] 2026042601 g4: incomplete ban list",
+    "[train] 2026062701 g4: incomplete ban list",
+    "[train] 2026071003 g4: incomplete ban list",
+    "[train] 2026073001 g5: incomplete ban list",
+    "[train] 2026081401 g5: incomplete ban list",
+    "[train] blind_game7=True but the offline corpus has no usable 3-3 game-7 records (only 2 game_no=7 rows, none blind); use --synthetic --blind-game7 to exercise the BlindPickState path.",
+    "[train] sampled 160/178530 decisions with seed=42",
+    "[val] blind_game7=True but the offline corpus has no usable 3-3 game-7 records (only 2 game_no=7 rows, none blind); use --synthetic --blind-game7 to exercise the BlindPickState path.",
+    "[val] sampled 160/780 decisions with seed=42",
+    "[test] blind_game7=True but the offline corpus has no usable 3-3 game-7 records (only 2 game_no=7 rows, none blind); use --synthetic --blind-game7 to exercise the BlindPickState path.",
+    "[test] sampled 160/3300 decisions with seed=42",
+    "[train] per-decision adjustments materialised: validity=rework_hero_soft_b: adjustment=both materialised from base sidecars via stamped battle_id; the rework-aware runner passes it to fit() explicitly ({'n_tasks': 160, 'n_game_groups': 160, 'n_unique_key': 160, 'n_disambiguated_by_hero_overlap': 0, 'adjustment': 'both', 'family': 'base', 'n_masked_decisions': 159, 'n_mask_slots': 2625, 'weight_min': 0.7941176470588236, 'weight_max': 1.0, 'weight_mean': 0.9283088235294119}); the caller must pass these to fit()",
+    "[val] per-decision adjustments materialised: validity=rework_hero_soft_b: adjustment=both materialised from base sidecars via stamped battle_id; the rework-aware runner passes it to fit() explicitly ({'n_tasks': 160, 'n_game_groups': 39, 'n_unique_key': 39, 'n_disambiguated_by_hero_overlap': 0, 'adjustment': 'both', 'family': 'base', 'n_masked_decisions': 159, 'n_mask_slots': 3130, 'weight_min': 1.0, 'weight_max': 1.0, 'weight_mean': 1.0}); the caller must pass these to fit()",
+    "[test] per-decision adjustments materialised: validity=rework_hero_soft_b: adjustment=both materialised from base sidecars via stamped battle_id; the rework-aware runner passes it to fit() explicitly ({'n_tasks': 160, 'n_game_groups': 98, 'n_unique_key': 98, 'n_disambiguated_by_hero_overlap': 0, 'adjustment': 'both', 'family': 'base', 'n_masked_decisions': 157, 'n_mask_slots': 2561, 'weight_min': 1.0, 'weight_max': 1.0, 'weight_mean': 1.0}); the caller must pass these to fit()",
+    "validity=rework_hero_soft_b: adjustment=both materialised from base sidecars via stamped battle_id; the rework-aware runner passes it to fit() explicitly",
+    "meta_rate_asof_leak declared; positive claims carry a caveat"
+  ],
+  "n_train": 160,
+  "n_val": 160,
+  "n_test": 160,
+  "evaluation_corpus": "tier_b / archived A01 test decisions",
+  "task_adjustment_audit": {
+    "n_tasks": 160,
+    "n_game_groups": 160,
+    "n_unique_key": 160,
+    "n_disambiguated_by_hero_overlap": 0,
+    "adjustment": "both",
+    "family": "base",
+    "n_masked_decisions": 159,
+    "n_mask_slots": 2625,
+    "weight_min": 0.7941176470588236,
+    "weight_max": 1.0,
+    "weight_mean": 0.9283088235294119
+  },
+  "fit_adjustment_audit": {
+    "n_train": 160,
+    "n_masked_labels": 11,
+    "n_masked_previous_actions": 120,
+    "n_nonpositive_weights": 0,
+    "total_label_weight": 138.76470588235279,
+    "used_hero_masks": true,
+    "used_sample_weights": true
+  },
+  "evaluation": {
+    "n": 160,
+    "top1": 0.10625,
+    "top3": 0.19375,
+    "top5": 0.275,
+    "nll": 4.954730793658071,
+    "brier": 1.113384297899479,
+    "ece": 0.26205684926406064,
+    "latency_ms_mean": 0.22923061478650197,
+    "candidate_coverage": 1.0,
+    "candidate_policy": "full_legal_pool",
+    "per_phase": {
+      "ban": {
+        "n": 82.0,
+        "top1": 0.10975609756097561,
+        "top3": 0.23170731707317074,
+        "top5": 0.2926829268292683,
+        "nll": 4.988477096196912,
+        "brier": 1.093029473784756,
+        "ece": 0.22741801944613235,
+        "entropy": 2.4448139350484244,
+        "illegal_mask_violations": 0.0,
+        "latency_ms_mean": 0.2399963304037001,
+        "latency_ms_p95": 0.35914519103243964
+      },
+      "pick": {
+        "n": 78.0,
+        "top1": 0.10256410256410256,
+        "top3": 0.15384615384615385,
+        "top5": 0.2564102564102564,
+        "nll": 4.919253911501853,
+        "brier": 1.1347829591482905,
+        "ece": 0.29847202932906225,
+        "entropy": 3.042165340694679,
+        "illegal_mask_violations": 0.0,
+        "latency_ms_mean": 0.2179128111889347,
+        "latency_ms_p95": 0.2769151120446622
+      }
+    },
+    "per_league": {
+      "20260004": {
+        "n": 160.0,
+        "top1": 0.10625,
+        "top3": 0.19375,
+        "top5": 0.275,
+        "nll": 4.954730793658071,
+        "brier": 1.113384297899479,
+        "ece": 0.26205684926406064,
+        "entropy": 2.736022745300973,
+        "illegal_mask_violations": 0.0,
+        "latency_ms_mean": 0.22923061478650197,
+        "latency_ms_p95": 0.3046149970032274
+      }
+    },
+    "top3_cluster_ci": {
+      "delta": 0.16145706145706146,
+      "ci": [
+        0.06269637769637772,
+        0.27176282051282047
+      ],
+      "ci_level": 0.95,
+      "n_clusters": 39,
+      "ci_excludes_zero": true,
+      "bootstrap": true,
+      "n_boot": 500,
+      "seed": 42,
+      "comparison": "policy_top3_vs_uniform_legal_top3",
+      "cluster_kind": "series"
+    },
+    "top3_wilson_ci": {
+      "p": 0.19375,
+      "low": 0.1399860458395876,
+      "high": 0.26187526410855744,
+      "n": 160
+    },
+    "n_series": 39,
+    "n_leagues": 1,
+    "illegal_mask_violations": 0.0,
+    "legal_mass_error": 8.465450562766818e-17,
+    "warnings": []
+  },
+  "comparison": {
+    "delta": 0.12327024827024828,
+    "ci": [
+      0.0276902726902727,
+      0.22620650183150184
+    ],
+    "ci_level": 0.95,
+    "n_clusters": 39,
+    "ci_excludes_zero": true,
+    "bootstrap": true,
+    "n_boot": 500,
+    "seed": 42,
+    "sign_test": {
+      "positive": 15,
+      "negative": 4,
+      "ties": 20,
+      "p": 0.0192108154296875,
+      "alternative": "two-sided"
+    },
+    "metric": "top3",
+    "n": 160,
+    "cluster_kind": "series",
+    "candidate_policy_a": "full_legal_pool",
+    "candidate_policy_b": "full_legal_pool",
+    "coverage_a": 1.0,
+    "coverage_b": 1.0,
+    "warnings": []
+  },
+  "calibration": {
+    "n": 160,
+    "ece": 0.26205684926406064,
+    "top_class_ece": 0.26205684926406064,
+    "mean_confidence": 0.31012247941137544,
+    "mean_accuracy": 0.10625,
+    "n_bins": 10,
+    "bins": [
+      {
+        "bin": 0,
+        "lower": 0.0,
+        "upper": 0.1,
+        "count": 32,
+        "mean_confidence": 0.04296837355215003,
+        "empirical_accuracy": 0.1875,
+        "gap": 0.14453162644784998
+      },
+      {
+        "bin": 1,
+        "lower": 0.1,
+        "upper": 0.2,
+        "count": 7,
+        "mean_confidence": 0.16613489550149377,
+        "empirical_accuracy": 0.0,
+        "gap": 0.16613489550149377
+      },
+      {
+        "bin": 2,
+        "lower": 0.2,
+        "upper": 0.30000000000000004,
+        "count": 40,
+        "mean_confidence": 0.2596987684913001,
+        "empirical_accuracy": 0.075,
+        "gap": 0.18469876849130007
+      },
+      {
+        "bin": 3,
+        "lower": 0.30000000000000004,
+        "upper": 0.4,
+        "count": 47,
+        "mean_confidence": 0.3650426682004877,
+        "empirical_accuracy": 0.10638297872340426,
+        "gap": 0.25865968947708345
+      },
+      {
+        "bin": 4,
+        "lower": 0.4,
+        "upper": 0.5,
+        "count": 3,
+        "mean_confidence": 0.4878363080424153,
+        "empirical_accuracy": 0.0,
+        "gap": 0.4878363080424153
+      },
+      {
+        "bin": 5,
+        "lower": 0.5,
+        "upper": 0.6000000000000001,
+        "count": 27,
+        "mean_confidence": 0.5683955880045358,
+        "empirical_accuracy": 0.037037037037037035,
+        "gap": 0.5313585509674987
+      },
+      {
+        "bin": 6,
+        "lower": 0.6000000000000001,
+        "upper": 0.7000000000000001,
+        "count": 3,
+        "mean_confidence": 0.6567541527054622,
+        "empirical_accuracy": 0.6666666666666666,
+        "gap": 0.009912513961204406
+      },
+      {
+        "bin": 7,
+        "lower": 0.7000000000000001,
+        "upper": 0.8,
+        "count": 1,
+        "mean_confidence": 0.7562560801997964,
+        "empirical_accuracy": 0.0,
+        "gap": 0.7562560801997964
+      },
+      {
+        "bin": 8,
+        "lower": 0.8,
+        "upper": 0.9,
+        "count": 0,
+        "mean_confidence": null,
+        "empirical_accuracy": null,
+        "gap": null
+      },
+      {
+        "bin": 9,
+        "lower": 0.9,
+        "upper": 1.0,
+        "count": 0,
+        "mean_confidence": null,
+        "empirical_accuracy": null,
+        "gap": null
+      }
+    ],
+    "warnings": []
+  },
+  "leakage_audit": {
+    "n": 480,
+    "snapshot_lag_violations": 0,
+    "illegal_expert_violations": 0,
+    "expert_label_coverage": 1.0,
+    "duplicate_decision_ids": 0,
+    "split_date_overlaps": 0,
+    "verdict": "pass",
+    "stale_hero_rate": {
+      "train": 0.7673262198280327,
+      "val": 0.0,
+      "test": 0.0,
+      "forward": NaN
+    },
+    "stale_hero_rate_basis": "validity_audit_games",
+    "meta_rate_asof_leak": true,
+    "snapshot_lag_violation_ids": [],
+    "illegal_expert_ids": [],
+    "duplicate_id_values": [],
+    "out_of_window_ids": [],
+    "split_ranges": {
+      "test": [
+        "2026-10-02",
+        "2026-10-27"
+      ],
+      "train": [
+        "2020-03-28",
+        "2026-08-20"
+      ],
+      "val": [
+        "2026-09-01",
+        "2026-09-12"
+      ]
+    },
+    "overlapping_split_pairs": [],
+    "validate_problems": [],
+    "warnings": [
+      "meta_rate_asof_leak: heroes.parquet pick/ban rates span the whole corpus; experiments using them as as-of features need a lagged table (TODO: V2) or must be labelled leaked (documented V1 limitation)"
+    ]
+  },
+  "data_cutoff": "2026-10-27",
+  "n": 160,
+  "top1": 0.10625,
+  "top3": 0.19375,
+  "top5": 0.275,
+  "nll": 4.954730793658071,
+  "brier": 1.113384297899479,
+  "ece": 0.26205684926406064,
+  "latency_ms_mean": 0.22923061478650197,
+  "candidate_coverage": 1.0,
+  "per_phase": {
+    "ban": {
+      "n": 82.0,
+      "top1": 0.10975609756097561,
+      "top3": 0.23170731707317074,
+      "top5": 0.2926829268292683,
+      "nll": 4.988477096196912,
+      "brier": 1.093029473784756,
+      "ece": 0.22741801944613235,
+      "entropy": 2.4448139350484244,
+      "illegal_mask_violations": 0.0,
+      "latency_ms_mean": 0.2399963304037001,
+      "latency_ms_p95": 0.35914519103243964
+    },
+    "pick": {
+      "n": 78.0,
+      "top1": 0.10256410256410256,
+      "top3": 0.15384615384615385,
+      "top5": 0.2564102564102564,
+      "nll": 4.919253911501853,
+      "brier": 1.1347829591482905,
+      "ece": 0.29847202932906225,
+      "entropy": 3.042165340694679,
+      "illegal_mask_violations": 0.0,
+      "latency_ms_mean": 0.2179128111889347,
+      "latency_ms_p95": 0.2769151120446622
+    }
+  },
+  "per_league": {
+    "20260004": {
+      "n": 160.0,
+      "top1": 0.10625,
+      "top3": 0.19375,
+      "top5": 0.275,
+      "nll": 4.954730793658071,
+      "brier": 1.113384297899479,
+      "ece": 0.26205684926406064,
+      "entropy": 2.736022745300973,
+      "illegal_mask_violations": 0.0,
+      "latency_ms_mean": 0.22923061478650197,
+      "latency_ms_p95": 0.3046149970032274
+    }
+  },
+  "top3_cluster_ci": {
+    "delta": 0.16145706145706146,
+    "ci": [
+      0.06269637769637772,
+      0.27176282051282047
+    ],
+    "ci_level": 0.95,
+    "n_clusters": 39,
+    "ci_excludes_zero": true,
+    "bootstrap": true,
+    "n_boot": 500,
+    "seed": 42,
+    "comparison": "policy_top3_vs_uniform_legal_top3",
+    "cluster_kind": "series"
+  },
+  "top3_wilson_ci": {
+    "p": 0.19375,
+    "low": 0.1399860458395876,
+    "high": 0.26187526410855744,
+    "n": 160
+  },
+  "n_series": 39,
+  "n_leagues": 1,
+  "illegal_mask_violations": 0.0,
+  "legal_mass_error": 8.465450562766818e-17,
+  "baseline_source": "archived A01 predictions (D:\\Projects\\KPLBPagentRL\\reports\\research_lab\\BP-A-REC-001\\predictions.parquet)",
+  "finished_at": "2026-11-21T04:46:46.387316+00:00",
+  "runtime_seconds": 71.8264
+}

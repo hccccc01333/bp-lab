@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 620" width="1200" height="620" role="img" aria-label="Bilingual research timeline from rule engineering to value credibility gate">
+  <defs>
+    <style>
+      .h  { font-family: -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif; font-size: 36px; font-weight: 700; fill: #0f172a; }
+      .sub{ font-family: -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif; font-size: 20px; fill: #64748b; }
+      .ph { font-family: -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif; font-size: 20px; font-weight: 700; fill: #ffffff; }
+      .tt { font-family: -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif; font-size: 21px; font-weight: 700; fill: #0f172a; }
+      .tx { font-family: -apple-system,BlinkMacSystemFont,"Segoe UI","Microsoft YaHei",sans-serif; font-size: 18px; fill: #334155; }
+      .arw{ fill: none; stroke: #94a3b8; stroke-width: 3; marker-end: url(#a); }
+    </style>
+    <marker id="a" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto-start-reverse"><path d="M0 0 L10 5 L0 10 z" fill="#94a3b8"/></marker>
+  </defs>
+
+  <rect width="1200" height="620" rx="18" fill="#f8fafc"/>
+  <text x="40" y="54" class="h">研究路线 · Research Timeline</text>
+  <text x="40" y="86" class="sub">从“能不能学”到“该不该信” · From learnability to credibility</text>
+  <line x1="40" y1="104" x2="1160" y2="104" stroke="#e2e8f0" stroke-width="2"/>
+
+  <!-- row 1 -->
+  <g>
+    <rect x="40" y="124" width="356" height="180" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="40" y="124" width="356" height="44" rx="12" fill="#334155"/>
+    <text x="56" y="154" class="ph">I · 规则 + RL　v1–v3</text>
+    <text x="56" y="200" class="tt">价值可学，胜率不可学</text>
+    <text x="56" y="232" class="tx">PPO 学到覆盖与分路，但 off-meta</text>
+    <text x="56" y="264" class="tx">Top-3(H2) 23.64% after BC</text>
+  </g>
+  <g>
+    <rect x="422" y="124" width="356" height="180" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="422" y="124" width="356" height="44" rx="12" fill="#2563eb"/>
+    <text x="438" y="154" class="ph">II · 序列 BC　v4–v15</text>
+    <text x="438" y="200" class="tt">把教练动作拉回可选集合</text>
+    <text x="438" y="232" class="tx">v9 hard-negative · v12 lineup</text>
+    <text x="438" y="264" class="tx">Oct Top-3 42.12% → 43.18%</text>
+  </g>
+  <g>
+    <rect x="804" y="124" width="356" height="180" rx="12" fill="#ffffff" stroke="#6ee7b7"/>
+    <rect x="804" y="124" width="356" height="44" rx="12" fill="#059669"/>
+    <text x="820" y="154" class="ph">III · 选择器　v20–v29</text>
+    <text x="820" y="200" class="tt">listwise → 分阶段 → 宽池</text>
+    <text x="820" y="232" class="tx">v29 8-seed · attention ban</text>
+    <text x="820" y="264" class="tx">★ 部署版本 / Deployed</text>
+  </g>
+
+  <!-- row 2 -->
+  <g>
+    <rect x="40" y="350" width="356" height="180" rx="12" fill="#ffffff" stroke="#cbd5e1"/>
+    <rect x="40" y="350" width="356" height="44" rx="12" fill="#64748b"/>
+    <text x="56" y="380" class="ph">IV · 特征审计　v30–v32</text>
+    <text x="56" y="426" class="tt">小样本 +3.6pp 被证伪</text>
+    <text x="56" y="458" class="tx">能力 / 相位 / 关系全不过闸门</text>
+    <text x="56" y="490" class="tx">v31raw 回退到 v29 / v29np</text>
+  </g>
+  <g>
+    <rect x="422" y="350" width="356" height="180" rx="12" fill="#ffffff" stroke="#fca5a5"/>
+    <rect x="422" y="350" width="356" height="44" rx="12" fill="#dc2626"/>
+    <text x="438" y="380" class="ph">V · 价值与搜索　A–C</text>
+    <text x="438" y="426" class="tt">“应然”轨道全部负结果</text>
+    <text x="438" y="458" class="tx">价值 r≈0 · 搜索 −1.7pp</text>
+    <text x="438" y="490" class="tx">OPE 不可行 · 优化器诅咒</text>
+  </g>
+  <g>
+    <rect x="804" y="350" width="356" height="180" rx="12" fill="#ffffff" stroke="#fcd34d"/>
+    <rect x="804" y="350" width="356" height="44" rx="12" fill="#d97706"/>
+    <text x="820" y="380" class="ph">VI · 进行中　dev1–4 / v41</text>
+    <text x="820" y="426" class="tt">先量化尺子，再谈新模型</text>
+    <text x="820" y="458" class="tx">资源线索 · 信息上限复核</text>
+    <text x="820" y="490" class="tx">偏离 meta 无收益 · MDE≈0.03</text>
+  </g>
+
+  <path class="arw" d="M396 214 H418"/>
+  <path class="arw" d="M778 214 H800"/>
+  <path class="arw" d="M982 306 V346"/>
+  <path class="arw" d="M396 440 H418"/>
+  <path class="arw" d="M778 440 H800"/>
+
+  <text x="40" y="576" class="sub">当前结论：模仿轨道已部署；价值与搜索未通过可信度闸门　·　Imitation deployed; value &amp; search gated out</text>
+</svg>

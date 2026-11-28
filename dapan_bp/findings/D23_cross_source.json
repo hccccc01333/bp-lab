@@ -1,0 +1,161 @@
+{
+  "status": "D23_exploratory",
+  "boundary": [
+    "player_bp_peak and tyzy_public_games are independent captures but still peak games",
+    "tyzy data has no bans and no explicit pick order; row order used",
+    "camp_hero_rank_app is a 2026-11-07 snapshot with n_obs=1; descriptive only",
+    "no non-peak game-level data exists in repo; cross-segment transfer cannot be validated on outcomes"
+  ],
+  "A_true_order": {
+    "games": 3061,
+    "file_rows_already_sorted_by_global_order": 0.9752,
+    "pick_global_order_patterns": [
+      {
+        "orders": [
+          6,
+          9,
+          10,
+          17,
+          18
+        ],
+        "games": 2985
+      },
+      {
+        "orders": [
+          7,
+          8,
+          11,
+          16,
+          19
+        ],
+        "games": 2985
+      },
+      {
+        "orders": [
+          6,
+          6,
+          9,
+          9,
+          10,
+          10,
+          17,
+          17,
+          18,
+          18
+        ],
+        "games": 74
+      },
+      {
+        "orders": [
+          7,
+          7,
+          8,
+          8,
+          11,
+          11,
+          16,
+          16,
+          19,
+          19
+        ],
+        "games": 74
+      },
+      {
+        "orders": [
+          6,
+          6,
+          6,
+          9,
+          9,
+          9,
+          10,
+          10,
+          10,
+          17,
+          17,
+          17,
+          18,
+          18,
+          18
+        ],
+        "games": 2
+      }
+    ]
+  },
+  "A_independent_forward": {
+    "train_games": 1163,
+    "test_games": 1614,
+    "top3_by_strategy": {
+      "heat": 0.1699,
+      "stage_v3": 0.2233,
+      "role_fill": 0.225,
+      "pair_all": 0.1418
+    },
+    "top3_by_position": {
+      "heat": {
+        "pick_1": 0.4252,
+        "pick_2": 0.1944,
+        "pick_3": 0.149,
+        "pick_4": 0.0434,
+        "pick_5": 0.0377
+      },
+      "stage_v3": {
+        "pick_1": 0.4252,
+        "pick_2": 0.1944,
+        "pick_3": 0.2048,
+        "pick_4": 0.1119,
+        "pick_5": 0.1801
+      }
+    }
+  },
+  "B_independent_source": {
+    "games": 589,
+    "decisions": 1136,
+    "next_top3": {
+      "heat": 0.0,
+      "pair_all": 0.1505,
+      "role_fill": 0.0132,
+      "hybrid": 0.0651
+    },
+    "set_recall5": {
+      "heat": 0.0,
+      "pair_all": 0.0731,
+      "role_fill": 0.0361,
+      "hybrid": 0.059
+    },
+    "set_recall10": {
+      "heat": 0.1092,
+      "pair_all": 0.206,
+      "role_fill": 0.1602,
+      "hybrid": 0.1778
+    },
+    "heat_top3_by_array_position": {
+      "pos_1": 0.0,
+      "pos_2": 0.0,
+      "pos_3": 0.0,
+      "pos_4": 0.0,
+      "pos_5": 0.1717
+    },
+    "note": "no bans, no explicit order; pair counts from this same 589-game set (post-hoc, not independent); array order appears NOT to be pick order (see position diagnostic)"
+  },
+  "C_segment_consensus": {
+    "all": {
+      "top10_pick_jaccard_vs_peak": 0.0526,
+      "top10_ban_jaccard_vs_peak": 0.4286,
+      "tier_agreement_vs_peak": 0.5484,
+      "n_common_heroes": 124
+    },
+    "match": {
+      "top10_pick_jaccard_vs_peak": 0.1111,
+      "top10_ban_jaccard_vs_peak": 0.1765,
+      "tier_agreement_vs_peak": 0.4268,
+      "n_common_heroes": 82
+    },
+    "top": {
+      "top10_pick_jaccard_vs_peak": 0.1765,
+      "top10_ban_jaccard_vs_peak": 0.6667,
+      "tier_agreement_vs_peak": 0.5645,
+      "n_common_heroes": 124
+    }
+  }
+}

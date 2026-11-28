@@ -1,0 +1,191 @@
+{
+  "experiment_id": "BP-A-REC-005",
+  "experiment_key": "A05",
+  "metric": "top3",
+  "seeds": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49
+  ],
+  "seeds_planned": [
+    42,
+    43,
+    44,
+    45,
+    46,
+    47,
+    48,
+    49
+  ],
+  "n_seeds": 8,
+  "protocol": {
+    "rolling_origin": "NOV_BLIND",
+    "eval_games_path": "data\\processed\\games_with_nov.parquet",
+    "max_train_tasks": 50000,
+    "synthetic": false,
+    "sample": null,
+    "n_boot": 500,
+    "split_windows": {
+      "train": [
+        null,
+        "2026-10-20"
+      ],
+      "val": [
+        "2026-10-20",
+        "2026-11-01"
+      ],
+      "test": [
+        "2026-11-01",
+        "2026-12-01"
+      ],
+      "forward": [
+        "2026-11-01",
+        null
+      ]
+    }
+  },
+  "values": {
+    "top3": {
+      "n": 8,
+      "mean": 0.4666193181818182,
+      "sd": 0.003093480357168761,
+      "min": 0.4602272727272727,
+      "max": 0.47045454545454546
+    }
+  },
+  "paired_vs_a01": {
+    "delta": {
+      "n": 8,
+      "mean": -0.3983072916666667,
+      "sd": 0.0030337623568266413,
+      "min": -0.4046875,
+      "max": -0.39583333333333337
+    },
+    "ci_low_mean": -0.43682779947916667,
+    "ci_high_mean": -0.3607356770833333,
+    "n_seeds_with_ci": 8,
+    "note": "CI bounds are per-seed clustered bootstraps; the mean of bounds is descriptive, not a combined 95% interval."
+  },
+  "per_seed": [
+    {
+      "seed": 42,
+      "status": "ok",
+      "verdict": "no_gain",
+      "top3": 0.47045454545454546,
+      "n_clusters": 8,
+      "delta_vs_a01": -0.3963541666666667,
+      "ci_vs_a01": [
+        -0.42604166666666665,
+        -0.3617057291666667
+      ],
+      "ci_excludes_zero": true,
+      "runtime_seconds": 113.6134
+    },
+    {
+      "seed": 43,
+      "status": "ok",
+      "verdict": "no_gain",
+      "top3": 0.4659090909090909,
+      "n_clusters": 8,
+      "delta_vs_a01": -0.396875,
+      "ci_vs_a01": [
+        -0.43725260416666667,
+        -0.3677083333333333
+      ],
+      "ci_excludes_zero": true,
+      "runtime_seconds": 148.4728
+    },
+    {
+      "seed": 44,
+      "status": "ok",
+      "verdict": "no_gain",
+      "top3": 0.4681818181818182,
+      "n_clusters": 8,
+      "delta_vs_a01": -0.39583333333333337,
+      "ci_vs_a01": [
+        -0.43802083333333336,
+        -0.3601432291666667
+      ],
+      "ci_excludes_zero": true,
+      "runtime_seconds": 135.3182
+    },
+    {
+      "seed": 45,
+      "status": "ok",
+      "verdict": "no_gain",
+      "top3": 0.4647727272727273,
+      "n_clusters": 8,
+      "delta_vs_a01": -0.40104166666666663,
+      "ci_vs_a01": [
+        -0.4375,
+        -0.36354166666666665
+      ],
+      "ci_excludes_zero": true,
+      "runtime_seconds": 111.3049
+    },
+    {
+      "seed": 46,
+      "status": "ok",
+      "verdict": "no_gain",
+      "top3": 0.4602272727272727,
+      "n_clusters": 8,
+      "delta_vs_a01": -0.4046875,
+      "ci_vs_a01": [
+        -0.4424609375,
+        -0.363515625
+      ],
+      "ci_excludes_zero": true,
+      "runtime_seconds": 102.7854
+    },
+    {
+      "seed": 47,
+      "status": "ok",
+      "verdict": "no_gain",
+      "top3": 0.4681818181818182,
+      "n_clusters": 8,
+      "delta_vs_a01": -0.396875,
+      "ci_vs_a01": [
+        -0.4357161458333333,
+        -0.3567708333333333
+      ],
+      "ci_excludes_zero": true,
+      "runtime_seconds": 103.8694
+    },
+    {
+      "seed": 48,
+      "status": "ok",
+      "verdict": "no_gain",
+      "top3": 0.4681818181818182,
+      "n_clusters": 8,
+      "delta_vs_a01": -0.3979166666666667,
+      "ci_vs_a01": [
+        -0.4375,
+        -0.35624999999999996
+      ],
+      "ci_excludes_zero": true,
+      "runtime_seconds": 115.5635
+    },
+    {
+      "seed": 49,
+      "status": "ok",
+      "verdict": "no_gain",
+      "top3": 0.46704545454545454,
+      "n_clusters": 8,
+      "delta_vs_a01": -0.396875,
+      "ci_vs_a01": [
+        -0.44013020833333333,
+        -0.35624999999999996
+      ],
+      "ci_excludes_zero": true,
+      "runtime_seconds": 101.1327
+    }
+  ],
+  "verdict_counts": {
+    "no_gain": 8
+  }
+}

@@ -1,0 +1,60 @@
+{
+  "line": "D13",
+  "phase": "phase2",
+  "date": "2026-11-23",
+  "task": "D8 next-hand prediction: third out-of-window validation + information upper bound",
+  "isolation": "Only dapan_bp files written. KPL root never touched. Python .venv_llm. No target_won/winCamp used.",
+  "headline": {
+    "frozen_D8_model_fresh_out_top1": 0.0904,
+    "frozen_D8_model_fresh_out_top1_ci": [0.0856, 0.0953],
+    "frozen_D8_model_fresh_out_top3": 0.1803,
+    "frozen_baseline_fresh_out_top1": 0.0581,
+    "delta_top1_fresh_out": 0.0324,
+    "delta_top1_fresh_out_ci": [0.0275, 0.0371],
+    "expanded_train_model_fresh_out_top1": 0.1026,
+    "expanded_train_model_fresh_out_top3": 0.2102,
+    "peak_inwin_top1_reproduced": 0.1049,
+    "judgement": "10.49% is credible; not explained by architecture selection bias. The 9.04% frozen-model drop on the later window is largely train-size (624 games) + baseline/meta drift; with all 2,978 pre-window peak games the same architecture gives 10.26% out-of-window."
+  },
+  "window": {
+    "frozen_train": "peak 624 games, 2026-10-18..10-31 (D8 strict train)",
+    "inwin_test": "peak 2,354 games, 2026-11-01..11-10 (D8 strict test)",
+    "out_test": "fresh 1,371 games, 2026-11-11..11-19, 13,710 pick hands; disjoint from D8 train and test; reconstructed global_order from 100%-verified fixed template",
+    "new_hero": "hero 646 appears only in fresh (70 pick hands); added with smoothed prior"
+  },
+  "feature_robustness": {
+    "role_gain_top1_pp": {"inwin": 2.19, "outwin": 1.84, "retained_pct": 84},
+    "partner_gain_top1_pp": {"inwin": 1.18, "outwin": 0.90, "retained_pct": 76},
+    "squeeze_gain_top3_pp": {"inwin": 3.70, "outwin": 2.93, "retained_pct": 79},
+    "note": "Pooled pick-hands logit per phase. D8 report quoted +0.57pp partner / +2.28pp squeeze under a different pooling口径; D13 numbers are recomputed from D8_model.json per-phase values and are self-consistent across windows."
+  },
+  "bounded_ladder": {
+    "random": 0.0083,
+    "full_sample_popularity_leak": {"peak": 0.0674, "fresh": 0.0619},
+    "prefix_template_memory": {"peak_loo": 0.0679, "fresh_all_peak_memory": 0.0549},
+    "role_oracle_leak": {"peak": 0.1902, "fresh": 0.1821},
+    "player_pool_oracle_leak": {"peak_pop": 0.5436, "peak_model": 0.5746, "fresh_pop": 0.5348, "fresh_model": 0.5624},
+    "perfect": 1.0,
+    "model_global_top1_in_team_actual_pool": {"peak": 0.1586, "fresh": 0.1364}
+  },
+  "decomposition": {
+    "H_Y_nats": {"peak": 4.5297, "fresh": 4.5764},
+    "coarse_state_fraction_explained": {"peak": 0.1647, "fresh": 0.1835},
+    "coarse_group_median_n": {"peak": 169, "fresh": 97},
+    "coarse_group_median_distinct_next_heroes": {"peak": 52, "fresh": 45},
+    "coarse_group_median_entropy_nats": {"peak": 3.70, "fresh": 3.59},
+    "full_prefix_groups": {"peak": 23110, "fresh": 13552},
+    "full_prefix_plug_in_acc": {"peak": 0.9844, "fresh": 0.9899},
+    "full_prefix_loo_memory_acc": {"peak": 0.0643, "fresh": 0.0565},
+    "player_hash": {"median_distinct_per_game": 1.0, "single_hash_game_share": 0.9489}
+  },
+  "interpretation": [
+    "Same (go, actor, missing-role) state still has ~45-52 distinct next heroes and ~3.6 nats entropy: ~82-84% of next-pick uncertainty is NOT explained by the template state — it is player/team-specific.",
+    "84-86% of the time the model's global top-1 hero is NOT among the acting team's actual 5 picks: most residual error is 'right for the meta, wrong for this player'.",
+    "Role-only oracle ~19%, full player-pool oracle ~54-57%: the missing information is the executor's hero pool, which D5/D7 showed cannot be attributed (94.9% games share one capture hash).",
+    "Exact-prefix modal memorization generalizes at only 5.5-6.5% (near popularity baseline): there is no high 'fixed template' determinism to exploit."
+  ],
+  "files": ["scripts/d13_common.py", "scripts/d13_extvalid.py", "scripts/d13_bounds.py",
+            "scripts/d13_ub_supp.py", "findings/D13_extvalid.json", "findings/D13_bounds.json",
+            "findings/D13_summary.json", "reports/D13_report.md"]
+}

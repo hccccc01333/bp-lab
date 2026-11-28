@@ -1,0 +1,174 @@
+{
+  "meta": {
+    "task": "D9 Audit 1 lane-caliber pollution",
+    "fresh_labeled_games": 2976,
+    "fresh_window": "2026-10-18 -> 2026-11-10",
+    "n_91m_entries_parsed": 390,
+    "n_91m_subjects": 39,
+    "n_unambiguous_heroes": 48,
+    "direction_def": "good: subject wr>0.5 in 91m; reproduced if dapan same-lane wr>0.5 (vice versa for hard)",
+    "ci": "cluster bootstrap by subject hero, 1000 reps, seed 42"
+  },
+  "calibers": {
+    "d3_kpl_role_hybrid": {
+      "label": "d3_kpl_role_hybrid",
+      "n_entries": 191,
+      "n_subjects": 24,
+      "total_dapan_matchups": 1444,
+      "median_n_dapan": 5.0,
+      "reproduced": 80,
+      "rate": 0.4188,
+      "ci95": [
+        0.3532,
+        0.4794
+      ],
+      "p_vs_050": 0.029685,
+      "good_n": 100,
+      "good_rate": 0.36,
+      "hard_n": 91,
+      "hard_rate": 0.4835,
+      "spearman_rho": -0.0827,
+      "expected_if_91m_true": 0.5007
+    },
+    "kpl_role_pure": {
+      "label": "kpl_role_pure",
+      "n_entries": 333,
+      "n_subjects": 39,
+      "total_dapan_matchups": 3567,
+      "median_n_dapan": 6.0,
+      "reproduced": 145,
+      "rate": 0.4354,
+      "ci95": [
+        0.3842,
+        0.4926
+      ],
+      "p_vs_050": 0.021218,
+      "good_n": 168,
+      "good_rate": 0.4464,
+      "hard_n": 165,
+      "hard_rate": 0.4242,
+      "spearman_rho": 0.0014,
+      "expected_if_91m_true": 0.516
+    },
+    "default_role": {
+      "label": "default_role",
+      "n_entries": 257,
+      "n_subjects": 34,
+      "total_dapan_matchups": 2656,
+      "median_n_dapan": 5.0,
+      "reproduced": 101,
+      "rate": 0.393,
+      "ci95": [
+        0.3282,
+        0.4553
+      ],
+      "p_vs_050": 0.000725,
+      "good_n": 128,
+      "good_rate": 0.3828,
+      "hard_n": 129,
+      "hard_rate": 0.4031,
+      "spearman_rho": -0.0628,
+      "expected_if_91m_true": 0.4944
+    },
+    "default_plus_alt_multi": {
+      "label": "default_plus_alt_multi",
+      "n_entries": 282,
+      "n_subjects": 38,
+      "total_dapan_matchups": 2206,
+      "median_n_dapan": 3.5,
+      "reproduced": 117,
+      "rate": 0.4149,
+      "ci95": [
+        0.3566,
+        0.4754
+      ],
+      "p_vs_050": 0.005039,
+      "good_n": 138,
+      "good_rate": 0.4565,
+      "hard_n": 144,
+      "hard_rate": 0.375,
+      "spearman_rho": 0.0155,
+      "expected_if_91m_true": 0.4957
+    },
+    "lanes143_multi": {
+      "label": "lanes143_multi",
+      "n_entries": 176,
+      "n_subjects": 23,
+      "total_dapan_matchups": 949,
+      "median_n_dapan": 3.0,
+      "reproduced": 65,
+      "rate": 0.3693,
+      "ci95": [
+        0.2957,
+        0.4497
+      ],
+      "p_vs_050": 0.000651,
+      "good_n": 87,
+      "good_rate": 0.3333,
+      "hard_n": 89,
+      "hard_rate": 0.4045,
+      "spearman_rho": -0.0713,
+      "expected_if_91m_true": 0.4693
+    },
+    "table_lane_multi": {
+      "label": "table_lane_multi",
+      "n_entries": 373,
+      "n_subjects": 39,
+      "total_dapan_matchups": 3641,
+      "median_n_dapan": 6.0,
+      "reproduced": 175,
+      "rate": 0.4692,
+      "ci95": [
+        0.4206,
+        0.5201
+      ],
+      "p_vs_050": 0.254623,
+      "good_n": 183,
+      "good_rate": 0.4645,
+      "hard_n": 190,
+      "hard_rate": 0.4737,
+      "spearman_rho": 0.0368,
+      "expected_if_91m_true": 0.5103
+    },
+    "d3_map_unambiguous_only": {
+      "label": "d3 map, unambiguous heroes only",
+      "n_entries": 80,
+      "n_subjects": 15,
+      "total_dapan_matchups": 723,
+      "median_n_dapan": 6.0,
+      "reproduced": 31,
+      "rate": 0.3875,
+      "ci95": [
+        0.2809,
+        0.525
+      ],
+      "p_vs_050": 0.056664,
+      "good_n": 42,
+      "good_rate": 0.381,
+      "hard_n": 38,
+      "hard_rate": 0.3947,
+      "spearman_rho": -0.1864,
+      "expected_if_91m_true": 0.5133
+    },
+    "default_role_peak_secondary": {
+      "label": "default_role on peak 3061 games (secondary)",
+      "n_entries": 257,
+      "n_subjects": 34,
+      "total_dapan_matchups": 2668,
+      "median_n_dapan": 5.0,
+      "reproduced": 108,
+      "rate": 0.4202,
+      "ci95": [
+        0.3574,
+        0.4791
+      ],
+      "p_vs_050": 0.012441,
+      "good_n": 128,
+      "good_rate": 0.3984,
+      "hard_n": 129,
+      "hard_rate": 0.4419,
+      "spearman_rho": -0.0507,
+      "expected_if_91m_true": 0.4997
+    }
+  }
+}

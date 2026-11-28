@@ -1,0 +1,1267 @@
+{
+  "research_date": "2026-11-21T02:17:16+08:00",
+  "researcher": "launchdate",
+  "hero_universe": 134,
+  "sources": [
+    {
+      "source_id": "wzry_official_patch_notes",
+      "type": "official_announcement",
+      "name": "王者荣耀官网 正式服版本更新公告",
+      "domain": "pvp.qq.com / apps.game.qq.com",
+      "urls": {
+        "news_index": "https://pvp.qq.com/web201706/newsindex.shtml",
+        "list_api": "https://apps.game.qq.com/cmc/cross?serviceId=18&filter=channel&chanid=1762&start=<n>&limit=50&exclusiveChannel=4&exclusiveChannelSign=<md5>&time=<unix>",
+        "content_api": "https://apps.game.qq.com/wmp/v3.1/public/searchNews.php?p0=18&source=web_pc&id=<tid>"
+      },
+      "fetched_at": "2026-11-21T02:17:16+08:00",
+      "method": "分页枚举公告频道7863篇（2017-03~2026-11），逐篇抓正文；仅采信正文‘新英雄X上线/上线正式服’且标题含X月X日的公告",
+      "evidence": [
+        {
+          "hero_id": 138,
+          "hero_name": "王维",
+          "date": "2026-09-23",
+          "article_id": 808620,
+          "url": "https://pvp.qq.com/web201706/newsdetail.shtml?tid=808620",
+          "confidence": 0.8,
+          "raw_snippet": "",
+          "notes": "官网S45版本公告明确写“9月23日更新后…可免费兑换新英雄王维”“9月23日更新后可通过商城直售购买获取”，为正式服上线日。"
+        },
+        {
+          "hero_id": 151,
+          "hero_name": "孙权",
+          "date": "2025-07-03",
+          "article_id": 778598,
+          "url": "https://pvp.qq.com/web201706/newsdetail.shtml?tid=778598",
+          "confidence": 0.8,
+          "raw_snippet": "",
+          "notes": "官网S40版本公告“新英雄-孙权上线”，并写“7月3日更新后…可免费兑换新英雄孙权”。"
+        },
+        {
+          "hero_id": 159,
+          "hero_name": "朵莉亚",
+          "date": "2023-11-03",
+          "article_id": 610170,
+          "url": "https://pvp.qq.com/web201706/newsdetail.shtml?tid=610170",
+          "confidence": 0.8,
+          "raw_snippet": "",
+          "notes": "官网全服更新公告“新英雄-朵莉亚登场”“新英雄-朵莉亚上线”。"
+        },
+        {
+          "hero_id": 172,
+          "hero_name": "蚩奼",
+          "date": "2025-09-25",
+          "article_id": 784649,
+          "url": "https://pvp.qq.com/web201706/newsdetail.shtml?tid=784649",
+          "confidence": 0.8,
+          "raw_snippet": "",
+          "notes": "官网S41版本公告“新英雄·蚩奼 上线正式服”；2025-09-29为后续免费兑换活动，非上线日。"
+        },
+        {
+          "hero_id": 188,
+          "hero_name": "大禹",
+          "date": "2026-01-08",
+          "article_id": 791692,
+          "url": "https://pvp.qq.com/web201706/newsdetail.shtml?tid=791692",
+          "confidence": 0.8,
+          "raw_snippet": "",
+          "notes": "官网S42版本公告“新英雄-大禹 上线”，赛季于1月8日更新。"
+        },
+        {
+          "hero_id": 514,
+          "hero_name": "亚连",
+          "date": "2023-06-27",
+          "article_id": 601753,
+          "url": "https://pvp.qq.com/web201706/newsdetail.shtml?tid=601753",
+          "confidence": 0.8,
+          "raw_snippet": "",
+          "notes": "官网正式服版本公告“新英雄亚连上线”。"
+        },
+        {
+          "hero_id": 517,
+          "hero_name": "大司命",
+          "date": "2024-03-28",
+          "article_id": 618746,
+          "url": "https://pvp.qq.com/web201706/newsdetail.shtml?tid=618746",
+          "confidence": 0.8,
+          "raw_snippet": "",
+          "notes": "官网S35版本公告“新英雄大司命上线”。"
+        },
+        {
+          "hero_id": 534,
+          "hero_name": "桑启",
+          "date": "2022-04-14",
+          "article_id": 560694,
+          "url": "https://pvp.qq.com/web201706/newsdetail.shtml?tid=560694",
+          "confidence": 0.8,
+          "raw_snippet": "",
+          "notes": "官网正式服版本公告“新英雄 桑启 上线正式服”。"
+        },
+        {
+          "hero_id": 538,
+          "hero_name": "云缨",
+          "date": "2021-06-23",
+          "article_id": 523120,
+          "url": "https://pvp.qq.com/web201706/newsdetail.shtml?tid=523120",
+          "confidence": 0.8,
+          "raw_snippet": "",
+          "notes": "官网正式服版本公告“三、新英雄-云缨上线正式服”；2021-04-26文章为体验服/预热，不采用。"
+        },
+        {
+          "hero_id": 540,
+          "hero_name": "金蝉",
+          "date": "2021-11-16",
+          "article_id": 539447,
+          "url": "https://pvp.qq.com/web201706/newsdetail.shtml?tid=539447",
+          "confidence": 0.8,
+          "raw_snippet": "",
+          "notes": "官网全服更新公告“一、新英雄-金蝉上线”；2021-11-23为活动延续，非上线日。"
+        },
+        {
+          "hero_id": 545,
+          "hero_name": "莱西奥",
+          "date": "2023-01-03",
+          "article_id": 589182,
+          "url": "https://pvp.qq.com/web201706/newsdetail.shtml?tid=589182",
+          "confidence": 0.8,
+          "raw_snippet": "",
+          "notes": "官网正式服版本公告“新英雄莱西奥 上线正式服”；2022-12-29/12-31为预热活动。"
+        },
+        {
+          "hero_id": 547,
+          "hero_name": "卢雅那",
+          "date": "2026-08-06",
+          "article_id": 806478,
+          "url": "https://pvp.qq.com/web201706/newsdetail.shtml?tid=806478",
+          "confidence": 0.8,
+          "raw_snippet": "",
+          "notes": "官网公告“新英雄【卢雅那】即将上线正式服…8月6日更新后”可获取。"
+        },
+        {
+          "hero_id": 548,
+          "hero_name": "戈娅",
+          "date": "2022-06-23",
+          "article_id": 569123,
+          "url": "https://pvp.qq.com/web201706/newsdetail.shtml?tid=569123",
+          "confidence": 0.8,
+          "raw_snippet": "",
+          "notes": "官网S30版本公告“新英雄 戈娅 上线正式服”。"
+        },
+        {
+          "hero_id": 550,
+          "hero_name": "空空儿",
+          "date": "2025-03-27",
+          "article_id": 645513,
+          "url": "https://pvp.qq.com/web201706/newsdetail.shtml?tid=645513",
+          "confidence": 0.8,
+          "raw_snippet": "",
+          "notes": "官网S39版本公告“新英雄-空空儿 上线正式服”。"
+        },
+        {
+          "hero_id": 563,
+          "hero_name": "海诺",
+          "date": "2023-11-30",
+          "article_id": 611761,
+          "url": "https://pvp.qq.com/web201706/newsdetail.shtml?tid=611761",
+          "confidence": 0.8,
+          "raw_snippet": "",
+          "notes": "官网全服公告“新英雄海诺上线正式服”。"
+        },
+        {
+          "hero_id": 564,
+          "hero_name": "姬小满",
+          "date": "2023-04-15",
+          "article_id": 597003,
+          "url": "https://pvp.qq.com/web201706/newsdetail.shtml?tid=597003",
+          "confidence": 0.8,
+          "raw_snippet": "",
+          "notes": "官网正式服版本公告“新英雄姬小满上线正式服”。"
+        },
+        {
+          "hero_id": 577,
+          "hero_name": "少司缘",
+          "date": "2024-08-08",
+          "article_id": 628945,
+          "url": "https://pvp.qq.com/web201706/newsdetail.shtml?tid=628945",
+          "confidence": 0.6,
+          "raw_snippet": "",
+          "notes": "官网8月8日版本公告写“七夕当日免费领新英雄少司缘”且活动“版本更新后灰度开启”；七夕为2024-08-10，上线日存在±2天不确定性。"
+        },
+        {
+          "hero_id": 581,
+          "hero_name": "元流之子(坦克)",
+          "date": "2024-06-27",
+          "article_id": 625287,
+          "url": "https://pvp.qq.com/web201706/newsdetail.shtml?tid=625287",
+          "confidence": 0.8,
+          "raw_snippet": "",
+          "notes": "官网S36版本公告“【新英雄元流之子】便由此而生”，坦克/法师职业首发。"
+        },
+        {
+          "hero_id": 582,
+          "hero_name": "元流之子(法师)",
+          "date": "2024-06-27",
+          "article_id": 625287,
+          "url": "https://pvp.qq.com/web201706/newsdetail.shtml?tid=625287",
+          "confidence": 0.8,
+          "raw_snippet": "",
+          "notes": "官网S36版本公告“【新英雄元流之子】便由此而生”，坦克/法师职业首发。"
+        },
+        {
+          "hero_id": 583,
+          "hero_name": "元流之子(刺客)",
+          "date": "2026-04-01",
+          "article_id": 797710,
+          "url": "https://pvp.qq.com/web201706/newsdetail.shtml?tid=797710",
+          "confidence": 0.8,
+          "raw_snippet": "",
+          "notes": "官网S43版本公告“新英雄元流之子·刺客上线”，最后一个职业解锁。"
+        },
+        {
+          "hero_id": 646,
+          "hero_name": "刀锋宝贝",
+          "date": "2026-11-17",
+          "article_id": 812644,
+          "url": "https://pvp.qq.com/web201706/newsdetail.shtml?tid=812644",
+          "confidence": 0.8,
+          "raw_snippet": "",
+          "notes": "官网11月17日版本公告“全球英雄集结！新英雄 刀锋宝贝上线”。"
+        }
+      ]
+    },
+    {
+      "source_id": "wzry_official_site_article_search",
+      "type": "official_site_article",
+      "name": "王者荣耀官网站内文章",
+      "domain": "pvp.qq.com / apps.game.qq.com",
+      "urls": {
+        "keyword_search": "https://apps.game.qq.com/cmc/keywordSearch?ibiz=18&source=web_pc&action=search&ctype=1&keyword=<kw>&start=0&limit=50&mode=0",
+        "article": "https://pvp.qq.com/web201706/newsdetail.shtml?tid=<tid>"
+      },
+      "fetched_at": "2026-11-21T02:17:16+08:00",
+      "method": "关键词检索4462篇去重文章 + 134英雄名逐一检索；标题明确‘新英雄X上线/登场/今日上线/X号上线’且排除皮肤/体验服，日期取自标题显式日期或文章发布日期",
+      "reliability": "中：官网托管但部分为站内作者文章，非版本公告；置信度0.5~0.7",
+      "evidence": [
+        {
+          "hero_id": 155,
+          "hero_name": "艾琳",
+          "date": "2021-04-08",
+          "article_id": 514889,
+          "url": "https://pvp.qq.com/web201706/newsdetail.shtml?tid=514889",
+          "confidence": 0.6,
+          "raw_snippet": "新英雄艾琳今日上线，这4个细节带你秒懂她的打法和强度！",
+          "notes": "官网文章《新英雄艾琳今日上线，这4个细节带你秒懂她的打法和强度！》发布日期；为艾琳重塑上线，非最初获取日。"
+        },
+        {
+          "hero_id": 179,
+          "hero_name": "女娲",
+          "date": "2017-11-21",
+          "article_id": 148436,
+          "url": "https://pvp.qq.com/web201706/newsdetail.shtml?tid=148436",
+          "confidence": 0.7,
+          "raw_snippet": "新英雄女娲21号上线，大招又改！埃及艳后改名为：尼罗河女神！",
+          "notes": "官网文章《新英雄女娲21号上线，大招又改！》明确“21号上线”，文章日期2017-11-17。"
+        },
+        {
+          "hero_id": 184,
+          "hero_name": "蔡文姬",
+          "date": "2016-07-07",
+          "article_id": 399226,
+          "url": "https://pvp.qq.com/web201706/newsdetail.shtml?tid=399226",
+          "confidence": 0.6,
+          "raw_snippet": "【新英雄-蔡文姬】最萌奶妈登场",
+          "notes": "官网《【新英雄-蔡文姬】最萌奶妈登场》，作者“王者运营团队”，标题明确“登场”，发布日期作上线日。"
+        },
+        {
+          "hero_id": 189,
+          "hero_name": "鬼谷子",
+          "date": "2017-06-29",
+          "article_id": 92337,
+          "url": "https://pvp.qq.com/web201706/newsdetail.shtml?tid=92337",
+          "confidence": 0.7,
+          "raw_snippet": "踏寻真理永不畏惧!《王者荣耀》新英雄鬼谷子今日上线",
+          "notes": "官网文章《踏寻真理永不畏惧!《王者荣耀》新英雄鬼谷子今日上线》明确“今日上线”。"
+        },
+        {
+          "hero_id": 194,
+          "hero_name": "苏烈",
+          "date": "2017-09-26",
+          "article_id": 136369,
+          "url": "https://pvp.qq.com/web201706/newsdetail.shtml?tid=136369",
+          "confidence": 0.6,
+          "raw_snippet": "《王者荣耀》新英雄苏烈登场，开黑抽永久孙尚香水果甜",
+          "notes": "官网文章《《王者荣耀》新英雄苏烈登场》发布日期作上线日。"
+        },
+        {
+          "hero_id": 312,
+          "hero_name": "沈梦溪",
+          "date": "2018-10-24",
+          "article_id": 280136,
+          "url": "https://pvp.qq.com/web201706/newsdetail.shtml?tid=280136",
+          "confidence": 0.6,
+          "raw_snippet": "沈梦溪上线正服，为什么新英雄都会被ban，看完你就明白了！",
+          "notes": "官网文章《沈梦溪上线正服，为什么新英雄都会被ban》明确“上线正服”。"
+        },
+        {
+          "hero_id": 505,
+          "hero_name": "瑶",
+          "date": "2019-04-18",
+          "article_id": 381636,
+          "url": "https://pvp.qq.com/web201706/newsdetail.shtml?tid=381636",
+          "confidence": 0.6,
+          "raw_snippet": "新英雄瑶上线，揭秘瑶的秘密，灵鹿状态也可以超神一件装备封神",
+          "notes": "官网文章《新英雄瑶上线，三种形态，可以附身》发布日期作上线日。"
+        },
+        {
+          "hero_id": 506,
+          "hero_name": "云中君",
+          "date": "2019-05-13",
+          "article_id": 393293,
+          "url": "https://pvp.qq.com/web201706/newsdetail.shtml?tid=393293",
+          "confidence": 0.6,
+          "raw_snippet": "新英雄云中君今日上线，先解决这五个问题有助你快速上手！",
+          "notes": "官网文章《新英雄云中君今日上线，先解决这五个问题…》；另有“5月11日上线”“5月16日上线”说法，日期冲突，置信度下调。"
+        },
+        {
+          "hero_id": 507,
+          "hero_name": "李信",
+          "date": "2018-11-22",
+          "article_id": 293842,
+          "url": "https://pvp.qq.com/web201706/newsdetail.shtml?tid=293842",
+          "confidence": 0.7,
+          "raw_snippet": "王者荣耀：新英雄李信11月22上线正式服，能克制他的这么多？",
+          "notes": "官网文章《王者荣耀：新英雄李信11月22上线正式服》明确11月22日。"
+        },
+        {
+          "hero_id": 508,
+          "hero_name": "伽罗",
+          "date": "2018-09-27",
+          "article_id": 265918,
+          "url": "https://pvp.qq.com/web201706/newsdetail.shtml?tid=265918",
+          "confidence": 0.6,
+          "raw_snippet": "S13赛季开启 ，新英雄伽罗闪亮登场，将影响整个战局",
+          "notes": "官网文章《S13赛季开启，新英雄伽罗闪亮登场》发布日期作上线日。"
+        },
+        {
+          "hero_id": 509,
+          "hero_name": "盾山",
+          "date": "2018-09-12",
+          "article_id": 260766,
+          "url": "https://pvp.qq.com/web201706/newsdetail.shtml?tid=260766",
+          "confidence": 0.6,
+          "raw_snippet": "新英雄盾山上线，保全C位最新玩法！",
+          "notes": "官网文章《新英雄盾山上线，保全C位最新玩法！》；另有2018-08-27“每日登录就送”预告，存在冲突。"
+        },
+        {
+          "hero_id": 511,
+          "hero_name": "猪八戒",
+          "date": "2019-01-30",
+          "article_id": 333338,
+          "url": "https://pvp.qq.com/web201706/newsdetail.shtml?tid=333338",
+          "confidence": 0.7,
+          "raw_snippet": "王者荣耀:1月30号猪八戒上线，这个颜值你们满意吗？",
+          "notes": "官网文章《王者荣耀:1月30号猪八戒上线》明确1月30日。"
+        },
+        {
+          "hero_id": 513,
+          "hero_name": "上官婉儿",
+          "date": "2018-12-18",
+          "article_id": 306768,
+          "url": "https://pvp.qq.com/web201706/newsdetail.shtml?tid=306768",
+          "confidence": 0.7,
+          "raw_snippet": "12月18日版本更新，新英雄上官婉儿上线，详细连招解析!",
+          "notes": "官网多篇文章《12月18日版本更新，新英雄上官婉儿上线》《12月18日…上官婉儿正式上线》一致。"
+        },
+        {
+          "hero_id": 515,
+          "hero_name": "嫦娥",
+          "date": "2019-01-19",
+          "article_id": 326938,
+          "url": "https://pvp.qq.com/web201706/newsdetail.shtml?tid=326938",
+          "confidence": 0.6,
+          "raw_snippet": "S14赛季开启，峡谷画面调整，新英雄嫦娥上线",
+          "notes": "官网文章《S14赛季开启，峡谷画面调整，新英雄嫦娥上线》发布日期作上线日。"
+        },
+        {
+          "hero_id": 518,
+          "hero_name": "马超",
+          "date": "2019-08-20",
+          "article_id": 423761,
+          "url": "https://pvp.qq.com/web201706/newsdetail.shtml?tid=423761",
+          "confidence": 0.6,
+          "raw_snippet": "王者荣耀：新英雄马超上线，输出打不出来？猪奇马超教学教你玩",
+          "notes": "官网文章《王者荣耀：新英雄马超上线，输出打不出来？》发布日期作上线日。"
+        },
+        {
+          "hero_id": 521,
+          "hero_name": "海月",
+          "date": "2022-09-22",
+          "article_id": 580818,
+          "url": "https://pvp.qq.com/web201706/newsdetail.shtml?tid=580818",
+          "confidence": 0.6,
+          "raw_snippet": "S29赛季定档9月22日！段位继承表公布，新英雄海月即将上线",
+          "notes": "官网文章《S29赛季定档9月22日！…新英雄海月即将上线》；另有2022-10-01“强势登场”说法，日期冲突，置信度下调。"
+        },
+        {
+          "hero_id": 522,
+          "hero_name": "曜",
+          "date": "2019-06-28",
+          "article_id": 411145,
+          "url": "https://pvp.qq.com/web201706/newsdetail.shtml?tid=411145",
+          "confidence": 0.6,
+          "raw_snippet": "S16新赛季开启，新英雄曜上线，灵活高伤，连招多变，强度很高",
+          "notes": "官网文章《S16新赛季开启，新英雄曜上线》发布日期作上线日。"
+        },
+        {
+          "hero_id": 523,
+          "hero_name": "西施",
+          "date": "2019-09-23",
+          "article_id": 427942,
+          "url": "https://pvp.qq.com/web201706/newsdetail.shtml?tid=427942",
+          "confidence": 0.6,
+          "raw_snippet": "新英雄西施登场 金秋福利开始放送",
+          "notes": "官网文章《新英雄西施登场 金秋福利开始放送》发布日期作上线日。"
+        },
+        {
+          "hero_id": 525,
+          "hero_name": "鲁班大师",
+          "date": "2019-11-27",
+          "article_id": 435356,
+          "url": "https://pvp.qq.com/web201706/newsdetail.shtml?tid=435356",
+          "confidence": 0.6,
+          "raw_snippet": "感恩节快乐 新英雄鲁班大师登场",
+          "notes": "官网文章《感恩节快乐 新英雄鲁班大师登场》发布日期作上线日。"
+        },
+        {
+          "hero_id": 527,
+          "hero_name": "蒙恬",
+          "date": "2020-06-02",
+          "article_id": 462287,
+          "url": "https://pvp.qq.com/web201706/newsdetail.shtml?tid=462287",
+          "confidence": 0.7,
+          "raw_snippet": "6月2日蒙恬上线，售价18888金币，上线即成为T0英雄",
+          "notes": "官网文章《6月2日蒙恬上线，售价18888金币》明确6月2日；2020-05-29公告为“即将上线正式服”预告。"
+        },
+        {
+          "hero_id": 528,
+          "hero_name": "澜",
+          "date": "2020-12-09",
+          "article_id": 493184,
+          "url": "https://pvp.qq.com/web201706/newsdetail.shtml?tid=493184",
+          "confidence": 0.6,
+          "raw_snippet": "新英雄澜上线如何操作，纯输出容易猝死，半肉刺客强势登场！",
+          "notes": "官网文章《新英雄澜上线如何操作》《新英雄澜上线第一天》发布日期作上线日。"
+        },
+        {
+          "hero_id": 529,
+          "hero_name": "盘古",
+          "date": "2019-02-19",
+          "article_id": 343614,
+          "url": "https://pvp.qq.com/web201706/newsdetail.shtml?tid=343614",
+          "confidence": 0.7,
+          "raw_snippet": "体验服：新英雄盘古2月19日上线正式服！上单一霸专治边路射手",
+          "notes": "官网文章《体验服：新英雄盘古2月19日上线正式服！》明确上线正式服日期。"
+        },
+        {
+          "hero_id": 531,
+          "hero_name": "镜",
+          "date": "2020-04-02",
+          "article_id": 449594,
+          "url": "https://pvp.qq.com/web201706/newsdetail.shtml?tid=449594",
+          "confidence": 0.5,
+          "raw_snippet": "新英雄镜强势上线，教你快速上手镜，你就是下一个国服镜！",
+          "notes": "官网文章《新英雄镜强势上线》发布日期作上线日，仅有单篇弱证据。"
+        },
+        {
+          "hero_id": 533,
+          "hero_name": "阿古朵",
+          "date": "2020-08-04",
+          "article_id": 474573,
+          "url": "https://pvp.qq.com/web201706/newsdetail.shtml?tid=474573",
+          "confidence": 0.7,
+          "raw_snippet": "消息已确定，新英雄阿古朵8月4日上线，峡谷首个坦克打野英雄！",
+          "notes": "官网文章《消息已确定，新英雄阿古朵8月4日上线》明确8月4日。"
+        },
+        {
+          "hero_id": 536,
+          "hero_name": "夏洛特",
+          "date": "2020-09-24",
+          "article_id": 482790,
+          "url": "https://pvp.qq.com/web201706/newsdetail.shtml?tid=482790",
+          "confidence": 0.6,
+          "raw_snippet": "新英雄夏洛特今日上线，这5个细节带你秒懂她的强度和连招！",
+          "notes": "官网文章《新英雄夏洛特今日上线，这5个细节…》明确“今日上线”。"
+        },
+        {
+          "hero_id": 537,
+          "hero_name": "司空震",
+          "date": "2021-01-14",
+          "article_id": 498514,
+          "url": "https://pvp.qq.com/web201706/newsdetail.shtml?tid=498514",
+          "confidence": 0.5,
+          "raw_snippet": "新英雄司空震今日上线，这4个细节带你秒懂他的连招和强度！",
+          "notes": "官网文章《新英雄司空震今日上线…》；另有2021-01-08“上线”及2021-01-13“S22更新登场”说法，冲突，置信度下调。"
+        },
+        {
+          "hero_id": 544,
+          "hero_name": "赵怀真",
+          "date": "2022-12-01",
+          "article_id": 587402,
+          "url": "https://pvp.qq.com/web201706/newsdetail.shtml?tid=587402",
+          "confidence": 0.6,
+          "raw_snippet": "新英雄赵怀真今日上线，5秒连招打出破万伤害，强度超T0？",
+          "notes": "官网文章《新英雄赵怀真今日上线，5秒连招…》明确“今日上线”。"
+        }
+      ]
+    },
+    {
+      "source_id": "wzry_official_hero_launch_index",
+      "type": "official_structured_data",
+      "name": "王者荣耀官网 新英雄上线表 data_zlk_xyxlby.json",
+      "domain": "pvp.qq.com",
+      "url": "https://pvp.qq.com/zlkdatasys/data_zlk_xyxlby.json",
+      "fetched_at": "2026-11-21T12:33:00+08:00",
+      "method": "官网英雄资料库数据接口。ygzlby_00 数组中每条含 YXMC_8f(英雄名)与 lbyrq_e5(上线日期, YYYYMMDD)。该表为“新英雄上线”清单，覆盖 2017-06-29 起 58 位英雄，日期为首次正式服上线日。与 data_zlk_yxzslby.json（英雄重塑上线表）互斥：重塑英雄的重塑日期不会写进本表。",
+      "reliability": "official_first_launch",
+      "evidence": [
+        {
+          "hero_id": 125,
+          "hero_name": "元歌",
+          "date": "2018-07-04",
+          "url": "https://pvp.qq.com/zlkdatasys/data_zlk_xyxlby.json",
+          "confidence": 0.8,
+          "raw_snippet": "\"YXMC_8f\": \"元歌\", \"lbyrq_e5\": \"20180704\"",
+          "notes": "官网新英雄上线表 data_zlk_xyxlby.json 条目 YXMC_8f=元歌 的 lbyrq_e5(上线日期)=20180704；英雄资料库 heroskinlist.json 的 sxsjlb_1516=20180704 一致。"
+        },
+        {
+          "hero_id": 137,
+          "hero_name": "司马懿",
+          "date": "2018-08-23",
+          "url": "https://pvp.qq.com/zlkdatasys/data_zlk_xyxlby.json",
+          "confidence": 0.8,
+          "raw_snippet": "\"YXMC_8f\": \"司马懿\", \"lbyrq_e5\": \"20180823\"",
+          "notes": "官网新英雄上线表 data_zlk_xyxlby.json 条目 YXMC_8f=司马懿 的 lbyrq_e5(上线日期)=20180823；英雄资料库 heroskinlist.json 的 sxsjlb_1516=20180823 一致。"
+        },
+        {
+          "hero_id": 176,
+          "hero_name": "杨玉环",
+          "date": "2018-02-12",
+          "url": "https://pvp.qq.com/zlkdatasys/data_zlk_xyxlby.json",
+          "confidence": 0.8,
+          "raw_snippet": "\"YXMC_8f\": \"杨玉环\", \"lbyrq_e5\": \"20180212\"",
+          "notes": "官网新英雄上线表 data_zlk_xyxlby.json 条目 YXMC_8f=杨玉环 的 lbyrq_e5(上线日期)=20180212；英雄资料库 heroskinlist.json 的 sxsjlb_1516=20180212 一致。"
+        },
+        {
+          "hero_id": 193,
+          "hero_name": "铠",
+          "date": "2017-07-18",
+          "url": "https://pvp.qq.com/zlkdatasys/data_zlk_xyxlby.json",
+          "confidence": 0.8,
+          "raw_snippet": "\"YXMC_8f\": \"铠\", \"lbyrq_e5\": \"20170718\"",
+          "notes": "官网新英雄上线表 data_zlk_xyxlby.json 条目 YXMC_8f=铠 的 lbyrq_e5(上线日期)=20170718；英雄资料库 heroskinlist.json 的 sxsjlb_1516=20170718 一致。"
+        },
+        {
+          "hero_id": 195,
+          "hero_name": "百里玄策",
+          "date": "2017-08-24",
+          "url": "https://pvp.qq.com/zlkdatasys/data_zlk_xyxlby.json",
+          "confidence": 0.8,
+          "raw_snippet": "\"YXMC_8f\": \"百里玄策\", \"lbyrq_e5\": \"20170824\"",
+          "notes": "官网新英雄上线表 data_zlk_xyxlby.json 条目 YXMC_8f=百里玄策 的 lbyrq_e5(上线日期)=20170824；英雄资料库 heroskinlist.json 的 sxsjlb_1516=20170824 一致。"
+        },
+        {
+          "hero_id": 196,
+          "hero_name": "百里守约",
+          "date": "2017-08-08",
+          "url": "https://pvp.qq.com/zlkdatasys/data_zlk_xyxlby.json",
+          "confidence": 0.8,
+          "raw_snippet": "\"YXMC_8f\": \"百里守约\", \"lbyrq_e5\": \"20170808\"",
+          "notes": "官网新英雄上线表 data_zlk_xyxlby.json 条目 YXMC_8f=百里守约 的 lbyrq_e5(上线日期)=20170808；英雄资料库 heroskinlist.json 的 sxsjlb_1516=20170808 一致。"
+        },
+        {
+          "hero_id": 197,
+          "hero_name": "弈星",
+          "date": "2018-03-20",
+          "url": "https://pvp.qq.com/zlkdatasys/data_zlk_xyxlby.json",
+          "confidence": 0.8,
+          "raw_snippet": "\"YXMC_8f\": \"弈星\", \"lbyrq_e5\": \"20180320\"",
+          "notes": "官网新英雄上线表 data_zlk_xyxlby.json 条目 YXMC_8f=弈星 的 lbyrq_e5(上线日期)=20180320；注意英雄资料库 sxsjlb_1516=20210923 为后续重塑日期，非首次上线，不采用。"
+        },
+        {
+          "hero_id": 198,
+          "hero_name": "梦奇",
+          "date": "2017-10-23",
+          "url": "https://pvp.qq.com/zlkdatasys/data_zlk_xyxlby.json",
+          "confidence": 0.8,
+          "raw_snippet": "\"YXMC_8f\": \"梦奇\", \"lbyrq_e5\": \"20171023\"",
+          "notes": "官网新英雄上线表 data_zlk_xyxlby.json 条目 YXMC_8f=梦奇 的 lbyrq_e5(上线日期)=20171023；注意英雄资料库 sxsjlb_1516=20210511 为后续重塑日期，非首次上线，不采用。"
+        },
+        {
+          "hero_id": 199,
+          "hero_name": "公孙离",
+          "date": "2018-01-29",
+          "url": "https://pvp.qq.com/zlkdatasys/data_zlk_xyxlby.json",
+          "confidence": 0.8,
+          "raw_snippet": "\"YXMC_8f\": \"公孙离\", \"lbyrq_e5\": \"20180129\"",
+          "notes": "官网新英雄上线表 data_zlk_xyxlby.json 条目 YXMC_8f=公孙离 的 lbyrq_e5(上线日期)=20180129；英雄资料库 heroskinlist.json 的 sxsjlb_1516=20180129 一致。"
+        },
+        {
+          "hero_id": 501,
+          "hero_name": "明世隐",
+          "date": "2017-12-13",
+          "url": "https://pvp.qq.com/zlkdatasys/data_zlk_xyxlby.json",
+          "confidence": 0.8,
+          "raw_snippet": "\"YXMC_8f\": \"明世隐\", \"lbyrq_e5\": \"20171213\"",
+          "notes": "官网新英雄上线表 data_zlk_xyxlby.json 条目 YXMC_8f=明世隐 的 lbyrq_e5(上线日期)=20171213；英雄资料库 heroskinlist.json 的 sxsjlb_1516=20171213 一致。"
+        },
+        {
+          "hero_id": 502,
+          "hero_name": "裴擒虎",
+          "date": "2018-02-28",
+          "url": "https://pvp.qq.com/zlkdatasys/data_zlk_xyxlby.json",
+          "confidence": 0.8,
+          "raw_snippet": "\"YXMC_8f\": \"裴擒虎\", \"lbyrq_e5\": \"20180228\"",
+          "notes": "官网新英雄上线表 data_zlk_xyxlby.json 条目 YXMC_8f=裴擒虎 的 lbyrq_e5(上线日期)=20180228；英雄资料库 heroskinlist.json 的 sxsjlb_1516=20180228 一致。"
+        },
+        {
+          "hero_id": 503,
+          "hero_name": "狂铁",
+          "date": "2018-04-20",
+          "url": "https://pvp.qq.com/zlkdatasys/data_zlk_xyxlby.json",
+          "confidence": 0.8,
+          "raw_snippet": "\"YXMC_8f\": \"狂铁\", \"lbyrq_e5\": \"20180420\"",
+          "notes": "官网新英雄上线表 data_zlk_xyxlby.json 条目 YXMC_8f=狂铁 的 lbyrq_e5(上线日期)=20180420；注意英雄资料库 sxsjlb_1516=20230415 为后续重塑日期，非首次上线，不采用。"
+        },
+        {
+          "hero_id": 504,
+          "hero_name": "米莱狄",
+          "date": "2018-05-15",
+          "url": "https://pvp.qq.com/zlkdatasys/data_zlk_xyxlby.json",
+          "confidence": 0.8,
+          "raw_snippet": "\"YXMC_8f\": \"米莱狄\", \"lbyrq_e5\": \"20180515\"",
+          "notes": "官网新英雄上线表 data_zlk_xyxlby.json 条目 YXMC_8f=米莱狄 的 lbyrq_e5(上线日期)=20180515；英雄资料库 heroskinlist.json 的 sxsjlb_1516=20180515 一致。"
+        },
+        {
+          "hero_id": 510,
+          "hero_name": "孙策",
+          "date": "2018-07-17",
+          "url": "https://pvp.qq.com/zlkdatasys/data_zlk_xyxlby.json",
+          "confidence": 0.8,
+          "raw_snippet": "\"YXMC_8f\": \"孙策\", \"lbyrq_e5\": \"20180717\"",
+          "notes": "官网新英雄上线表 data_zlk_xyxlby.json 条目 YXMC_8f=孙策 的 lbyrq_e5(上线日期)=20180717；英雄资料库 heroskinlist.json 的 sxsjlb_1516=20180717 一致。"
+        },
+        {
+          "hero_id": 519,
+          "hero_name": "敖隐",
+          "date": "2024-02-06",
+          "url": "https://pvp.qq.com/zlkdatasys/data_zlk_xyxlby.json",
+          "confidence": 0.8,
+          "raw_snippet": "\"YXMC_8f\": \"敖隐\", \"lbyrq_e5\": \"20240206\"",
+          "notes": "官网新英雄上线表 data_zlk_xyxlby.json 条目 YXMC_8f=敖隐 的 lbyrq_e5(上线日期)=20240206；英雄资料库 heroskinlist.json 的 sxsjlb_1516=20240206 一致。"
+        },
+        {
+          "hero_id": 524,
+          "hero_name": "蒙犽",
+          "date": "2020-01-09",
+          "url": "https://pvp.qq.com/zlkdatasys/data_zlk_xyxlby.json",
+          "confidence": 0.8,
+          "raw_snippet": "\"YXMC_8f\": \"蒙犽\", \"lbyrq_e5\": \"20200109\"",
+          "notes": "官网新英雄上线表 data_zlk_xyxlby.json 条目 YXMC_8f=蒙犽 的 lbyrq_e5(上线日期)=20200109；英雄资料库 heroskinlist.json 的 sxsjlb_1516=20200109 一致。"
+        },
+        {
+          "hero_id": 542,
+          "hero_name": "暃",
+          "date": "2022-01-06",
+          "url": "https://pvp.qq.com/zlkdatasys/data_zlk_xyxlby.json",
+          "confidence": 0.8,
+          "raw_snippet": "\"YXMC_8f\": \"暃\", \"lbyrq_e5\": \"20220106\"",
+          "notes": "官网新英雄上线表 data_zlk_xyxlby.json 条目 YXMC_8f=暃 的 lbyrq_e5(上线日期)=20220106；英雄资料库 heroskinlist.json 的 sxsjlb_1516=20220106 一致。"
+        },
+        {
+          "hero_id": 558,
+          "hero_name": "影",
+          "date": "2024-09-27",
+          "url": "https://pvp.qq.com/zlkdatasys/data_zlk_xyxlby.json",
+          "confidence": 0.8,
+          "raw_snippet": "\"YXMC_8f\": \"影\", \"lbyrq_e5\": \"20240927\"",
+          "notes": "官网新英雄上线表 data_zlk_xyxlby.json 条目 YXMC_8f=影 的 lbyrq_e5(上线日期)=20240927；英雄资料库 heroskinlist.json 的 sxsjlb_1516=20240927 一致。"
+        }
+      ]
+    },
+    {
+      "source_id": "wzry_official_hero_database",
+      "type": "official_structured_data",
+      "name": "王者荣耀官网 英雄资料库 heroskinlist.json",
+      "domain": "pvp.qq.com",
+      "url": "https://pvp.qq.com/zlkdatasys/heroskinlist.json",
+      "fetched_at": "2026-11-21T12:33:00+08:00",
+      "method": "官网英雄资料库数据接口（pvp.qq.com/coming/v2/hero-list.shtml 通过 game.gtimg.cn/images/js/pvpcommon/api.js 的 getHeroSkinList 加载）。yxlb20_2489 数组共 143 条，每条含 yxmclb_9965(英雄名)、yxid_a7(英雄ID)、sxsjlb_1516(上线时间, YYYYMMDD)。sxsjlb_1516 是该英雄“当前版本”的上线时间：若英雄曾重塑，则写重塑日期（与 data_zlk_yxzslby.json 完全一致），非首次上线。因此仅采信未出现在重塑表中的英雄；2015-07-17 为首批不删档测试波次，与九游媒体“2015-11-26 公测”口径有差异，下调置信度。",
+      "reliability": "official_latest_version_date_not_always_first_launch",
+      "evidence": [
+        {
+          "hero_id": 106,
+          "hero_name": "小乔",
+          "date": "2015-07-17",
+          "url": "https://pvp.qq.com/zlkdatasys/heroskinlist.json",
+          "confidence": 0.5,
+          "raw_snippet": "\"yxmclb_9965\": \"小乔\", \"sxsjlb_1516\": \"20150717\"",
+          "notes": "官网英雄资料库 heroskinlist.json 中 yxmclb_9965=小乔 的 sxsjlb_1516(上线时间)=20150717；该日期为游戏“不删档测试”首批上线波次；九游媒体文章称2015-11-26公测、亚瑟/小乔/廉颇等36人上线，两种口径存在差异，置信度下调。该英雄不在官网英雄重塑上线表中。"
+        },
+        {
+          "hero_id": 107,
+          "hero_name": "赵云",
+          "date": "2015-11-26",
+          "url": "https://pvp.qq.com/zlkdatasys/heroskinlist.json",
+          "confidence": 0.6,
+          "raw_snippet": "\"yxmclb_9965\": \"赵云\", \"sxsjlb_1516\": \"20151126\"",
+          "notes": "官网英雄资料库 heroskinlist.json 中 yxmclb_9965=赵云 的 sxsjlb_1516(上线时间)=20151126；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。"
+        },
+        {
+          "hero_id": 108,
+          "hero_name": "墨子",
+          "date": "2017-05-17",
+          "url": "https://pvp.qq.com/zlkdatasys/heroskinlist.json",
+          "confidence": 0.6,
+          "raw_snippet": "\"yxmclb_9965\": \"墨子\", \"sxsjlb_1516\": \"20170517\"",
+          "notes": "官网英雄资料库 heroskinlist.json 中 yxmclb_9965=墨子 的 sxsjlb_1516(上线时间)=20170517；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。"
+        },
+        {
+          "hero_id": 109,
+          "hero_name": "妲己",
+          "date": "2015-11-26",
+          "url": "https://pvp.qq.com/zlkdatasys/heroskinlist.json",
+          "confidence": 0.6,
+          "raw_snippet": "\"yxmclb_9965\": \"妲己\", \"sxsjlb_1516\": \"20151126\"",
+          "notes": "官网英雄资料库 heroskinlist.json 中 yxmclb_9965=妲己 的 sxsjlb_1516(上线时间)=20151126；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。"
+        },
+        {
+          "hero_id": 110,
+          "hero_name": "嬴政",
+          "date": "2015-08-21",
+          "url": "https://pvp.qq.com/zlkdatasys/heroskinlist.json",
+          "confidence": 0.6,
+          "raw_snippet": "\"yxmclb_9965\": \"嬴政\", \"sxsjlb_1516\": \"20150821\"",
+          "notes": "官网英雄资料库 heroskinlist.json 中 yxmclb_9965=嬴政 的 sxsjlb_1516(上线时间)=20150821；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。"
+        },
+        {
+          "hero_id": 111,
+          "hero_name": "孙尚香",
+          "date": "2015-07-17",
+          "url": "https://pvp.qq.com/zlkdatasys/heroskinlist.json",
+          "confidence": 0.5,
+          "raw_snippet": "\"yxmclb_9965\": \"孙尚香\", \"sxsjlb_1516\": \"20150717\"",
+          "notes": "官网英雄资料库 heroskinlist.json 中 yxmclb_9965=孙尚香 的 sxsjlb_1516(上线时间)=20150717；该日期为游戏“不删档测试”首批上线波次；九游媒体文章称2015-11-26公测、亚瑟/小乔/廉颇等36人上线，两种口径存在差异，置信度下调。该英雄不在官网英雄重塑上线表中。"
+        },
+        {
+          "hero_id": 112,
+          "hero_name": "鲁班七号",
+          "date": "2015-08-18",
+          "url": "https://pvp.qq.com/zlkdatasys/heroskinlist.json",
+          "confidence": 0.6,
+          "raw_snippet": "\"yxmclb_9965\": \"鲁班七号\", \"sxsjlb_1516\": \"20150818\"",
+          "notes": "官网英雄资料库 heroskinlist.json 中 yxmclb_9965=鲁班七号 的 sxsjlb_1516(上线时间)=20150818；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。"
+        },
+        {
+          "hero_id": 113,
+          "hero_name": "庄周",
+          "date": "2015-07-17",
+          "url": "https://pvp.qq.com/zlkdatasys/heroskinlist.json",
+          "confidence": 0.5,
+          "raw_snippet": "\"yxmclb_9965\": \"庄周\", \"sxsjlb_1516\": \"20150717\"",
+          "notes": "官网英雄资料库 heroskinlist.json 中 yxmclb_9965=庄周 的 sxsjlb_1516(上线时间)=20150717；该日期为游戏“不删档测试”首批上线波次；九游媒体文章称2015-11-26公测、亚瑟/小乔/廉颇等36人上线，两种口径存在差异，置信度下调。该英雄不在官网英雄重塑上线表中。"
+        },
+        {
+          "hero_id": 114,
+          "hero_name": "刘禅",
+          "date": "2015-07-17",
+          "url": "https://pvp.qq.com/zlkdatasys/heroskinlist.json",
+          "confidence": 0.5,
+          "raw_snippet": "\"yxmclb_9965\": \"刘禅\", \"sxsjlb_1516\": \"20150717\"",
+          "notes": "官网英雄资料库 heroskinlist.json 中 yxmclb_9965=刘禅 的 sxsjlb_1516(上线时间)=20150717；该日期为游戏“不删档测试”首批上线波次；九游媒体文章称2015-11-26公测、亚瑟/小乔/廉颇等36人上线，两种口径存在差异，置信度下调。该英雄不在官网英雄重塑上线表中。"
+        },
+        {
+          "hero_id": 115,
+          "hero_name": "高渐离",
+          "date": "2015-07-17",
+          "url": "https://pvp.qq.com/zlkdatasys/heroskinlist.json",
+          "confidence": 0.5,
+          "raw_snippet": "\"yxmclb_9965\": \"高渐离\", \"sxsjlb_1516\": \"20150717\"",
+          "notes": "官网英雄资料库 heroskinlist.json 中 yxmclb_9965=高渐离 的 sxsjlb_1516(上线时间)=20150717；该日期为游戏“不删档测试”首批上线波次；九游媒体文章称2015-11-26公测、亚瑟/小乔/廉颇等36人上线，两种口径存在差异，置信度下调。该英雄不在官网英雄重塑上线表中。"
+        },
+        {
+          "hero_id": 117,
+          "hero_name": "钟无艳",
+          "date": "2015-07-17",
+          "url": "https://pvp.qq.com/zlkdatasys/heroskinlist.json",
+          "confidence": 0.5,
+          "raw_snippet": "\"yxmclb_9965\": \"钟无艳\", \"sxsjlb_1516\": \"20150717\"",
+          "notes": "官网英雄资料库 heroskinlist.json 中 yxmclb_9965=钟无艳 的 sxsjlb_1516(上线时间)=20150717；该日期为游戏“不删档测试”首批上线波次；九游媒体文章称2015-11-26公测、亚瑟/小乔/廉颇等36人上线，两种口径存在差异，置信度下调。该英雄不在官网英雄重塑上线表中。"
+        },
+        {
+          "hero_id": 118,
+          "hero_name": "孙膑",
+          "date": "2015-07-17",
+          "url": "https://pvp.qq.com/zlkdatasys/heroskinlist.json",
+          "confidence": 0.5,
+          "raw_snippet": "\"yxmclb_9965\": \"孙膑\", \"sxsjlb_1516\": \"20150717\"",
+          "notes": "官网英雄资料库 heroskinlist.json 中 yxmclb_9965=孙膑 的 sxsjlb_1516(上线时间)=20150717；该日期为游戏“不删档测试”首批上线波次；九游媒体文章称2015-11-26公测、亚瑟/小乔/廉颇等36人上线，两种口径存在差异，置信度下调。该英雄不在官网英雄重塑上线表中。"
+        },
+        {
+          "hero_id": 119,
+          "hero_name": "扁鹊",
+          "date": "2015-07-17",
+          "url": "https://pvp.qq.com/zlkdatasys/heroskinlist.json",
+          "confidence": 0.5,
+          "raw_snippet": "\"yxmclb_9965\": \"扁鹊\", \"sxsjlb_1516\": \"20150717\"",
+          "notes": "官网英雄资料库 heroskinlist.json 中 yxmclb_9965=扁鹊 的 sxsjlb_1516(上线时间)=20150717；该日期为游戏“不删档测试”首批上线波次；九游媒体文章称2015-11-26公测、亚瑟/小乔/廉颇等36人上线，两种口径存在差异，置信度下调。该英雄不在官网英雄重塑上线表中。"
+        },
+        {
+          "hero_id": 123,
+          "hero_name": "吕布",
+          "date": "2015-12-22",
+          "url": "https://pvp.qq.com/zlkdatasys/heroskinlist.json",
+          "confidence": 0.6,
+          "raw_snippet": "\"yxmclb_9965\": \"吕布\", \"sxsjlb_1516\": \"20151222\"",
+          "notes": "官网英雄资料库 heroskinlist.json 中 yxmclb_9965=吕布 的 sxsjlb_1516(上线时间)=20151222；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。"
+        },
+        {
+          "hero_id": 126,
+          "hero_name": "夏侯惇",
+          "date": "2016-07-19",
+          "url": "https://pvp.qq.com/zlkdatasys/heroskinlist.json",
+          "confidence": 0.6,
+          "raw_snippet": "\"yxmclb_9965\": \"夏侯惇\", \"sxsjlb_1516\": \"20160719\"",
+          "notes": "官网英雄资料库 heroskinlist.json 中 yxmclb_9965=夏侯惇 的 sxsjlb_1516(上线时间)=20160719；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。"
+        },
+        {
+          "hero_id": 127,
+          "hero_name": "甄姬",
+          "date": "2015-07-17",
+          "url": "https://pvp.qq.com/zlkdatasys/heroskinlist.json",
+          "confidence": 0.5,
+          "raw_snippet": "\"yxmclb_9965\": \"甄姬\", \"sxsjlb_1516\": \"20150717\"",
+          "notes": "官网英雄资料库 heroskinlist.json 中 yxmclb_9965=甄姬 的 sxsjlb_1516(上线时间)=20150717；该日期为游戏“不删档测试”首批上线波次；九游媒体文章称2015-11-26公测、亚瑟/小乔/廉颇等36人上线，两种口径存在差异，置信度下调。该英雄不在官网英雄重塑上线表中。"
+        },
+        {
+          "hero_id": 128,
+          "hero_name": "曹操",
+          "date": "2015-11-03",
+          "url": "https://pvp.qq.com/zlkdatasys/heroskinlist.json",
+          "confidence": 0.6,
+          "raw_snippet": "\"yxmclb_9965\": \"曹操\", \"sxsjlb_1516\": \"20151103\"",
+          "notes": "官网英雄资料库 heroskinlist.json 中 yxmclb_9965=曹操 的 sxsjlb_1516(上线时间)=20151103；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。"
+        },
+        {
+          "hero_id": 129,
+          "hero_name": "典韦",
+          "date": "2015-07-17",
+          "url": "https://pvp.qq.com/zlkdatasys/heroskinlist.json",
+          "confidence": 0.5,
+          "raw_snippet": "\"yxmclb_9965\": \"典韦\", \"sxsjlb_1516\": \"20150717\"",
+          "notes": "官网英雄资料库 heroskinlist.json 中 yxmclb_9965=典韦 的 sxsjlb_1516(上线时间)=20150717；该日期为游戏“不删档测试”首批上线波次；九游媒体文章称2015-11-26公测、亚瑟/小乔/廉颇等36人上线，两种口径存在差异，置信度下调。该英雄不在官网英雄重塑上线表中。"
+        },
+        {
+          "hero_id": 131,
+          "hero_name": "李白",
+          "date": "2016-03-01",
+          "url": "https://pvp.qq.com/zlkdatasys/heroskinlist.json",
+          "confidence": 0.6,
+          "raw_snippet": "\"yxmclb_9965\": \"李白\", \"sxsjlb_1516\": \"20160301\"",
+          "notes": "官网英雄资料库 heroskinlist.json 中 yxmclb_9965=李白 的 sxsjlb_1516(上线时间)=20160301；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。"
+        },
+        {
+          "hero_id": 134,
+          "hero_name": "达摩",
+          "date": "2015-09-15",
+          "url": "https://pvp.qq.com/zlkdatasys/heroskinlist.json",
+          "confidence": 0.6,
+          "raw_snippet": "\"yxmclb_9965\": \"达摩\", \"sxsjlb_1516\": \"20150915\"",
+          "notes": "官网英雄资料库 heroskinlist.json 中 yxmclb_9965=达摩 的 sxsjlb_1516(上线时间)=20150915；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。"
+        },
+        {
+          "hero_id": 135,
+          "hero_name": "项羽",
+          "date": "2015-07-17",
+          "url": "https://pvp.qq.com/zlkdatasys/heroskinlist.json",
+          "confidence": 0.5,
+          "raw_snippet": "\"yxmclb_9965\": \"项羽\", \"sxsjlb_1516\": \"20150717\"",
+          "notes": "官网英雄资料库 heroskinlist.json 中 yxmclb_9965=项羽 的 sxsjlb_1516(上线时间)=20150717；该日期为游戏“不删档测试”首批上线波次；九游媒体文章称2015-11-26公测、亚瑟/小乔/廉颇等36人上线，两种口径存在差异，置信度下调。该英雄不在官网英雄重塑上线表中。"
+        },
+        {
+          "hero_id": 136,
+          "hero_name": "武则天",
+          "date": "2015-08-14",
+          "url": "https://pvp.qq.com/zlkdatasys/heroskinlist.json",
+          "confidence": 0.6,
+          "raw_snippet": "\"yxmclb_9965\": \"武则天\", \"sxsjlb_1516\": \"20150814\"",
+          "notes": "官网英雄资料库 heroskinlist.json 中 yxmclb_9965=武则天 的 sxsjlb_1516(上线时间)=20150814；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。"
+        },
+        {
+          "hero_id": 139,
+          "hero_name": "老夫子",
+          "date": "2015-07-17",
+          "url": "https://pvp.qq.com/zlkdatasys/heroskinlist.json",
+          "confidence": 0.5,
+          "raw_snippet": "\"yxmclb_9965\": \"老夫子\", \"sxsjlb_1516\": \"20150717\"",
+          "notes": "官网英雄资料库 heroskinlist.json 中 yxmclb_9965=老夫子 的 sxsjlb_1516(上线时间)=20150717；该日期为游戏“不删档测试”首批上线波次；九游媒体文章称2015-11-26公测、亚瑟/小乔/廉颇等36人上线，两种口径存在差异，置信度下调。该英雄不在官网英雄重塑上线表中。"
+        },
+        {
+          "hero_id": 140,
+          "hero_name": "关羽",
+          "date": "2016-06-28",
+          "url": "https://pvp.qq.com/zlkdatasys/heroskinlist.json",
+          "confidence": 0.6,
+          "raw_snippet": "\"yxmclb_9965\": \"关羽\", \"sxsjlb_1516\": \"20160628\"",
+          "notes": "官网英雄资料库 heroskinlist.json 中 yxmclb_9965=关羽 的 sxsjlb_1516(上线时间)=20160628；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。"
+        },
+        {
+          "hero_id": 141,
+          "hero_name": "貂蝉",
+          "date": "2015-12-17",
+          "url": "https://pvp.qq.com/zlkdatasys/heroskinlist.json",
+          "confidence": 0.6,
+          "raw_snippet": "\"yxmclb_9965\": \"貂蝉\", \"sxsjlb_1516\": \"20151217\"",
+          "notes": "官网英雄资料库 heroskinlist.json 中 yxmclb_9965=貂蝉 的 sxsjlb_1516(上线时间)=20151217；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。"
+        },
+        {
+          "hero_id": 142,
+          "hero_name": "安琪拉",
+          "date": "2015-10-13",
+          "url": "https://pvp.qq.com/zlkdatasys/heroskinlist.json",
+          "confidence": 0.6,
+          "raw_snippet": "\"yxmclb_9965\": \"安琪拉\", \"sxsjlb_1516\": \"20151013\"",
+          "notes": "官网英雄资料库 heroskinlist.json 中 yxmclb_9965=安琪拉 的 sxsjlb_1516(上线时间)=20151013；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。"
+        },
+        {
+          "hero_id": 144,
+          "hero_name": "程咬金",
+          "date": "2015-07-17",
+          "url": "https://pvp.qq.com/zlkdatasys/heroskinlist.json",
+          "confidence": 0.5,
+          "raw_snippet": "\"yxmclb_9965\": \"程咬金\", \"sxsjlb_1516\": \"20150717\"",
+          "notes": "官网英雄资料库 heroskinlist.json 中 yxmclb_9965=程咬金 的 sxsjlb_1516(上线时间)=20150717；该日期为游戏“不删档测试”首批上线波次；九游媒体文章称2015-11-26公测、亚瑟/小乔/廉颇等36人上线，两种口径存在差异，置信度下调。该英雄不在官网英雄重塑上线表中。"
+        },
+        {
+          "hero_id": 146,
+          "hero_name": "露娜",
+          "date": "2015-10-20",
+          "url": "https://pvp.qq.com/zlkdatasys/heroskinlist.json",
+          "confidence": 0.6,
+          "raw_snippet": "\"yxmclb_9965\": \"露娜\", \"sxsjlb_1516\": \"20151020\"",
+          "notes": "官网英雄资料库 heroskinlist.json 中 yxmclb_9965=露娜 的 sxsjlb_1516(上线时间)=20151020；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。"
+        },
+        {
+          "hero_id": 150,
+          "hero_name": "韩信",
+          "date": "2015-07-17",
+          "url": "https://pvp.qq.com/zlkdatasys/heroskinlist.json",
+          "confidence": 0.5,
+          "raw_snippet": "\"yxmclb_9965\": \"韩信\", \"sxsjlb_1516\": \"20150717\"",
+          "notes": "官网英雄资料库 heroskinlist.json 中 yxmclb_9965=韩信 的 sxsjlb_1516(上线时间)=20150717；该日期为游戏“不删档测试”首批上线波次；九游媒体文章称2015-11-26公测、亚瑟/小乔/廉颇等36人上线，两种口径存在差异，置信度下调。该英雄不在官网英雄重塑上线表中。"
+        },
+        {
+          "hero_id": 152,
+          "hero_name": "王昭君",
+          "date": "2015-07-17",
+          "url": "https://pvp.qq.com/zlkdatasys/heroskinlist.json",
+          "confidence": 0.5,
+          "raw_snippet": "\"yxmclb_9965\": \"王昭君\", \"sxsjlb_1516\": \"20150717\"",
+          "notes": "官网英雄资料库 heroskinlist.json 中 yxmclb_9965=王昭君 的 sxsjlb_1516(上线时间)=20150717；该日期为游戏“不删档测试”首批上线波次；九游媒体文章称2015-11-26公测、亚瑟/小乔/廉颇等36人上线，两种口径存在差异，置信度下调。该英雄不在官网英雄重塑上线表中。"
+        },
+        {
+          "hero_id": 153,
+          "hero_name": "兰陵王",
+          "date": "2016-02-16",
+          "url": "https://pvp.qq.com/zlkdatasys/heroskinlist.json",
+          "confidence": 0.6,
+          "raw_snippet": "\"yxmclb_9965\": \"兰陵王\", \"sxsjlb_1516\": \"20160216\"",
+          "notes": "官网英雄资料库 heroskinlist.json 中 yxmclb_9965=兰陵王 的 sxsjlb_1516(上线时间)=20160216；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。"
+        },
+        {
+          "hero_id": 154,
+          "hero_name": "花木兰",
+          "date": "2016-01-01",
+          "url": "https://pvp.qq.com/zlkdatasys/heroskinlist.json",
+          "confidence": 0.6,
+          "raw_snippet": "\"yxmclb_9965\": \"花木兰\", \"sxsjlb_1516\": \"20160101\"",
+          "notes": "官网英雄资料库 heroskinlist.json 中 yxmclb_9965=花木兰 的 sxsjlb_1516(上线时间)=20160101；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。"
+        },
+        {
+          "hero_id": 157,
+          "hero_name": "不知火舞",
+          "date": "2016-05-12",
+          "url": "https://pvp.qq.com/zlkdatasys/heroskinlist.json",
+          "confidence": 0.6,
+          "raw_snippet": "\"yxmclb_9965\": \"不知火舞\", \"sxsjlb_1516\": \"20160512\"",
+          "notes": "官网英雄资料库 heroskinlist.json 中 yxmclb_9965=不知火舞 的 sxsjlb_1516(上线时间)=20160512；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。"
+        },
+        {
+          "hero_id": 162,
+          "hero_name": "娜可露露",
+          "date": "2016-02-22",
+          "url": "https://pvp.qq.com/zlkdatasys/heroskinlist.json",
+          "confidence": 0.6,
+          "raw_snippet": "\"yxmclb_9965\": \"娜可露露\", \"sxsjlb_1516\": \"20160222\"",
+          "notes": "官网英雄资料库 heroskinlist.json 中 yxmclb_9965=娜可露露 的 sxsjlb_1516(上线时间)=20160222；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。"
+        },
+        {
+          "hero_id": 163,
+          "hero_name": "橘右京",
+          "date": "2016-08-30",
+          "url": "https://pvp.qq.com/zlkdatasys/heroskinlist.json",
+          "confidence": 0.6,
+          "raw_snippet": "\"yxmclb_9965\": \"橘右京\", \"sxsjlb_1516\": \"20160830\"",
+          "notes": "官网英雄资料库 heroskinlist.json 中 yxmclb_9965=橘右京 的 sxsjlb_1516(上线时间)=20160830；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。"
+        },
+        {
+          "hero_id": 166,
+          "hero_name": "亚瑟",
+          "date": "2017-07-26",
+          "url": "https://pvp.qq.com/zlkdatasys/heroskinlist.json",
+          "confidence": 0.5,
+          "raw_snippet": "\"yxmclb_9965\": \"亚瑟\", \"sxsjlb_1516\": \"20170726\"",
+          "notes": "官网英雄资料库 heroskinlist.json 中 yxmclb_9965=亚瑟 的 sxsjlb_1516(上线时间)=20170726；该英雄不在官网英雄重塑上线表中，但九游媒体文章称“2015年11月26日王者荣耀上线，亚瑟领衔36位英雄上线”，与官方字段存在口径差异，置信度下调。"
+        },
+        {
+          "hero_id": 168,
+          "hero_name": "牛魔",
+          "date": "2015-11-24",
+          "url": "https://pvp.qq.com/zlkdatasys/heroskinlist.json",
+          "confidence": 0.6,
+          "raw_snippet": "\"yxmclb_9965\": \"牛魔\", \"sxsjlb_1516\": \"20151124\"",
+          "notes": "官网英雄资料库 heroskinlist.json 中 yxmclb_9965=牛魔 的 sxsjlb_1516(上线时间)=20151124；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。"
+        },
+        {
+          "hero_id": 171,
+          "hero_name": "张飞",
+          "date": "2016-01-19",
+          "url": "https://pvp.qq.com/zlkdatasys/heroskinlist.json",
+          "confidence": 0.6,
+          "raw_snippet": "\"yxmclb_9965\": \"张飞\", \"sxsjlb_1516\": \"20160119\"",
+          "notes": "官网英雄资料库 heroskinlist.json 中 yxmclb_9965=张飞 的 sxsjlb_1516(上线时间)=20160119；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。"
+        },
+        {
+          "hero_id": 173,
+          "hero_name": "李元芳",
+          "date": "2016-04-12",
+          "url": "https://pvp.qq.com/zlkdatasys/heroskinlist.json",
+          "confidence": 0.6,
+          "raw_snippet": "\"yxmclb_9965\": \"李元芳\", \"sxsjlb_1516\": \"20160412\"",
+          "notes": "官网英雄资料库 heroskinlist.json 中 yxmclb_9965=李元芳 的 sxsjlb_1516(上线时间)=20160412；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。"
+        },
+        {
+          "hero_id": 174,
+          "hero_name": "虞姬",
+          "date": "2016-05-24",
+          "url": "https://pvp.qq.com/zlkdatasys/heroskinlist.json",
+          "confidence": 0.6,
+          "raw_snippet": "\"yxmclb_9965\": \"虞姬\", \"sxsjlb_1516\": \"20160524\"",
+          "notes": "官网英雄资料库 heroskinlist.json 中 yxmclb_9965=虞姬 的 sxsjlb_1516(上线时间)=20160524；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。"
+        },
+        {
+          "hero_id": 175,
+          "hero_name": "钟馗",
+          "date": "2016-03-24",
+          "url": "https://pvp.qq.com/zlkdatasys/heroskinlist.json",
+          "confidence": 0.6,
+          "raw_snippet": "\"yxmclb_9965\": \"钟馗\", \"sxsjlb_1516\": \"20160324\"",
+          "notes": "官网英雄资料库 heroskinlist.json 中 yxmclb_9965=钟馗 的 sxsjlb_1516(上线时间)=20160324；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。"
+        },
+        {
+          "hero_id": 178,
+          "hero_name": "杨戬",
+          "date": "2016-10-11",
+          "url": "https://pvp.qq.com/zlkdatasys/heroskinlist.json",
+          "confidence": 0.6,
+          "raw_snippet": "\"yxmclb_9965\": \"杨戬\", \"sxsjlb_1516\": \"20161011\"",
+          "notes": "官网英雄资料库 heroskinlist.json 中 yxmclb_9965=杨戬 的 sxsjlb_1516(上线时间)=20161011；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。"
+        },
+        {
+          "hero_id": 180,
+          "hero_name": "哪吒",
+          "date": "2017-01-12",
+          "url": "https://pvp.qq.com/zlkdatasys/heroskinlist.json",
+          "confidence": 0.6,
+          "raw_snippet": "\"yxmclb_9965\": \"哪吒\", \"sxsjlb_1516\": \"20170112\"",
+          "notes": "官网英雄资料库 heroskinlist.json 中 yxmclb_9965=哪吒 的 sxsjlb_1516(上线时间)=20170112；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。"
+        },
+        {
+          "hero_id": 183,
+          "hero_name": "雅典娜",
+          "date": "2016-08-02",
+          "url": "https://pvp.qq.com/zlkdatasys/heroskinlist.json",
+          "confidence": 0.6,
+          "raw_snippet": "\"yxmclb_9965\": \"雅典娜\", \"sxsjlb_1516\": \"20160802\"",
+          "notes": "官网英雄资料库 heroskinlist.json 中 yxmclb_9965=雅典娜 的 sxsjlb_1516(上线时间)=20160802；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。"
+        },
+        {
+          "hero_id": 186,
+          "hero_name": "太乙真人",
+          "date": "2016-11-24",
+          "url": "https://pvp.qq.com/zlkdatasys/heroskinlist.json",
+          "confidence": 0.6,
+          "raw_snippet": "\"yxmclb_9965\": \"太乙真人\", \"sxsjlb_1516\": \"20161124\"",
+          "notes": "官网英雄资料库 heroskinlist.json 中 yxmclb_9965=太乙真人 的 sxsjlb_1516(上线时间)=20161124；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。"
+        },
+        {
+          "hero_id": 187,
+          "hero_name": "东皇太一",
+          "date": "2017-03-30",
+          "url": "https://pvp.qq.com/zlkdatasys/heroskinlist.json",
+          "confidence": 0.6,
+          "raw_snippet": "\"yxmclb_9965\": \"东皇太一\", \"sxsjlb_1516\": \"20170330\"",
+          "notes": "官网英雄资料库 heroskinlist.json 中 yxmclb_9965=东皇太一 的 sxsjlb_1516(上线时间)=20170330；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。"
+        },
+        {
+          "hero_id": 190,
+          "hero_name": "诸葛亮",
+          "date": "2017-01-12",
+          "url": "https://pvp.qq.com/zlkdatasys/heroskinlist.json",
+          "confidence": 0.6,
+          "raw_snippet": "\"yxmclb_9965\": \"诸葛亮\", \"sxsjlb_1516\": \"20170112\"",
+          "notes": "官网英雄资料库 heroskinlist.json 中 yxmclb_9965=诸葛亮 的 sxsjlb_1516(上线时间)=20170112；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。"
+        },
+        {
+          "hero_id": 191,
+          "hero_name": "大乔",
+          "date": "2017-02-28",
+          "url": "https://pvp.qq.com/zlkdatasys/heroskinlist.json",
+          "confidence": 0.6,
+          "raw_snippet": "\"yxmclb_9965\": \"大乔\", \"sxsjlb_1516\": \"20170228\"",
+          "notes": "官网英雄资料库 heroskinlist.json 中 yxmclb_9965=大乔 的 sxsjlb_1516(上线时间)=20170228；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。"
+        },
+        {
+          "hero_id": 192,
+          "hero_name": "黄忠",
+          "date": "2017-02-08",
+          "url": "https://pvp.qq.com/zlkdatasys/heroskinlist.json",
+          "confidence": 0.6,
+          "raw_snippet": "\"yxmclb_9965\": \"黄忠\", \"sxsjlb_1516\": \"20170208\"",
+          "notes": "官网英雄资料库 heroskinlist.json 中 yxmclb_9965=黄忠 的 sxsjlb_1516(上线时间)=20170208；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。"
+        },
+        {
+          "hero_id": 549,
+          "hero_name": "心魔六耳",
+          "date": "2026-06-25",
+          "url": "https://pvp.qq.com/zlkdatasys/heroskinlist.json",
+          "confidence": 0.6,
+          "raw_snippet": "\"yxmclb_9965\": \"心魔六耳\", \"sxsjlb_1516\": \"20260625\"",
+          "notes": "官网英雄资料库 heroskinlist.json 中 yxmclb_9965=心魔六耳 的 sxsjlb_1516(上线时间)=20260625；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。"
+        },
+        {
+          "hero_id": 584,
+          "hero_name": "元流之子(射手)",
+          "date": "2025-04-23",
+          "url": "https://pvp.qq.com/zlkdatasys/heroskinlist.json",
+          "confidence": 0.6,
+          "raw_snippet": "\"yxmclb_9965\": \"元流之子(射手)\", \"sxsjlb_1516\": \"20250423\"",
+          "notes": "官网英雄资料库 heroskinlist.json 中 yxmclb_9965=元流之子(射手) 的 sxsjlb_1516(上线时间)=20250423；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。"
+        },
+        {
+          "hero_id": 585,
+          "hero_name": "元流之子(辅助)",
+          "date": "2025-10-09",
+          "url": "https://pvp.qq.com/zlkdatasys/heroskinlist.json",
+          "confidence": 0.6,
+          "raw_snippet": "\"yxmclb_9965\": \"元流之子(辅助)\", \"sxsjlb_1516\": \"20251009\"",
+          "notes": "官网英雄资料库 heroskinlist.json 中 yxmclb_9965=元流之子(辅助) 的 sxsjlb_1516(上线时间)=20251009；该英雄不在官网英雄重塑上线表 data_zlk_yxzslby.json 中，按首次上线日期采信。"
+        }
+      ]
+    },
+    {
+      "source_id": "media_9game_launch_summary",
+      "type": "media_article",
+      "name": "九游《王者荣耀》英雄上线时间介绍-历年新英雄发布汇总",
+      "domain": "a.9game.cn",
+      "url": "https://a.9game.cn/wzry/11637025.html",
+      "fetched_at": "2026-11-21T12:31:00+08:00",
+      "method": "头条搜索发现该文章，正文抓取后仅文字部分可用；逐年明细在原站以图片呈现且图片已丢失，无法 OCR。仅文字可核查片段用于口径交叉说明，未作为新增日期写入 CSV（除用于说明 2015-07-17 / 2015-11-26 口径差异）。",
+      "evidence": [
+        {
+          "raw_snippet": "2015年11月26日王者荣耀上线，亚瑟领衔36位英雄上线，分别是亚瑟、小乔、廉颇等，如图所示，之后又上线了孙悟空等四位英雄，共出40位英雄。",
+          "notes": "媒体口径：公测日 2015-11-26，首批 36 英雄含亚瑟/小乔/廉颇。与官网 heroskinlist 的 20150717（不删档测试）口径不同，已在相关行 notes 中标明。"
+        },
+        {
+          "raw_snippet": "2016年1月1日花木兰上线，之后陆续出了19位英雄，如图所示，2016年一共出了20位英雄。",
+          "notes": "媒体口径与官网 heroskinlist 的 sxsjlb_1516=20160101 一致，交叉印证花木兰首次上线日。"
+        }
+      ]
+    },
+    {
+      "source_id": "attempted_other_sources",
+      "fetched_at": "2026-11-21T02:17:16+08:00",
+      "attempts": [
+        {
+          "site": "中文维基百科",
+          "result": "连接超时"
+        },
+        {
+          "site": "英文维基百科",
+          "result": "fetch failed"
+        },
+        {
+          "site": "百度百科",
+          "result": "403 安全验证"
+        },
+        {
+          "site": "灰机/B站WIKI/Fandom",
+          "result": "403/567/fetch failed"
+        },
+        {
+          "site": "搜狗搜索",
+          "result": "逐英雄查询返回反爬验证页"
+        },
+        {
+          "site": "360搜索",
+          "result": "结果被截断，无可用日期表"
+        },
+        {
+          "site": "Bing搜索",
+          "result": "中文分词异常、英文结果不相关"
+        },
+        {
+          "site": "九游/游民星空/TapTap/GitHub",
+          "result": "无逐英雄上线日期字段"
+        },
+        {
+          "site": "Wayback Machine / archive.org",
+          "result": "CDX API 与 availability API 均连接超时，无法访问"
+        },
+        {
+          "site": "DuckDuckGo HTML",
+          "result": "fetch failed"
+        },
+        {
+          "site": "Yandex",
+          "result": "SmartCaptcha 人机验证"
+        },
+        {
+          "site": "Google 搜索",
+          "result": "连接超时"
+        },
+        {
+          "site": "cn.bing.com RSS/HTML",
+          "result": "中文查询被忽略，返回泛化官网结果，无法用于逐英雄检索"
+        },
+        {
+          "site": "搜狗/神马搜索",
+          "result": "反爬拦截页"
+        },
+        {
+          "site": "头条搜索 so.toutiao.com",
+          "result": "可用；发现九游汇总文与官网爆料站，但九游逐年明细图为失效图片；由此定位到官网 zlkdatasys 数据接口（本次突破）"
+        }
+      ],
+      "result": "第三方搜索引擎仍不可用于逐英雄日期；本次通过头条搜索定位到官网结构化数据接口，补齐 70 条。"
+    }
+  ],
+  "research_date_v2": "2026-11-21T12:40:00+08:00",
+  "coverage_v2": {
+    "numerator": 117,
+    "denominator": 133,
+    "ratio": "88.0%",
+    "new_rows_added": 70,
+    "remaining_unfilled": 16,
+    "threshold_127_reached": false,
+    "note": "16 位英雄官网仅给出“重塑上线”日期，不能冒充首次上线日期，按规则留空。"
+  }
+}

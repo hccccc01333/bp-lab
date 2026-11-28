@@ -1,0 +1,16 @@
+ABILITIES
+ hero_id hero_name title official_role release_date  生存能力  攻击伤害  技能效果  上手难度    skill_names                                                  source_url         captured_at
+     646      刀锋宝贝  绝命锋影            刺客   2026.11.17    40    50    60    40 刺杀|半月斩|掷刀术|暗杀术 https://pvp.qq.com/web201605/herodetail/daofengbaobei.shtml 2026-11-18T11:58:55
+
+LANES
+ hero_id raw_id name identity_kind lanes  n_lanes  in_tencent_index               availability
+     646    646 刀锋宝贝 standard_hero     J        1              True cn_public_roster_reference
+
+RELATIONS
+    relation  rank  other_id other_name other_role                                      note
+countered_by     1       156         张良         中路                   张良的大招能够限制刀锋宝贝的进场时机和收割能力
+countered_by     2       150         韩信         打野 韩信大招的免伤能够很好的克制刀锋宝贝的爆发伤害；同时高机动性也能够拉扯牵制刀锋宝贝
+    counters     1       112       鲁班七号        发育路         鲁班七号缺少保命手段，且没有位移，刀锋宝贝很容易切入，造成较大威胁
+    counters     2       125         元歌        对抗路                 元歌身板较脆，刀锋宝贝的高额爆发伤害很容易将其击杀
+     partner     1       505          瑶         游走 瑶的真实护盾和1技能的控制能够为刀锋宝贝提供额外的容错率和弥补其缺失的控制留人能力
+     partner     2       312        沈梦溪         中路            沈梦溪的远程消耗能够很好的配合刀锋宝贝的高额爆发打出收割能力

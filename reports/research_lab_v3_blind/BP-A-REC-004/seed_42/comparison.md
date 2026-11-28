@@ -1,0 +1,36 @@
+# Experiment BP-A-REC-004 — two_tower
+
+- **Verdict:** `no_gain`
+- **Status:** `ok`
+- **Primary metric:** top3
+- **Baseline:** A01_frequency (source: archived A01 predictions (reports\research_lab_v3_blind\BP-A-REC-001\seed_42\predictions.parquet))
+- **Paired delta:** -0.04375 CI [-0.0844, -0.0072], clusters=8
+- **Sign test:** {'positive': 2, 'negative': 4, 'ties': 2, 'p': 0.6875, 'alternative': 'two-sided'}
+
+## DATA vs RESULTS separated
+
+- DATA: dataset `bp_dataset_v1`, split `forward_v1`, ruleset `kpl_global_bp`, validity `dual_corpus/rework_tier_b`, candidate pool `full_legal_pool`, synthetic=False, cutoff `2026-10-27`.
+- PROTOCOL: origin `NOV_BLIND`, seed `42`, seeds_planned `[42, 43, 44]`, max_train_tasks `50000`, blind_test `True`, eval corpus `data\processed\games_with_nov.parquet`.
+- CORPUS: `data\processed\hero_reworks\games_valid_tier_b.parquet (sha256:9b41cbc7771ff4e8)`, games dropped by validity filter: 7407, meta rates `lagged`, version audit stale slots 36608.
+- CORPUS PROVENANCE: {'train_val': 'D:\\Projects\\KPLBPagentRL\\data\\processed\\hero_reworks\\games_valid_tier_b.parquet (sha256:9b41cbc7771ff4e8)', 'eval': 'data\\processed\\games_with_nov.parquet (sha256:809dd69282dd5936)'}.
+- RESULTS: top3 `0.24431818181818182`, NLL `4.719510262357965`, coverage `1.0`. Absolute values are only comparable inside this protocol.
+
+## Caveats
+
+- meta_rate_mode=lagged: per-decision as-of rates, no full-corpus meta leak
+- custom split_windows: leakage audit uses the override windows
+- audit_leakage deferred: no tasks supplied to preflight
+- dual-corpus benchmark: train/val from data\processed\hero_reworks\games_valid_tier_b.parquet (sha256:9b41cbc7771ff4e8), evaluation split from data\processed\games_with_nov.parquet (sha256:809dd69282dd5936). No single-corpus rework-tier claim is made.
+- meta_rate_mode=lagged: per-decision as-of pick/ban rates replace heroes.parquet full-corpus rates
+- validity=dual_corpus/rework_tier_b: stale_game_rate=0.000, n_games_dropped=7407
+- [train] 2023042101 g1: incomplete ban list
+- [train] 2025071902 g2: incomplete ban list
+- [train] 2026042503 g3: incomplete ban list
+- [train] 2026042601 g4: incomplete ban list
+- [train] 2026062701 g4: incomplete ban list
+- [train] 2026071003 g4: incomplete ban list
+- [train] 2026073001 g5: incomplete ban list
+- [train] 2026081401 g5: incomplete ban list
+- [train] blind_game7=True but the offline corpus has no usable 3-3 game-7 records (only 2 game_no=7 rows, none blind); use --synthetic --blind-game7 to exercise the BlindPickState path.
+- [val] blind_game7=True but the offline corpus has no usable 3-3 game-7 records (only 2 game_no=7 rows, none blind); use --synthetic --blind-game7 to exercise the BlindPickState path.
+- [test] blind_game7=True but the offline corpus has no usable 3-3 game-7 records (only 2 game_no=7 rows, none blind); use --synthetic --blind-game7 to exercise the BlindPickState path.

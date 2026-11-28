@@ -1,0 +1,98 @@
+{
+  "n_unique_combos": 79,
+  "kpl_peak_month_counts": {
+    "2025-02": 6,
+    "2025-03": 6,
+    "2025-04": 3,
+    "2025-06": 5,
+    "2025-08": 4,
+    "2025-10": 3,
+    "2025-12": 5,
+    "2026-01": 10,
+    "2026-02": 6,
+    "2026-03": 2,
+    "2026-07": 26,
+    "2026-10": 3
+  },
+  "did_all": {
+    "n": 79,
+    "n_recent": 46,
+    "n_old": 33,
+    "mean_recent": 0.0894,
+    "mean_old": -0.135,
+    "diff": 0.2244,
+    "welch_p": 0.241,
+    "mannwhitney_p": 0.17482,
+    "permutation_p": 0.21976
+  },
+  "did_obs_ge20": {
+    "n": 54,
+    "n_recent": 38,
+    "n_old": 16,
+    "mean_recent": 0.0423,
+    "mean_old": -0.1862,
+    "diff": 0.2285,
+    "welch_p": 0.27268,
+    "mannwhitney_p": 0.35822,
+    "permutation_p": 0.25175
+  },
+  "did_obs_ge50": {
+    "n": 24,
+    "n_recent": 19,
+    "n_old": 5,
+    "mean_recent": 0.1184,
+    "mean_old": -0.1736,
+    "diff": 0.292,
+    "welch_p": 0.34958,
+    "mannwhitney_p": 0.3306,
+    "permutation_p": 0.36253
+  },
+  "spearman_kpl_recent_activity_vs_lift_change": {
+    "rho": 0.1496,
+    "p": 0.18813,
+    "n": 79
+  },
+  "spearman_kpl_recent_activity_vs_raw_rate_change": {
+    "rho": 0.0512,
+    "p": 0.65415,
+    "n": 79
+  },
+  "counter_window_note": {
+    "labelled_games": 5952,
+    "w1": {
+      "n_pairs": 19,
+      "agrees": 13,
+      "rate": 0.6842,
+      "ci": [
+        0.4601,
+        0.8464
+      ],
+      "n_headtohead": 525
+    },
+    "w2": {
+      "n_pairs": 20,
+      "agrees": 7,
+      "rate": 0.35,
+      "ci": [
+        0.1812,
+        0.5671
+      ],
+      "n_headtohead": 14648
+    },
+    "w3": {
+      "n_pairs": 0,
+      "agrees": 0,
+      "rate": null,
+      "ci": null,
+      "n_headtohead": 0
+    },
+    "reason": "load_fresh_labeled() joins peak_bp_fresh to player_bp_peak (winCamp); player_bp_peak ends 2026-11-10, so 11-11..11-19 has NO true team-win label. Using fresh.target_won would be the target_won trap (account win, not team win)."
+  },
+  "counter_paired_W1_W2": {
+    "n": 19,
+    "improved": 4,
+    "degraded": 10,
+    "unchanged": 5,
+    "mcnemar_p": 0.17957
+  }
+}

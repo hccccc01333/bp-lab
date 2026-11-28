@@ -1,0 +1,106 @@
+{
+  "status": "D21_design_only",
+  "no_causal_claim": true,
+  "assumptions": {
+    "alpha": 0.05,
+    "power_target": 0.8,
+    "p0": 0.5,
+    "randomization": "player-level 1:1",
+    "test": "two-sided two-proportion z"
+  },
+  "A_basic_sample_size": {
+    "+2pp": {
+      "n_per_arm_analytic": 9808,
+      "total_players": 19616,
+      "monte_carlo_power": 0.785
+    },
+    "+3pp": {
+      "n_per_arm_analytic": 4357,
+      "total_players": 8714,
+      "monte_carlo_power": 0.792
+    },
+    "+5pp": {
+      "n_per_arm_analytic": 1566,
+      "total_players": 3132,
+      "monte_carlo_power": 0.805
+    },
+    "type_I_error_at_n_for_2pp": 0.053
+  },
+  "B_cluster_adjustment_for_2pp": {
+    "games_per_player_2": {
+      "icc_0.05": {
+        "design_effect": 1.05,
+        "n_players_per_arm": 10299,
+        "total_games_per_arm": 20598
+      },
+      "icc_0.1": {
+        "design_effect": 1.1,
+        "n_players_per_arm": 10789,
+        "total_games_per_arm": 21578
+      },
+      "icc_0.2": {
+        "design_effect": 1.2,
+        "n_players_per_arm": 11770,
+        "total_games_per_arm": 23540
+      }
+    },
+    "games_per_player_3": {
+      "icc_0.05": {
+        "design_effect": 1.1,
+        "n_players_per_arm": 10789,
+        "total_games_per_arm": 32367
+      },
+      "icc_0.1": {
+        "design_effect": 1.2,
+        "n_players_per_arm": 11770,
+        "total_games_per_arm": 35310
+      },
+      "icc_0.2": {
+        "design_effect": 1.4,
+        "n_players_per_arm": 13732,
+        "total_games_per_arm": 41196
+      }
+    },
+    "games_per_player_5": {
+      "icc_0.05": {
+        "design_effect": 1.2,
+        "n_players_per_arm": 11770,
+        "total_games_per_arm": 58850
+      },
+      "icc_0.1": {
+        "design_effect": 1.4,
+        "n_players_per_arm": 13732,
+        "total_games_per_arm": 68660
+      },
+      "icc_0.2": {
+        "design_effect": 1.8,
+        "n_players_per_arm": 17655,
+        "total_games_per_arm": 88275
+      }
+    }
+  },
+  "C_adoption_dilution": {
+    "adoption_30pct": {
+      "itt_effect_if_conditional_2pp": 0.006,
+      "n_per_arm_to_detect_that_itt": 109009
+    },
+    "adoption_50pct": {
+      "itt_effect_if_conditional_2pp": 0.01,
+      "n_per_arm_to_detect_that_itt": 39241
+    },
+    "adoption_70pct": {
+      "itt_effect_if_conditional_2pp": 0.014,
+      "n_per_arm_to_detect_that_itt": 20019
+    }
+  },
+  "D_offline_baseline_audit": {
+    "execution_games": 3581,
+    "win_rate": 0.5,
+    "players": 14635,
+    "players_ge2_games": 6660,
+    "observed_winrate_var": 0.08915,
+    "binomial_expected_var": 0.0497,
+    "overdispersion_ratio": 1.794,
+    "note": "离线只能估基线/离散度；无法随机化，不能替代 RCT"
+  }
+}

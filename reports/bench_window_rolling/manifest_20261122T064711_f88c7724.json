@@ -1,0 +1,73 @@
+{
+  "protocol": "docs/prereg_window_rolling.md",
+  "status": "DIAGNOSTIC_ONLY",
+  "created_at": "2026-11-21T22:46:16.782045+00:00",
+  "contract_status": "dataset_quality=degraded; audit item 1 blocked; see reports/version_integrity/certification_progress_20261121.md",
+  "scope": "A-layer agreement with reconstructed coach actions only; no win-rate claim",
+  "origins": [
+    {
+      "id": "O1",
+      "start": "2026-04-01",
+      "end": "2026-05-01",
+      "as_of": "2026-04-30"
+    },
+    {
+      "id": "O2",
+      "start": "2026-06-01",
+      "end": "2026-07-01",
+      "as_of": "2026-06-30"
+    },
+    {
+      "id": "O3",
+      "start": "2026-08-01",
+      "end": "2026-09-01",
+      "as_of": "2026-08-31"
+    },
+    {
+      "id": "O4",
+      "start": "2026-10-01",
+      "end": "2026-11-01",
+      "as_of": "2026-10-31"
+    }
+  ],
+  "algorithms": [
+    "meta_prior",
+    "meta_prior_lagged_91m",
+    "recent_window_prior"
+  ],
+  "baseline": "meta_prior_lagged_91m",
+  "seeds": [
+    42,
+    43,
+    44,
+    45
+  ],
+  "n_boot": 2000,
+  "sample": 100000,
+  "runs": {
+    "O1": {
+      "start": "2026-04-01",
+      "end": "2026-05-01",
+      "as_of": "2026-04-30",
+      "json": "reports\\bench_window_rolling\\O1\\bench_20261122T064616_fc7bda84.json"
+    },
+    "O2": {
+      "start": "2026-06-01",
+      "end": "2026-07-01",
+      "as_of": "2026-06-30",
+      "json": "reports\\bench_window_rolling\\O2\\bench_20261122T064627_09d0a894.json"
+    },
+    "O3": {
+      "start": "2026-08-01",
+      "end": "2026-09-01",
+      "as_of": "2026-08-31",
+      "json": "reports\\bench_window_rolling\\O3\\bench_20261122T064640_f70cae0b.json"
+    },
+    "O4": {
+      "start": "2026-10-01",
+      "end": "2026-11-01",
+      "as_of": "2026-10-31",
+      "json": "reports\\bench_window_rolling\\O4\\bench_20261122T064654_8e13cc2f.json"
+    }
+  }
+}

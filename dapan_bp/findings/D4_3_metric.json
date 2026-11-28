@@ -1,0 +1,183 @@
+{
+  "study": "D4.3",
+  "data": {
+    "universe_games": 2976,
+    "universe_rows": 59520,
+    "date_min": "2026-10-18",
+    "date_max": "2026-11-10",
+    "n_days": 23,
+    "win_team_source": "player_bp_peak.winCamp (1=blue,2=red)",
+    "small_sample": {
+      "unit": "hero-day",
+      "hero_day_cells": 2111,
+      "cells_pick_le3_raw1": 248,
+      "cells_pick1_raw1": 167,
+      "frac_cells": 0.11747986736144007,
+      "median_hero_picks_full_window": 165
+    }
+  },
+  "results": {
+    "stability": {
+      "pick_lag1": {
+        "n": 14,
+        "median_rho": 0.9955347741353797
+      },
+      "pick_lag3": {
+        "n": 12,
+        "median_rho": 0.981914210053217
+      },
+      "pick_lag7": {
+        "n": 8,
+        "median_rho": 0.9474489294380453
+      },
+      "ban_lag1": {
+        "n": 14,
+        "median_rho": 0.9920936346031619
+      },
+      "ban_lag3": {
+        "n": 12,
+        "median_rho": 0.976759708798038
+      },
+      "ban_lag7": {
+        "n": 8,
+        "median_rho": 0.9079031168537582
+      },
+      "win_lag1": {
+        "n": 14,
+        "median_rho": 0.8488926057207431
+      },
+      "win_lag3": {
+        "n": 12,
+        "median_rho": 0.5466032965509594
+      },
+      "win_lag7": {
+        "n": 8,
+        "median_rho": 0.02377716665776922
+      }
+    },
+    "predictiveness": {
+      "pick": {
+        "n": 8,
+        "median_rho": 0.9474489294380453,
+        "iqr": [
+          0.9186410592255743,
+          0.9611554113812167
+        ],
+        "median_prec10": 1.0,
+        "frac_rho_pos": 1.0
+      },
+      "ban": {
+        "n": 8,
+        "median_rho": 0.8037238182646214,
+        "iqr": [
+          0.7705256191662968,
+          0.8285204204489998
+        ],
+        "median_prec10": 0.5,
+        "frac_rho_pos": 1.0
+      },
+      "win": {
+        "n": 8,
+        "median_rho": 0.013412326594786094,
+        "iqr": [
+          -0.0036216327299789883,
+          0.03661675650506053
+        ],
+        "median_prec10": 0.1,
+        "frac_rho_pos": 0.625
+      },
+      "trank_leaky": {
+        "n": 8,
+        "median_rho": 0.41787008250011237,
+        "iqr": [
+          0.41319115107502996,
+          0.42209891724049453
+        ],
+        "median_prec10": 0.8,
+        "frac_rho_pos": 1.0
+      },
+      "trank_asof": {
+        "n": 8,
+        "median_rho": 0.37799675896691753,
+        "iqr": [
+          0.3761317181038963,
+          0.3895116483166309
+        ],
+        "median_prec10": 0.7,
+        "frac_rho_pos": 1.0
+      }
+    },
+    "shrinkage_sensitivity": [
+      {
+        "m": 0,
+        "median_rho": 0.04608503421502248,
+        "median_prec10": 0.0,
+        "n": 8
+      },
+      {
+        "m": 10,
+        "median_rho": 0.025607604118826295,
+        "median_prec10": 0.05,
+        "n": 8
+      },
+      {
+        "m": 20,
+        "median_rho": 0.013412326594786094,
+        "median_prec10": 0.1,
+        "n": 8
+      },
+      {
+        "m": 50,
+        "median_rho": 0.012597670144780339,
+        "median_prec10": 0.25,
+        "n": 8
+      }
+    ],
+    "split_half_reliability": {
+      "pick": {
+        "rho": 0.9476762264834242,
+        "n": 133
+      },
+      "ban": {
+        "rho": 0.8988211180263076,
+        "n": 133
+      },
+      "win": {
+        "rho": 0.12939241407004162,
+        "n": 129
+      }
+    }
+  },
+  "findings": [
+    {
+      "id": "D4.3-SHRINK",
+      "type": "负",
+      "conclusion": "单日口径小样本裸胜率=1.0 大量存在，必须收缩",
+      "数字": "hero-day 单元 248/2,111 (11.7%) 满足 pick≤3 且 raw=1.0；m=20 时 n=1,w=1 shrunk=0.524",
+      "深挖": "m 敏感性见 §4（m↑则 P@10↑但ρ略降，权衡）；下步用 Beta-Binomial 估计全局先验替代固定 0.5。"
+    },
+    {
+      "id": "D4.3-METRIC",
+      "type": "待验证",
+      "conclusion": "pick_rate 的预测力含自身惯性，需与 ban/win 区分",
+      "数字": "评估日 8；各口径中位ρ见 D4_3_metric.json.predictiveness",
+      "深挖": "检验 tRank 泄漏、加基线（只用上一期 pick 的 naive 预测）对照。"
+    }
+  ],
+  "caveats": [
+    "U 只包含能与 peak 关联的对局（63% of fresh），可能有选择偏差（爬取登录态覆盖）。",
+    "win_rate 用 pick 行归属阵营的胜负；fresh 中未关联到 peak 的对局无胜方信息，被排除。",
+    "tRank 只有 2 个快照且各 40 英雄有值，as-of 评估样本极少，结论不稳。",
+    "Precision@10 的 future top20 定义依赖英雄全集（134），非榜单 94，口径与 prior 不同。"
+  ],
+  "leak_audit": [
+    {
+      "metric": "tRank",
+      "leaky_median_rho": 0.41787008250011237,
+      "asof_median_rho": 0.37799675896691753,
+      "verdict": "honest_asof_impossible",
+      "last_eval_date": "2026-11-03",
+      "note": "两份 prior 快照均为 11-04/05 更新，晚于所有评估日；tRank 预测力数字只能当'榜单之间一致性'，不可当 as-of 预测力"
+    }
+  ]
+}

@@ -1,0 +1,499 @@
+{
+  "study": "D4.1",
+  "data": {
+    "old_snapshot": "dapan_prior_20261105.parquet",
+    "new_snapshot": "dapan_prior.parquet",
+    "old_update_time": [
+      20261104,
+      20261104
+    ],
+    "new_update_time": [
+      20261104,
+      20261105
+    ],
+    "interval_days": 1,
+    "n_heroes": 94,
+    "top_k_per_segment": 10,
+    "nan_policy": "pairwise complete (unlisted heroes excluded)",
+    "fresh": {
+      "rows": 93760,
+      "games": 4688,
+      "dates": 32,
+      "date_min": "2026-10-18",
+      "date_max": "2026-11-19",
+      "daily_games_median": 100
+    }
+  },
+  "results": {
+    "snapshot_1day": [
+      {
+        "segment": "all",
+        "metric": "win_rate",
+        "rho": 0.9978713032174197,
+        "ci95": [
+          0.991739051919513,
+          0.9996400467555415
+        ],
+        "n": 74,
+        "p": 4.028965539676813e-87
+      },
+      {
+        "segment": "all",
+        "metric": "pick_rate",
+        "rho": 0.9993337234808877,
+        "ci95": [
+          0.9967113586074741,
+          0.9999824154369047
+        ],
+        "n": 74,
+        "p": 2.854173102744398e-105
+      },
+      {
+        "segment": "all",
+        "metric": "ban_rate",
+        "rho": 0.9999674992281068,
+        "ci95": [
+          0.9995467673608945,
+          1.0
+        ],
+        "n": 74,
+        "p": 1.7249548152502423e-152
+      },
+      {
+        "segment": "all",
+        "metric": "t_rank",
+        "rho": 0.9999999999999999,
+        "ci95": [
+          0.9999999999999998,
+          1.0
+        ],
+        "n": 41,
+        "p": 7.231169149086814e-307
+      },
+      {
+        "segment": "peak",
+        "metric": "win_rate",
+        "rho": 0.9551755255426487,
+        "ci95": [
+          0.85816550218598,
+          0.9973947841146501
+        ],
+        "n": 68,
+        "p": 1.315104108305062e-36
+      },
+      {
+        "segment": "peak",
+        "metric": "pick_rate",
+        "rho": 0.975448490532789,
+        "ci95": [
+          0.9311250360702746,
+          0.9995913497110482
+        ],
+        "n": 68,
+        "p": 4.2711299142243445e-45
+      },
+      {
+        "segment": "peak",
+        "metric": "ban_rate",
+        "rho": 0.9733663855275926,
+        "ci95": [
+          0.9041783945681283,
+          1.0
+        ],
+        "n": 68,
+        "p": 6.066549124752916e-44
+      },
+      {
+        "segment": "peak",
+        "metric": "t_rank",
+        "rho": 0.9540097142428459,
+        "ci95": [
+          0.8634178260227395,
+          1.0
+        ],
+        "n": 40,
+        "p": 1.7653727865513744e-21
+      },
+      {
+        "segment": "top",
+        "metric": "win_rate",
+        "rho": 0.9867733803321318,
+        "ci95": [
+          0.9558158315104509,
+          0.999128201670927
+        ],
+        "n": 71,
+        "p": 2.9017702376310593e-56
+      },
+      {
+        "segment": "top",
+        "metric": "pick_rate",
+        "rho": 0.9898590032226389,
+        "ci95": [
+          0.962724436463838,
+          0.9999723430916104
+        ],
+        "n": 71,
+        "p": 3.194438717566818e-60
+      },
+      {
+        "segment": "top",
+        "metric": "ban_rate",
+        "rho": 0.9661778538237883,
+        "ci95": [
+          0.8864627585353951,
+          1.0
+        ],
+        "n": 71,
+        "p": 2.414776630522194e-42
+      },
+      {
+        "segment": "top",
+        "metric": "t_rank",
+        "rho": 1.0,
+        "ci95": [
+          0.9999999999999998,
+          1.0
+        ],
+        "n": 39,
+        "p": 0.0
+      },
+      {
+        "segment": "match",
+        "metric": "win_rate",
+        "rho": 0.9228414946879344,
+        "ci95": [
+          0.8324742964531359,
+          0.9638914031862779
+        ],
+        "n": 43,
+        "p": 1.3748005489361084e-18
+      },
+      {
+        "segment": "match",
+        "metric": "pick_rate",
+        "rho": 0.9988287000260941,
+        "ci95": [
+          0.9945582667457793,
+          0.9996700486155395
+        ],
+        "n": 43,
+        "p": 1.4688640658891757e-55
+      },
+      {
+        "segment": "match",
+        "metric": "ban_rate",
+        "rho": 0.9986773199979372,
+        "ci95": [
+          0.9942585037323376,
+          0.9996973365303181
+        ],
+        "n": 43,
+        "p": 1.772133659563661e-54
+      },
+      {
+        "segment": "match",
+        "metric": "t_rank",
+        "rho": 1.0,
+        "ci95": [
+          0.9999999999999998,
+          1.0
+        ],
+        "n": 43,
+        "p": 0.0
+      }
+    ],
+    "top10_turnover": [
+      {
+        "segment": "all",
+        "metric": "win_rate",
+        "intersection": 74,
+        "jaccard": 1.0,
+        "entrants": [],
+        "n_exit": 0
+      },
+      {
+        "segment": "all",
+        "metric": "pick_rate",
+        "intersection": 74,
+        "jaccard": 1.0,
+        "entrants": [],
+        "n_exit": 0
+      },
+      {
+        "segment": "all",
+        "metric": "ban_rate",
+        "intersection": 74,
+        "jaccard": 1.0,
+        "entrants": [],
+        "n_exit": 0
+      },
+      {
+        "segment": "all",
+        "metric": "t_rank",
+        "intersection": 41,
+        "jaccard": 1.0,
+        "entrants": [],
+        "n_exit": 0
+      },
+      {
+        "segment": "peak",
+        "metric": "win_rate",
+        "intersection": 68,
+        "jaccard": 1.0,
+        "entrants": [],
+        "n_exit": 0
+      },
+      {
+        "segment": "peak",
+        "metric": "pick_rate",
+        "intersection": 68,
+        "jaccard": 1.0,
+        "entrants": [],
+        "n_exit": 0
+      },
+      {
+        "segment": "peak",
+        "metric": "ban_rate",
+        "intersection": 68,
+        "jaccard": 1.0,
+        "entrants": [],
+        "n_exit": 0
+      },
+      {
+        "segment": "peak",
+        "metric": "t_rank",
+        "intersection": 40,
+        "jaccard": 0.975609756097561,
+        "entrants": [],
+        "n_exit": 1
+      },
+      {
+        "segment": "top",
+        "metric": "win_rate",
+        "intersection": 71,
+        "jaccard": 0.9861111111111112,
+        "entrants": [
+          "艾琳"
+        ],
+        "n_exit": 0
+      },
+      {
+        "segment": "top",
+        "metric": "pick_rate",
+        "intersection": 71,
+        "jaccard": 0.9861111111111112,
+        "entrants": [
+          "艾琳"
+        ],
+        "n_exit": 0
+      },
+      {
+        "segment": "top",
+        "metric": "ban_rate",
+        "intersection": 71,
+        "jaccard": 0.9861111111111112,
+        "entrants": [
+          "艾琳"
+        ],
+        "n_exit": 0
+      },
+      {
+        "segment": "top",
+        "metric": "t_rank",
+        "intersection": 39,
+        "jaccard": 0.9512195121951219,
+        "entrants": [
+          "艾琳"
+        ],
+        "n_exit": 1
+      },
+      {
+        "segment": "match",
+        "metric": "win_rate",
+        "intersection": 43,
+        "jaccard": 1.0,
+        "entrants": [],
+        "n_exit": 0
+      },
+      {
+        "segment": "match",
+        "metric": "pick_rate",
+        "intersection": 43,
+        "jaccard": 1.0,
+        "entrants": [],
+        "n_exit": 0
+      },
+      {
+        "segment": "match",
+        "metric": "ban_rate",
+        "intersection": 43,
+        "jaccard": 1.0,
+        "entrants": [],
+        "n_exit": 0
+      },
+      {
+        "segment": "match",
+        "metric": "t_rank",
+        "intersection": 43,
+        "jaccard": 1.0,
+        "entrants": [],
+        "n_exit": 0
+      }
+    ],
+    "delta_baseline": [
+      {
+        "kind": "pick",
+        "k": 1,
+        "n_pairs": 27,
+        "median_rho": 0.8193839249932781,
+        "iqr": [
+          0.6789745001049162,
+          0.8787503544913504
+        ],
+        "min": 0.23466029042933984,
+        "max": 0.942228308344404
+      },
+      {
+        "kind": "pick",
+        "k": 3,
+        "n_pairs": 25,
+        "median_rho": 0.8123754074712534,
+        "iqr": [
+          0.6377741431461122,
+          0.8572449399168989
+        ],
+        "min": 0.21596916800750438,
+        "max": 0.9228592157581675
+      },
+      {
+        "kind": "pick",
+        "k": 7,
+        "n_pairs": 22,
+        "median_rho": 0.7703453967757143,
+        "iqr": [
+          0.5981899780898651,
+          0.8404488018657257
+        ],
+        "min": 0.26273222801000856,
+        "max": 0.9052474807993898
+      },
+      {
+        "kind": "ban",
+        "k": 1,
+        "n_pairs": 27,
+        "median_rho": 0.9165351854353996,
+        "iqr": [
+          0.8893689757383932,
+          0.9326730615472076
+        ],
+        "min": 0.7068528249565593,
+        "max": 0.9530610917600719
+      },
+      {
+        "kind": "ban",
+        "k": 3,
+        "n_pairs": 27,
+        "median_rho": 0.9092565754593522,
+        "iqr": [
+          0.8720119454374888,
+          0.9368565368673213
+        ],
+        "min": 0.46291004988627577,
+        "max": 0.951292937668783
+      },
+      {
+        "kind": "ban",
+        "k": 7,
+        "n_pairs": 23,
+        "median_rho": 0.9008641789993181,
+        "iqr": [
+          0.8789444850149544,
+          0.9183483237970201
+        ],
+        "min": 0.4832274536176774,
+        "max": 0.9583288450790108
+      }
+    ],
+    "mw_tests": [
+      {
+        "kind": "pick",
+        "p": 0.18553158544047715,
+        "rank_biserial": 0.1515151515151516,
+        "n_day": 27,
+        "n_week": 22
+      },
+      {
+        "kind": "ban",
+        "p": 0.05522770101867032,
+        "rank_biserial": 0.2657004830917875,
+        "n_day": 27,
+        "n_week": 23
+      }
+    ]
+  },
+  "findings": [
+    {
+      "id": "D4.1-all-pick_rate",
+      "type": "负",
+      "conclusion": "all pick_rate 1日 ρ=0.999 高于单日噪声下界，1日变化不足以称 meta 漂移",
+      "数字": "ρ=0.999, n=74, 噪声下界=0.253, 快照间隔=1天",
+      "深挖": "两快照只差1天，任何'漂移'都需用 delta-baseline 对照；周级漂移尚未观测到（无周快照）。"
+    },
+    {
+      "id": "D4.1-all-ban_rate",
+      "type": "负",
+      "conclusion": "all ban_rate 1日 ρ=1.000 高于单日噪声下界，1日变化不足以称 meta 漂移",
+      "数字": "ρ=1.000, n=74, 噪声下界=0.253, 快照间隔=1天",
+      "深挖": "两快照只差1天，任何'漂移'都需用 delta-baseline 对照；周级漂移尚未观测到（无周快照）。"
+    },
+    {
+      "id": "D4.1-peak-pick_rate",
+      "type": "负",
+      "conclusion": "peak pick_rate 1日 ρ=0.975 高于单日噪声下界，1日变化不足以称 meta 漂移",
+      "数字": "ρ=0.975, n=68, 噪声下界=0.253, 快照间隔=1天",
+      "深挖": "两快照只差1天，任何'漂移'都需用 delta-baseline 对照；周级漂移尚未观测到（无周快照）。"
+    },
+    {
+      "id": "D4.1-peak-ban_rate",
+      "type": "负",
+      "conclusion": "peak ban_rate 1日 ρ=0.973 高于单日噪声下界，1日变化不足以称 meta 漂移",
+      "数字": "ρ=0.973, n=68, 噪声下界=0.253, 快照间隔=1天",
+      "深挖": "两快照只差1天，任何'漂移'都需用 delta-baseline 对照；周级漂移尚未观测到（无周快照）。"
+    },
+    {
+      "id": "D4.1-top-pick_rate",
+      "type": "负",
+      "conclusion": "top pick_rate 1日 ρ=0.990 高于单日噪声下界，1日变化不足以称 meta 漂移",
+      "数字": "ρ=0.990, n=71, 噪声下界=0.253, 快照间隔=1天",
+      "深挖": "两快照只差1天，任何'漂移'都需用 delta-baseline 对照；周级漂移尚未观测到（无周快照）。"
+    },
+    {
+      "id": "D4.1-top-ban_rate",
+      "type": "负",
+      "conclusion": "top ban_rate 1日 ρ=0.966 高于单日噪声下界，1日变化不足以称 meta 漂移",
+      "数字": "ρ=0.966, n=71, 噪声下界=0.253, 快照间隔=1天",
+      "深挖": "两快照只差1天，任何'漂移'都需用 delta-baseline 对照；周级漂移尚未观测到（无周快照）。"
+    },
+    {
+      "id": "D4.1-match-pick_rate",
+      "type": "负",
+      "conclusion": "match pick_rate 1日 ρ=0.999 高于单日噪声下界，1日变化不足以称 meta 漂移",
+      "数字": "ρ=0.999, n=43, 噪声下界=0.253, 快照间隔=1天",
+      "深挖": "两快照只差1天，任何'漂移'都需用 delta-baseline 对照；周级漂移尚未观测到（无周快照）。"
+    },
+    {
+      "id": "D4.1-match-ban_rate",
+      "type": "负",
+      "conclusion": "match ban_rate 1日 ρ=0.999 高于单日噪声下界，1日变化不足以称 meta 漂移",
+      "数字": "ρ=0.999, n=43, 噪声下界=0.253, 快照间隔=1天",
+      "深挖": "两快照只差1天，任何'漂移'都需用 delta-baseline 对照；周级漂移尚未观测到（无周快照）。"
+    }
+  ],
+  "caveats": [
+    "两先验快照仅差 1 天，无法直接估周漂移；周级结论来自 fresh 逐日横截面的 delta-baseline，口径不同。",
+    "榜单只有 Top10，pairwise 有效样本量小（win_rate 常 n<40），ρ 的 CI 宽。",
+    "t_rank 是离散 T0/T1/T2/T3（仅 40 英雄有值），大量并列，ρ 稳定性受限。",
+    "fresh 逐日局数差异极大（2–707 局/天），低样本日的 ρ 波动主要是采样噪声。"
+  ]
+}

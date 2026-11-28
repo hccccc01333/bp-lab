@@ -1,0 +1,47 @@
+== 样本 == 2978 局；窗口 2026-10-18T07:16:27+00:00 → 2026-11-10T12:55:27+00:00；ban 29780 手 / pick 29780 手
+
+[A] 同局内被 ban 英雄出现在 pick 的次数: 0 / 29780 ban 行（0.00%）
+  结论：单局内 ban 后不可能再 pick（英雄移出候选池），'以抢代ban'只能跨局/跨队比较。
+
+[B] 时间对半（各 1489 局）：英雄层面相关
+  ban_H1→pick_H2   r=0.540 n=133 CI=(0.4121, 0.7065)
+  pick_H1→pick_H2  r=0.979 n=133 CI=(0.9696, 0.9868)
+  ban_H1→ban_H2    r=0.998 n=133 CI=(0.9953, 0.9991)
+  ban_H1→pick_H2 | pick_H1 偏相关: r=-0.0527 n=133
+
+[C] 抢手英雄定义：样本 ban 率 Top20（范围 0.134–0.869）
+
+ 抢手英雄被 pick 的行分布:
+team_win   0.0   1.0    All
+grp                        
+early     3359  3442   6801
+late       905   954   1859
+mid       1095  1097   2192
+All       5359  5493  10852
+ early n=6801   win=0.5061 CI=(0.4942,0.5180) 平均masterScore=2280.6 玩家历史胜率=0.6328
+ late  n=1859   win=0.5132 CI=(0.4905,0.5358) 平均masterScore=2279.6 玩家历史胜率=0.6370
+ mid   n=2192   win=0.5005 CI=(0.4795,0.5214) 平均masterScore=2280.4 玩家历史胜率=0.6269
+ 差值 early−late = -0.0071  z=-0.54 p=0.5886
+
+ 英雄内配对（early/late 各≥20 行）英雄数=17：early 更高 7 个 (41.2%)，平均差=-0.0060 Wilcoxon p=0.7819
+
+ 分层（抢手英雄）:
+  side=blue early n=3552 win=0.5025 | late n=965 win=0.5192 diff=-0.0166
+  side=red early n=3249 win=0.5100 | late n=894 win=0.5067 diff=+0.0033
+  ms[0,2250) early n=1658 win=0.4922 | late n=469 win=0.5032 diff=-0.0110
+  ms[2250,2300) early n=2185 win=0.5135 | late n=607 win=0.5058 diff=+0.0077
+  ms[2300,9999) early n=2291 win=0.5063 | late n=617 win=0.5332 diff=-0.0269
+
+ 逻辑回归 team_win ~ early + 英雄ban率 + 蓝方 + masterScore + 玩家历史胜率（抢手英雄 pick 行）:
+  const            coef=+0.0809 se=0.0750 z=+1.08 OR=1.084
+  early            coef=-0.0563 se=0.0588 z=-0.96 OR=0.945
+  hero_ban_rate    coef=+0.0025 se=0.1182 z=+0.02 OR=1.002
+  blue             coef=-0.0190 se=0.0469 z=-0.41 OR=0.981
+  masterScore      coef=+0.0423 se=0.0262 z=+1.61 OR=1.043
+  player_skill     coef=+0.0078 se=0.0598 z=+0.13 OR=1.008
+  n=7404（未聚类到局/玩家，标准误偏乐观）
+
+[D] '抢' vs 'ban'：同一抢手英雄在 ban 局 vs 被 pick 局的胜率
+ 英雄数=20；ban 局玩家胜率均值=0.6289；pick 该英雄的队伍胜率均值=0.5074
+ 英雄内 pin: pick_win>ban_win 的英雄数=0/20
+ 注：ban 局用 target_won（观测玩家胜负），pick 局用 picker team_win，主体不同，仅作方向性参考（强选择偏差）。

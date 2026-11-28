@@ -1,0 +1,67 @@
+{
+  "meta": {
+    "note": "oriented 91m pairs with any dapan same-lane matchup (D3 lane caliber)"
+  },
+  "strata": {
+    "n10_19": {
+      "n": 49,
+      "agree": 27,
+      "rate": 0.551,
+      "ci": [
+        0.4131,
+        0.6815
+      ],
+      "p": 0.56817,
+      "expected_if_true": 0.5396,
+      "median_n": 13.0
+    },
+    "n1_2": {
+      "n": 62,
+      "agree": 22,
+      "rate": 0.3548,
+      "ci": [
+        0.2474,
+        0.4792
+      ],
+      "p": 0.03002,
+      "expected_if_true": 0.4277,
+      "median_n": 1.0
+    },
+    "n20plus": {
+      "n": 30,
+      "agree": 18,
+      "rate": 0.6,
+      "ci": [
+        0.4232,
+        0.7541
+      ],
+      "p": 0.36159,
+      "expected_if_true": 0.6287,
+      "median_n": 30.0
+    },
+    "n3_5": {
+      "n": 96,
+      "agree": 37,
+      "rate": 0.3854,
+      "ci": [
+        0.2943,
+        0.4854
+      ],
+      "p": 0.03155,
+      "expected_if_true": 0.5071,
+      "median_n": 4.0
+    },
+    "n6_9": {
+      "n": 52,
+      "agree": 24,
+      "rate": 0.4615,
+      "ci": [
+        0.3334,
+        0.595
+      ],
+      "p": 0.67781,
+      "expected_if_true": 0.476,
+      "median_n": 7.0
+    }
+  }
+}

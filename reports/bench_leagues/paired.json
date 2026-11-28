@@ -1,0 +1,385 @@
+{
+  "protocol": "prereg_s8_league_robustness.md",
+  "leagues": {
+    "20260001": {
+      "n_decisions": 113800,
+      "pairs": {
+        "recent_vs_meta": {
+          "top3": {
+            "delta": 0.06209558823529412,
+            "ci": [
+              0.05599264705882353,
+              0.06856004901960784
+            ],
+            "ci_level": 0.95,
+            "n_clusters": 136,
+            "sign": {
+              "positive": 129,
+              "negative": 2,
+              "ties": 5
+            }
+          },
+          "nll": {
+            "delta": -1.0181267804506446,
+            "ci": [
+              -1.0457482090002206,
+              -0.9883677547842838
+            ],
+            "ci_level": 0.95,
+            "n_clusters": 136,
+            "sign": {
+              "positive": 0,
+              "negative": 136,
+              "ties": 0
+            }
+          }
+        },
+        "recent_vs_lagged": {
+          "top3": {
+            "delta": 0.010900735294117645,
+            "ci": [
+              0.0014154411764705887,
+              0.02035707720588233
+            ],
+            "ci_level": 0.95,
+            "n_clusters": 136,
+            "sign": {
+              "positive": 73,
+              "negative": 53,
+              "ties": 10
+            }
+          },
+          "nll": {
+            "delta": -0.7304176475436641,
+            "ci": [
+              -0.7562105414408213,
+              -0.7021304959046135
+            ],
+            "ci_level": 0.95,
+            "n_clusters": 136,
+            "sign": {
+              "positive": 0,
+              "negative": 136,
+              "ties": 0
+            }
+          }
+        },
+        "team_vs_recent": {
+          "top3": {
+            "delta": 0.0,
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "ci_level": 0.95,
+            "n_clusters": 136,
+            "sign": {
+              "positive": 0,
+              "negative": 0,
+              "ties": 136
+            }
+          },
+          "nll": {
+            "delta": 2.7619518872415026e-19,
+            "ci": [
+              -2.7796732780451106e-18,
+              3.3729487068291776e-18
+            ],
+            "ci_level": 0.95,
+            "n_clusters": 136,
+            "sign": {
+              "positive": 64,
+              "negative": 54,
+              "ties": 18
+            }
+          }
+        }
+      }
+    },
+    "20260002": {
+      "n_decisions": 32600,
+      "pairs": {
+        "recent_vs_meta": {
+          "top3": {
+            "delta": 0.08575657894736842,
+            "ci": [
+              0.06938541666666664,
+              0.10176562499999998
+            ],
+            "ci_level": 0.95,
+            "n_clusters": 38,
+            "sign": {
+              "positive": 33,
+              "negative": 0,
+              "ties": 5
+            }
+          },
+          "nll": {
+            "delta": -0.8869940770768965,
+            "ci": [
+              -0.9676984128161779,
+              -0.7930493763753491
+            ],
+            "ci_level": 0.95,
+            "n_clusters": 38,
+            "sign": {
+              "positive": 0,
+              "negative": 38,
+              "ties": 0
+            }
+          }
+        },
+        "recent_vs_lagged": {
+          "top3": {
+            "delta": 0.0601425438596491,
+            "ci": [
+              0.04374972587719298,
+              0.07663404605263158
+            ],
+            "ci_level": 0.95,
+            "n_clusters": 38,
+            "sign": {
+              "positive": 31,
+              "negative": 5,
+              "ties": 2
+            }
+          },
+          "nll": {
+            "delta": -0.5479728114755615,
+            "ci": [
+              -0.6209289146589247,
+              -0.46215405482846816
+            ],
+            "ci_level": 0.95,
+            "n_clusters": 38,
+            "sign": {
+              "positive": 4,
+              "negative": 34,
+              "ties": 0
+            }
+          }
+        },
+        "team_vs_recent": {
+          "top3": {
+            "delta": 0.0,
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "ci_level": 0.95,
+            "n_clusters": 38,
+            "sign": {
+              "positive": 0,
+              "negative": 0,
+              "ties": 38
+            }
+          },
+          "nll": {
+            "delta": -1.263609100395737e-18,
+            "ci": [
+              -1.147400887752406e-17,
+              9.24358055985057e-18
+            ],
+            "ci_level": 0.95,
+            "n_clusters": 38,
+            "sign": {
+              "positive": 20,
+              "negative": 14,
+              "ties": 4
+            }
+          }
+        }
+      }
+    },
+    "20260003": {
+      "n_decisions": 103160,
+      "pairs": {
+        "recent_vs_meta": {
+          "top3": {
+            "delta": 0.11944721299372461,
+            "ci": [
+              0.11119776670358064,
+              0.12783684016242156
+            ],
+            "ci_level": 0.95,
+            "n_clusters": 129,
+            "sign": {
+              "positive": 125,
+              "negative": 1,
+              "ties": 3
+            }
+          },
+          "nll": {
+            "delta": -1.0311545720554305,
+            "ci": [
+              -1.0607188447056992,
+              -1.00008874618053
+            ],
+            "ci_level": 0.95,
+            "n_clusters": 129,
+            "sign": {
+              "positive": 0,
+              "negative": 129,
+              "ties": 0
+            }
+          }
+        },
+        "recent_vs_lagged": {
+          "top3": {
+            "delta": 0.05852859211663198,
+            "ci": [
+              0.04563419224278859,
+              0.07091663066538481
+            ],
+            "ci_level": 0.95,
+            "n_clusters": 129,
+            "sign": {
+              "positive": 98,
+              "negative": 25,
+              "ties": 6
+            }
+          },
+          "nll": {
+            "delta": -0.6981795616175434,
+            "ci": [
+              -0.728562367530063,
+              -0.6656327616293627
+            ],
+            "ci_level": 0.95,
+            "n_clusters": 129,
+            "sign": {
+              "positive": 3,
+              "negative": 126,
+              "ties": 0
+            }
+          }
+        },
+        "team_vs_recent": {
+          "top3": {
+            "delta": 0.0,
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "ci_level": 0.95,
+            "n_clusters": 129,
+            "sign": {
+              "positive": 0,
+              "negative": 0,
+              "ties": 129
+            }
+          },
+          "nll": {
+            "delta": 2.31548102126318e-18,
+            "ci": [
+              -1.4102988085419288e-18,
+              6.0152986090634805e-18
+            ],
+            "ci_level": 0.95,
+            "n_clusters": 129,
+            "sign": {
+              "positive": 61,
+              "negative": 51,
+              "ties": 17
+            }
+          }
+        }
+      }
+    },
+    "20260004": {
+      "n_decisions": 33000,
+      "pairs": {
+        "recent_vs_meta": {
+          "top3": {
+            "delta": 0.11703252032520324,
+            "ci": [
+              0.10148272357723577,
+              0.1315650406504065
+            ],
+            "ci_level": 0.95,
+            "n_clusters": 41,
+            "sign": {
+              "positive": 38,
+              "negative": 0,
+              "ties": 3
+            }
+          },
+          "nll": {
+            "delta": -0.949855195904455,
+            "ci": [
+              -1.0236880528508856,
+              -0.8656686136180889
+            ],
+            "ci_level": 0.95,
+            "n_clusters": 41,
+            "sign": {
+              "positive": 0,
+              "negative": 41,
+              "ties": 0
+            }
+          }
+        },
+        "recent_vs_lagged": {
+          "top3": {
+            "delta": 0.06532520325203253,
+            "ci": [
+              0.050242886178861794,
+              0.08109756097560976
+            ],
+            "ci_level": 0.95,
+            "n_clusters": 41,
+            "sign": {
+              "positive": 37,
+              "negative": 2,
+              "ties": 2
+            }
+          },
+          "nll": {
+            "delta": -0.5398655278951422,
+            "ci": [
+              -0.6100333891961768,
+              -0.4596676091053733
+            ],
+            "ci_level": 0.95,
+            "n_clusters": 41,
+            "sign": {
+              "positive": 3,
+              "negative": 38,
+              "ties": 0
+            }
+          }
+        },
+        "team_vs_recent": {
+          "top3": {
+            "delta": 0.0,
+            "ci": [
+              0.0,
+              0.0
+            ],
+            "ci_level": 0.95,
+            "n_clusters": 41,
+            "sign": {
+              "positive": 0,
+              "negative": 0,
+              "ties": 41
+            }
+          },
+          "nll": {
+            "delta": 1.0407212580429314e-17,
+            "ci": [
+              3.31239101188469e-18,
+              1.7709411173289083e-17
+            ],
+            "ci_level": 0.95,
+            "n_clusters": 41,
+            "sign": {
+              "positive": 24,
+              "negative": 13,
+              "ties": 4
+            }
+          }
+        }
+      }
+    }
+  }
+}

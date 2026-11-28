@@ -1,0 +1,114 @@
+{
+  "status": "dryrun_ok",
+  "network_calls": 0,
+  "provenance": {
+    "git_commit": "c53f6b0a755848242908bf6dffe40829b664ed49",
+    "generated_at": "2026-11-24T23:22:59+0800",
+    "sha256": {
+      "docs\\PREREG_WUCE_NIANZONG_20261124.md": "3372e1ae1912e74af6830c7b871a3730b9fcf91b55a57b56c8f930217bc7f349",
+      "scripts\\wuce_nianzong_20261124.py": "e886dd7d6b48fca5a099acc26c6868b9bd8bec0b514e38e73b5f971be94195ff",
+      "reports\\a05_ablation\\models\\full__fixed__fixed_8\\seed_42.pt": "cedfd35dbb7a6266cea3da14cb3a7911876f6dd552eb2c31eeebf848b0925166",
+      "runs\\selector_v29_ens_ban.pt": "e8d0ff24e1fa530a25a53867399c130315dad0bd902b98067fa834efcd1de744",
+      "runs\\selector_v29np_ens_pick.pt": "92893c2a632377a027578b7b9ce3968471c19e2155da09ed3f6015be583c8800",
+      "data\\models\\feature_spec_full.json": "0d0ac24a8939416cb0ddedf2111d77425e502aa177bded04f75440624dc60991",
+      "data\\processed\\games.parquet": "722e8932a735aa073b39a38fcbe680e93974e285697a49d398c74c7f13802ab8"
+    },
+    "python": "3.12.10",
+    "numpy": "2.5.3"
+  },
+  "decisions": 3300,
+  "series": 41,
+  "games": 165,
+  "bo_dist": {
+    "5": 2880,
+    "7": 420
+  },
+  "phase_dist": {
+    "ban": 1650,
+    "pick": 1650
+  },
+  "available_heroes_min": 93,
+  "actual_in_124": 3300,
+  "a05_hero_space": 133,
+  "common_hero_space": 124,
+  "smoke": [
+    {
+      "decision_id": "2026100201-g1-s00-blue-ban",
+      "a05_top": [
+        "钟馗",
+        "敖隐",
+        "元流之子(辅助)",
+        "海月",
+        "盾山",
+        "关羽",
+        "鲁班大师",
+        "赵云"
+      ],
+      "v29np_top": [
+        "关羽",
+        "钟馗",
+        "海月",
+        "张良",
+        "镜",
+        "元流之子(辅助)",
+        "大司命",
+        "元流之子(坦克)"
+      ],
+      "actual": "沈梦溪",
+      "pool": 8
+    },
+    {
+      "decision_id": "2026100201-g1-s01-red-ban",
+      "a05_top": [
+        "盾山",
+        "鲁班大师",
+        "海月",
+        "敖隐",
+        "杨戬",
+        "赵云",
+        "关羽",
+        "戈娅"
+      ],
+      "v29np_top": [
+        "鲁班大师",
+        "盾山",
+        "空空儿",
+        "杨戬",
+        "铠",
+        "元流之子(坦克)",
+        "大司命",
+        "海月"
+      ],
+      "actual": "鲁班大师",
+      "pool": 8
+    },
+    {
+      "decision_id": "2026100201-g1-s02-blue-ban",
+      "a05_top": [
+        "关羽",
+        "敖隐",
+        "海月",
+        "钟馗",
+        "盾山",
+        "苏烈",
+        "戈娅",
+        "赵云"
+      ],
+      "v29np_top": [
+        "关羽",
+        "海诺",
+        "苏烈",
+        "钟馗",
+        "不知火舞",
+        "空空儿",
+        "大司命",
+        "海月"
+      ],
+      "actual": "钟馗",
+      "pool": 8
+    }
+  ],
+  "planned_wuce_calls": 3300,
+  "estimate_minutes_at_0p3s": 36.5,
+  "gate": "DO NOT call Wuce until user confirms dryrun"
+}

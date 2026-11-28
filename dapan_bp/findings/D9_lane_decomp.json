@@ -1,0 +1,18 @@
+{
+  "n_d3": 191,
+  "n_tbl": 373,
+  "n_common": 191,
+  "map_only_n": 191,
+  "map_only_rate": 0.4397905759162304,
+  "map_d3_on_tbl_n": 191,
+  "map_d3_on_tbl_rate": 0.418848167539267,
+  "common_d3_rate": 0.418848167539267,
+  "common_tbl_rate": 0.4397905759162304,
+  "extra_n": 182,
+  "extra_rate": 0.5,
+  "onlyd3_n": 0,
+  "onlyd3_rate": null,
+  "mcnemar_b": 14,
+  "mcnemar_c": 18,
+  "mcnemar_p": 0.5966148958541453
+}

@@ -1,0 +1,107 @@
+{
+  "line": "D14",
+  "status": "positive_with_caveats",
+  "date": "2026-11-24",
+  "objective": "Raise KPL coach decision cloning Top1 above 20.19% (behavior cloning)",
+  "headline": {
+    "best_model": "LGBMRanker lambdarank, 300 trees, lr0.05, 31 leaves, D11 base-9 features only",
+    "best_top1": 0.2096,
+    "best_top3": 0.3981,
+    "d11_reference_top1": 0.2019,
+    "d11_reference_top3": 0.3889,
+    "delta_top1": {"mean": 0.00777, "ci95": [0.00101, 0.01402], "significant": true},
+    "delta_top3": {"mean": 0.00929, "ci95": [0.00154, 0.01758], "significant": true},
+    "ci_method": "paired bootstrap clustered by decision point, B=1000, seed=2026",
+    "n_decisions": 5920,
+    "conservative_deployment_estimate_strict_visibility": "~0.19 (D11 visibility assumption inflates base by ~1.3pp)"
+  },
+  "data_and_window": {
+    "source": "dapan_bp/data/processed/games.parquet (read-only)",
+    "kpl_2026_games": 1479,
+    "date_range": ["2026-01-02", "2026-10-27"],
+    "temporal_split": "train 1-6月 887 games / test 7-10月 592 games, cut 2026-07-02",
+    "decision_points": {"train": 8870, "test": 5920},
+    "hero_universe": 115,
+    "baseline_train_only_hot": {"top1": 0.0508, "top3": 0.1649},
+    "d11_reproduced_exactly": true
+  },
+  "robustness": {
+    "temporal_top1_top3": {"ranker": [0.2096, 0.3981], "lgb": [0.2019, 0.3889], "hot": [0.0508, 0.1649]},
+    "stage_cgs_to_other": {"ranker": [0.1983, 0.3977], "lgb": [0.2010, 0.3979], "hot": [0.0561, 0.1612], "n": 5260},
+    "stage_other_to_cgs": {"ranker": [0.2040, 0.4063], "lgb": [0.2040, 0.4166], "hot": [0.0702, 0.1961], "n": 9530},
+    "stage_to_jhs_playoffs": {"ranker": [0.1882, 0.3731], "lgb": [0.1807, 0.3756], "hot": [0.0487, 0.1597], "n": 1190},
+    "lomo": {
+      "n_folds": 10,
+      "ranker_top1_mean": 0.2188,
+      "ranker_top1_range": [0.1795, 0.2595],
+      "lgb_top1_mean": 0.2135,
+      "ranker_minus_lgb_mean_pp": 0.53,
+      "positive_months": 8,
+      "note": "only month 2 delta CI excludes 0; month 9 n=390 decisions"
+    },
+    "verdict": "20% order of magnitude holds across temporal / stage / LOMO; ranker edge is temporal-specific and mild, not universal"
+  },
+  "feature_findings": {
+    "effective_for_top1": [],
+    "effective_for_top3_only": ["train_window_pick_ban_trend", "dapan_ban_consensus_leak_sensitive"],
+    "weakly_positive_ci_crosses_zero": ["kpl_train_strong_combos"],
+    "negative": ["stage_first_pick_flags", "hero_difficulty_abilities", "all_features_combined"],
+    "details": {
+      "base_plus_combo": {"top1": 0.2052, "delta_top1_ci": [-0.00051, 0.00743], "n_strong_pairs_mined": 8, "reason": "only 8 train pairs meet n>=30 & lift>=0.1 -> coverage-starved"},
+      "base_plus_trend": {"top1": 0.2034, "top3": 0.3956, "delta_top3_ci": [0.0010, 0.0127], "gain_in_full_ablation_top1_pp": 0.56},
+      "base_plus_dapan": {"top1": 0.2015, "top3": 0.3963, "delta_top3_ci": [0.0027, 0.0128], "leak_flag": "dapan_prior is 2026-11-05 snapshot, after test window"},
+      "dapan_incremental_on_safe": {"delta_top1_pp": -0.12, "delta_top3_pp": 0.17},
+      "stage_and_ability": {"top1": 0.1992, "reason": "blue_has_first_pick 1478/1479 constant, ban_count 1476/1479 constant, collinear with pick_idx"}
+    }
+  },
+  "model_comparison": {
+    "lgb_base": {"top1": 0.2019, "top3": 0.3889},
+    "ranker": {"top1": 0.2096, "top3": 0.3981},
+    "histgb_base": {"top1": 0.2029, "top3": 0.3941},
+    "lgb_tuned_base": {"top1": 0.1961, "top3": 0.3929},
+    "logistic_base": {"top1": 0.1409, "top3": 0.3078},
+    "stage_specific_2": {"top1": 0.2014},
+    "stage_specific_5": {"top1": 0.2030},
+    "xgboost": "N/A (not installed in .venv_llm)",
+    "feature_importance_gain_top5_safe_full": ["partner_mean", "pop_pick", "partner_max", "pick_idx", "diff_gap_opp"]
+  },
+  "upper_bound": {
+    "random": {"top1": 0.0096, "top3": 0.0285},
+    "train_only_hot": {"top1": 0.0508, "top3": 0.1649},
+    "full_sample_hot_oracle": {"top1": 0.0603, "top3": 0.1895},
+    "test_window_hot_oracle": {"top1": 0.0627, "top3": 0.1809},
+    "best_model": {"top1": 0.2096, "top3": 0.3981},
+    "interpretation": "model exceeds the full-consensus popularity oracle by ~15pp; remaining 79% errors are decision-specific coaching/team context, not version-knowledge deficit"
+  },
+  "error_decomposition": {
+    "top1_misses": 4725,
+    "among_misses": {
+      "lane_conflict": 0.0720,
+      "niche_true_pop_bottom50": 0.1441,
+      "version_drift_rankgap_gt20": 0.0514,
+      "counter_driven": 0.0851,
+      "recovered_in_top3": 0.2343,
+      "unexplained_majority": 0.70
+    },
+    "top1_by_pick_idx": {"0": 0.2931, "1": 0.2382, "2": 0.2525, "3": 0.1064, "4": 0.1191},
+    "top1_by_true_pop_quartile": {"q0": 0.0, "q1": 0.0462, "q2": 0.0678, "q3": 0.2794}
+  },
+  "leak_audit": {
+    "train_only_stats_rebuilt_per_split": true,
+    "test_never_used_for_mining": true,
+    "dapan_prior_isolated_and_ablated": true,
+    "no_target_won_no_masterscore": true,
+    "d11_optimistic_visibility": {"base_lgb_full_visibility": 0.2019, "base_lgb_strict_snake": 0.1890, "inflation_pp": 1.29}
+  },
+  "recommendations": [
+    "Ship lambdarank rather than more features; report ~20-21% temporal / ~19% strict-visibility",
+    "Stop investing in KPL combo mining (8 pairs), dapan ban consensus (cross-ecosystem), stage/first-pick flags (constant), hero attributes (no increment)",
+    "Acquire BP-pre team/player identity or hero-pool snapshot: ~70% of misses unexplained by public BP features",
+    "Model opponent-intent counter-picks under strict snake visibility; multi-task ranker with KPL game wins to convert the 23.4% top3-near-misses"
+  ],
+  "artifacts": {
+    "scripts": ["d14_features.py", "d14_main.py", "d14_02_boost.py", "d14_03_robust.py", "d14_04_ranker_tune.py", "d14_05_collect.py", "d14_01_repro.py", "d14_00_inspect.py", "d14_00_inspect2.py"],
+    "findings": ["D14_main.json", "D14_boost.json", "D14_robust.json", "D14_ranker_tune.json", "D14_summary.json"],
+    "report": "reports/D14_coach_boost.md"
+  }
+}

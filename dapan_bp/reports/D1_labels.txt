@@ -1,0 +1,118 @@
+======================================================================
+1. player_bp_peak: target_won / acntCamp / winCamp / gameresult
+======================================================================
+rows with all four fields: 62700 / 62780
+
+H1: target_won == (acntCamp == winCamp)
+  agreement rate: 1.0
+
+H2: gameresult == target_won
+  agreement rate: 0.6264752791068581
+
+H3: gameresult == (acntCamp == winCamp)
+  agreement rate: 0.6264752791068581
+
+crosstab acntCamp x winCamp -> target_won mean:
+                   size  mean
+acntCamp winCamp             
+1        1        19740   1.0
+         2        11760   0.0
+2        1        11660   0.0
+         2        19540   1.0
+
+crosstab acntCamp x winCamp -> gameresult mean:
+                   size  mean
+acntCamp winCamp             
+1        1        19740   1.0
+         2        11760   2.0
+2        1        11660   2.0
+         2        19540   1.0
+
+per-game nunique acntCamp: {1: 2885, 2: 84, 0: 2}
+per-game nunique winCamp: {1: 2967, 2: 3, 0: 1}
+per-game nunique player_hash: {1: 2817, 2: 140, 3: 14}
+per-game nunique gameresult: {1: 2886, 2: 84, 0: 1}
+
+======================================================================
+2. Can we map winCamp 1/2 to blue/red?
+======================================================================
+  mapping camp1=blue: target_won==account_won rate = 1.0000
+  mapping camp2=blue: target_won==account_won rate = 1.0000
+  => target_won is ACCOUNT-perspective ('the scraped player won'), not blue.
+  Use winCamp as the game-level winner camp; camp1 vs camp2 is an arbitrary label.
+
+======================================================================
+3. Duplicate games & label conflicts
+======================================================================
+games with != 20 rows: 154 of 2971
+{40: 140, 60: 14}
+games with conflicting winCamp: 3
+games with all-null winCamp: 1
+
+example duplicated battle_ts=1792851558.0: 40 rows
+     team  kind  global_order  acntCamp winCamp  target_won   player_hash battle_time_text
+240  blue   ban             0       2.0     2.0         1.0  1ba9ede3c666      10-24 22:10
+241   red   ban             1       2.0     2.0         1.0  1ba9ede3c666      10-24 22:10
+242  blue   ban             2       2.0     2.0         1.0  1ba9ede3c666      10-24 22:10
+243   red   ban             3       2.0     2.0         1.0  1ba9ede3c666      10-24 22:10
+244  blue   ban             4       2.0     2.0         1.0  1ba9ede3c666      10-24 22:10
+245   red   ban             5       2.0     2.0         1.0  1ba9ede3c666      10-24 22:10
+246  blue  pick             6       2.0     2.0         1.0  1ba9ede3c666      10-24 22:10
+247   red  pick             7       2.0     2.0         1.0  1ba9ede3c666      10-24 22:10
+248   red  pick             8       2.0     2.0         1.0  1ba9ede3c666      10-24 22:10
+249  blue  pick             9       2.0     2.0         1.0  1ba9ede3c666      10-24 22:10
+250  blue  pick            10       2.0     2.0         1.0  1ba9ede3c666      10-24 22:10
+251   red  pick            11       2.0     2.0         1.0  1ba9ede3c666      10-24 22:10
+252   red   ban            12       2.0     2.0         1.0  1ba9ede3c666      10-24 22:10
+253  blue   ban            13       2.0     2.0         1.0  1ba9ede3c666      10-24 22:10
+254   red   ban            14       2.0     2.0         1.0  1ba9ede3c666      10-24 22:10
+255  blue   ban            15       2.0     2.0         1.0  1ba9ede3c666      10-24 22:10
+256   red  pick            16       2.0     2.0         1.0  1ba9ede3c666      10-24 22:10
+257  blue  pick            17       2.0     2.0         1.0  1ba9ede3c666      10-24 22:10
+258  blue  pick            18       2.0     2.0         1.0  1ba9ede3c666      10-24 22:10
+259   red  pick            19       2.0     2.0         1.0  1ba9ede3c666      10-24 22:10
+260  blue   ban             0       1.0     2.0         0.0  1fd85308c045      10-24 22:07
+261   red   ban             1       1.0     2.0         0.0  1fd85308c045      10-24 22:07
+262  blue   ban             2       1.0     2.0         0.0  1fd85308c045      10-24 22:07
+263   red   ban             3       1.0     2.0         0.0  1fd85308c045      10-24 22:07
+264  blue   ban             4       1.0     2.0         0.0  1fd85308c045      10-24 22:07
+
+======================================================================
+4. Build deduped game-level table
+======================================================================
+deduped games: 2968
+blue_win rate: 0.4969676549865229
+date range: 2026-10-18 2026-11-10
+master_score describe: count    2678.000000
+mean     2277.197100
+std        63.039127
+min      2003.000000
+25%      2242.000000
+50%      2281.000000
+75%      2313.000000
+max      2497.000000
+
+======================================================================
+5. Overlap peak_bp_peak vs peak_bp_fresh
+======================================================================
+peak_bp_peak games: 2968
+fresh games: 4679
+overlap on leading epoch: 34
+common prefix samples: [1793460608, 1793970311, 1793974152, 1793458827, 1793798667]
+  ts=1793460608 peak rows=20 fresh rows=20 peak target_won set=[0.0] fresh target_won set=[1]
+  ts=1793970311 peak rows=20 fresh rows=20 peak target_won set=[1.0] fresh target_won set=[1]
+
+======================================================================
+6. peak_bp_fresh target_won semantics
+======================================================================
+per-game nunique target_won: {1: 4688}
+crosstab team x target_won:
+target_won      0      1
+team                    
+blue        18720  28160
+red         18720  28160
+=> symmetric across team => target_won is NOT 'blue won', it is account-perspective too.
+
+NOTE: fresh has no acntCamp/winCamp; game-level 'camp1 wins' label not directly available.
+For modeling we will use peak_bp_peak (has winCamp) as primary, fresh as robustness via
+reconstructing win from target_won + inferred account camp if possible.

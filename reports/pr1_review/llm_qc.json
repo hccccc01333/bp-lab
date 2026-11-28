@@ -1,0 +1,25 @@
+{
+  "n_records": 804,
+  "n_expected": 804,
+  "n_missing": 0,
+  "missing_ids": [],
+  "n_duplicate": 0,
+  "relation_counts": {
+    "countered_by": 268,
+    "counters": 268,
+    "partner": 268
+  },
+  "hero_coverage": 134,
+  "stat_fields_all_null": true,
+  "evidence_quote_verbatim": 804,
+  "id_source_direction_ok": 804,
+  "critic_flagged_locally_verified": 6,
+  "depth": {
+    "causal_han_min": 164,
+    "causal_han_mean": 250.7,
+    "trigger_han_mean": 47.2,
+    "boundary_han_mean": 57.7,
+    "sentence_min": 3,
+    "distinct_causal_chains": 804
+  }
+}

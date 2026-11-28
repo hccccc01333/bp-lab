@@ -1,0 +1,902 @@
+{
+  "meta": {
+    "run": "D14 coach-clone boost",
+    "hero_universe": 115,
+    "all_games_2026": 1479,
+    "date_range": [
+      "2026-01-02",
+      "2026-10-27"
+    ],
+    "task": "given visible ban/pick prefix, predict coach next pick",
+    "caveat": "KPL list order assumed = BP order; no explicit per-hand order field",
+    "feature_leak_rule": "all pop/pair/combo/trend stats derived from split TRAIN games only",
+    "dapan_leak_flag": "dapan_prior is a 2026-11-05 snapshot, AFTER 7-10月 test -> isolated group, ablated",
+    "xgb_available": false
+  },
+  "split_temporal": {
+    "train_games": 887,
+    "test_games": 592,
+    "train_dec": 8870,
+    "test_dec": 5920,
+    "split_date": "2026-07-02",
+    "train_end": "2026-07-02",
+    "strong_pairs": 8,
+    "trend_meta": {
+      "tmax": "2026-07-02",
+      "recent_lo": "2026-06-03",
+      "n_recent": 130,
+      "n_prev": 78,
+      "prev_lo": "2026-05-04"
+    }
+  },
+  "baseline_train_only_hot": {
+    "top1": 0.0508,
+    "top3": 0.1649,
+    "n_decisions": 5920
+  },
+  "model_base": {
+    "top1": 0.2019,
+    "top3": 0.3889,
+    "n_decisions": 5920
+  },
+  "feature_variants": {
+    "base": {
+      "metrics": {
+        "top1": 0.2019,
+        "top3": 0.3889,
+        "n_decisions": 5920
+      },
+      "delta_vs_base": {
+        "top1": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        },
+        "top3": {
+          "mean": 0.0,
+          "lo": 0.0,
+          "hi": 0.0
+        }
+      },
+      "n_features": 9
+    },
+    "base+combo": {
+      "metrics": {
+        "top1": 0.2052,
+        "top3": 0.3916,
+        "n_decisions": 5920
+      },
+      "delta_vs_base": {
+        "top1": {
+          "mean": 0.00338,
+          "lo": -0.00051,
+          "hi": 0.00743
+        },
+        "top3": {
+          "mean": 0.0027,
+          "lo": -0.00169,
+          "hi": 0.00727
+        }
+      },
+      "n_features": 12
+    },
+    "base+dapan": {
+      "metrics": {
+        "top1": 0.2015,
+        "top3": 0.3963,
+        "n_decisions": 5920
+      },
+      "delta_vs_base": {
+        "top1": {
+          "mean": -0.00034,
+          "lo": -0.00456,
+          "hi": 0.00405
+        },
+        "top3": {
+          "mean": 0.00743,
+          "lo": 0.0027,
+          "hi": 0.01284
+        }
+      },
+      "n_features": 13
+    },
+    "base+stage": {
+      "metrics": {
+        "top1": 0.1992,
+        "top3": 0.3877,
+        "n_decisions": 5920
+      },
+      "delta_vs_base": {
+        "top1": {
+          "mean": -0.0027,
+          "lo": -0.00828,
+          "hi": 0.00271
+        },
+        "top3": {
+          "mean": -0.00118,
+          "lo": -0.00693,
+          "hi": 0.00456
+        }
+      },
+      "n_features": 15
+    },
+    "base+ability": {
+      "metrics": {
+        "top1": 0.1992,
+        "top3": 0.3878,
+        "n_decisions": 5920
+      },
+      "delta_vs_base": {
+        "top1": {
+          "mean": -0.0027,
+          "lo": -0.00726,
+          "hi": 0.00203
+        },
+        "top3": {
+          "mean": -0.00101,
+          "lo": -0.00709,
+          "hi": 0.0049
+        }
+      },
+      "n_features": 14
+    },
+    "base+trend": {
+      "metrics": {
+        "top1": 0.2034,
+        "top3": 0.3956,
+        "n_decisions": 5920
+      },
+      "delta_vs_base": {
+        "top1": {
+          "mean": 0.00152,
+          "lo": -0.00355,
+          "hi": 0.00625
+        },
+        "top3": {
+          "mean": 0.00676,
+          "lo": 0.00101,
+          "hi": 0.01267
+        }
+      },
+      "n_features": 11
+    },
+    "safe_full_no_dapan": {
+      "metrics": {
+        "top1": 0.1975,
+        "top3": 0.3932,
+        "n_decisions": 5920
+      },
+      "delta_vs_base": {
+        "top1": {
+          "mean": -0.00439,
+          "lo": -0.01082,
+          "hi": 0.00152
+        },
+        "top3": {
+          "mean": 0.00439,
+          "lo": -0.00304,
+          "hi": 0.01115
+        }
+      },
+      "n_features": 25
+    },
+    "full_with_dapan": {
+      "metrics": {
+        "top1": 0.1963,
+        "top3": 0.3949,
+        "n_decisions": 5920
+      },
+      "delta_vs_base": {
+        "top1": {
+          "mean": -0.00557,
+          "lo": -0.01199,
+          "hi": 0.00068
+        },
+        "top3": {
+          "mean": 0.00608,
+          "lo": -0.00102,
+          "hi": 0.01334
+        }
+      },
+      "n_features": 29
+    }
+  },
+  "dapan_incremental_on_safe": {
+    "safe": {
+      "top1": 0.1975,
+      "top3": 0.3932,
+      "n_decisions": 5920
+    },
+    "safe_plus_dapan": {
+      "top1": 0.1963,
+      "top3": 0.3949,
+      "n_decisions": 5920
+    },
+    "delta": {
+      "top1": {
+        "mean": -0.00118,
+        "lo": -0.00558,
+        "hi": 0.00338
+      },
+      "top3": {
+        "mean": 0.00169,
+        "lo": -0.00338,
+        "hi": 0.00693
+      }
+    }
+  },
+  "feature_importance_gain_safe_full": {
+    "partner_mean": 857,
+    "pop_pick": 546,
+    "partner_max": 437,
+    "pick_idx": 435,
+    "diff_gap_opp": 406,
+    "game_no": 266,
+    "pop_ban": 262,
+    "trend_ban": 227,
+    "trend_pick": 221,
+    "lane_open": 139,
+    "abil_skill": 125,
+    "abil_surv": 93,
+    "stage_playoff": 88,
+    "diff": 85,
+    "abil_atk": 81,
+    "n_counter": 64,
+    "n_countered": 40,
+    "bo": 32,
+    "tier": 31,
+    "combo_partner_k": 31,
+    "blue_first": 12,
+    "combo_strong_cnt": 11,
+    "ban_count": 7,
+    "combo_max_lift": 4,
+    "pick_stage": 0
+  },
+  "ablation": {
+    "drop_combo": {
+      "metrics": {
+        "top1": 0.1975,
+        "top3": 0.3963,
+        "n_decisions": 5920
+      },
+      "delta": {
+        "top1": {
+          "mean": 0.0,
+          "lo": -0.00372,
+          "hi": 0.00389
+        },
+        "top3": {
+          "mean": -0.00304,
+          "lo": -0.00777,
+          "hi": 0.00152
+        }
+      }
+    },
+    "drop_stage": {
+      "metrics": {
+        "top1": 0.1958,
+        "top3": 0.3939,
+        "n_decisions": 5920
+      },
+      "delta": {
+        "top1": {
+          "mean": 0.00169,
+          "lo": -0.00389,
+          "hi": 0.0076
+        },
+        "top3": {
+          "mean": -0.00068,
+          "lo": -0.00642,
+          "hi": 0.00557
+        }
+      }
+    },
+    "drop_ability": {
+      "metrics": {
+        "top1": 0.1953,
+        "top3": 0.3936,
+        "n_decisions": 5920
+      },
+      "delta": {
+        "top1": {
+          "mean": 0.0022,
+          "lo": -0.00236,
+          "hi": 0.00709
+        },
+        "top3": {
+          "mean": -0.00034,
+          "lo": -0.00591,
+          "hi": 0.00473
+        }
+      }
+    },
+    "drop_trend": {
+      "metrics": {
+        "top1": 0.1919,
+        "top3": 0.3905,
+        "n_decisions": 5920
+      },
+      "delta": {
+        "top1": {
+          "mean": 0.00557,
+          "lo": -0.00017,
+          "hi": 0.01115
+        },
+        "top3": {
+          "mean": 0.0027,
+          "lo": -0.00338,
+          "hi": 0.00828
+        }
+      }
+    }
+  },
+  "model_comparison": {
+    "base": {
+      "lgb": {
+        "metrics": {
+          "top1": 0.2019,
+          "top3": 0.3889,
+          "n_decisions": 5920
+        },
+        "delta_vs_lgb": {
+          "top1": {
+            "mean": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "top3": {
+            "mean": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          }
+        },
+        "fit_sec": 6.5
+      },
+      "lgb_tuned": {
+        "metrics": {
+          "top1": 0.1961,
+          "top3": 0.3929,
+          "n_decisions": 5920
+        },
+        "delta_vs_lgb": {
+          "top1": {
+            "mean": -0.00574,
+            "lo": -0.01132,
+            "hi": -0.00033
+          },
+          "top3": {
+            "mean": 0.00405,
+            "lo": -0.0022,
+            "hi": 0.0098
+          }
+        },
+        "fit_sec": 16.6
+      },
+      "logit": {
+        "metrics": {
+          "top1": 0.1409,
+          "top3": 0.3078,
+          "n_decisions": 5920
+        },
+        "delta_vs_lgb": {
+          "top1": {
+            "mean": -0.06098,
+            "lo": -0.07078,
+            "hi": -0.05134
+          },
+          "top3": {
+            "mean": -0.08108,
+            "lo": -0.0924,
+            "hi": -0.07111
+          }
+        },
+        "fit_sec": 1.3
+      },
+      "histgb": {
+        "metrics": {
+          "top1": 0.2029,
+          "top3": 0.3941,
+          "n_decisions": 5920
+        },
+        "delta_vs_lgb": {
+          "top1": {
+            "mean": 0.00101,
+            "lo": -0.00456,
+            "hi": 0.00642
+          },
+          "top3": {
+            "mean": 0.00524,
+            "lo": -0.00136,
+            "hi": 0.01216
+          }
+        },
+        "fit_sec": 17.2
+      }
+    },
+    "safe_full": {
+      "lgb": {
+        "metrics": {
+          "top1": 0.1975,
+          "top3": 0.3932,
+          "n_decisions": 5920
+        },
+        "delta_vs_lgb": {
+          "top1": {
+            "mean": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          },
+          "top3": {
+            "mean": 0.0,
+            "lo": 0.0,
+            "hi": 0.0
+          }
+        },
+        "fit_sec": 10.4
+      },
+      "lgb_tuned": {
+        "metrics": {
+          "top1": 0.2003,
+          "top3": 0.3951,
+          "n_decisions": 5920
+        },
+        "delta_vs_lgb": {
+          "top1": {
+            "mean": 0.00287,
+            "lo": -0.00253,
+            "hi": 0.00879
+          },
+          "top3": {
+            "mean": 0.00186,
+            "lo": -0.00389,
+            "hi": 0.00828
+          }
+        },
+        "fit_sec": 22.2
+      },
+      "logit": {
+        "metrics": {
+          "top1": 0.1417,
+          "top3": 0.3108,
+          "n_decisions": 5920
+        },
+        "delta_vs_lgb": {
+          "top1": {
+            "mean": -0.05574,
+            "lo": -0.06486,
+            "hi": -0.04611
+          },
+          "top3": {
+            "mean": -0.08243,
+            "lo": -0.09307,
+            "hi": -0.07212
+          }
+        },
+        "fit_sec": 2.0
+      },
+      "histgb": {
+        "metrics": {
+          "top1": 0.1932,
+          "top3": 0.3917,
+          "n_decisions": 5920
+        },
+        "delta_vs_lgb": {
+          "top1": {
+            "mean": -0.00422,
+            "lo": -0.01048,
+            "hi": 0.00253
+          },
+          "top3": {
+            "mean": -0.00152,
+            "lo": -0.00811,
+            "hi": 0.00507
+          }
+        },
+        "fit_sec": 18.7
+      }
+    },
+    "note": "XGBoost/catboost not installed in .venv_llm -> N/A; histgb = sklearn GBDT"
+  },
+  "oracle_bounds": {
+    "random": {
+      "top1": 0.0096,
+      "top3": 0.0285,
+      "n_decisions": 5920
+    },
+    "train_only_hot": {
+      "top1": 0.0508,
+      "top3": 0.1649,
+      "n_decisions": 5920
+    },
+    "full_sample_hot_oracle": {
+      "top1": 0.0603,
+      "top3": 0.1895,
+      "n_decisions": 5920
+    },
+    "test_window_hot_oracle": {
+      "top1": 0.0627,
+      "top3": 0.1809,
+      "n_decisions": 5920
+    },
+    "best_model_safe_full": {
+      "top1": 0.1975,
+      "top3": 0.3932,
+      "n_decisions": 5920
+    }
+  },
+  "strict_visibility": {
+    "meta": {
+      "train_games": 887,
+      "test_games": 592,
+      "train_dec": 8870,
+      "test_dec": 5920,
+      "split_date": "2026-07-02",
+      "train_end": "2026-07-02",
+      "strong_pairs": 8,
+      "trend_meta": {
+        "tmax": "2026-07-02",
+        "recent_lo": "2026-06-03",
+        "n_recent": 130,
+        "n_prev": 78,
+        "prev_lo": "2026-05-04"
+      }
+    },
+    "base": {
+      "top1": 0.189,
+      "top3": 0.3696,
+      "n_decisions": 5920
+    },
+    "safe_full": {
+      "top1": 0.191,
+      "top3": 0.3713,
+      "n_decisions": 5920
+    },
+    "hot": {
+      "top1": 0.0437,
+      "top3": 0.1473,
+      "n_decisions": 5920
+    }
+  },
+  "holdouts": {
+    "stage_train_cgs__test_other": {
+      "top1": 0.1994,
+      "top3": 0.3954,
+      "n_decisions": 5260,
+      "hot_baseline": {
+        "top1": 0.0561,
+        "top3": 0.1612,
+        "n_decisions": 5260
+      },
+      "split_meta": {
+        "train_games": 953,
+        "test_games": 526,
+        "train_dec": 9530,
+        "test_dec": 5260,
+        "split_date": "2026-01-02",
+        "train_end": "2026-08-23",
+        "strong_pairs": 8,
+        "trend_meta": {
+          "tmax": "2026-08-23",
+          "recent_lo": "2026-07-25",
+          "n_recent": 131,
+          "n_prev": 259,
+          "prev_lo": "2026-06-25"
+        }
+      }
+    },
+    "stage_train_other__test_cgs": {
+      "top1": 0.194,
+      "top3": 0.408,
+      "n_decisions": 9530,
+      "hot_baseline": {
+        "top1": 0.0702,
+        "top3": 0.1961,
+        "n_decisions": 9530
+      },
+      "split_meta": {
+        "train_games": 526,
+        "test_games": 953,
+        "train_dec": 5260,
+        "test_dec": 9530,
+        "split_date": "2026-01-14",
+        "train_end": "2026-10-27",
+        "strong_pairs": 1,
+        "trend_meta": {
+          "tmax": "2026-10-27",
+          "recent_lo": "2026-09-28",
+          "n_recent": 165,
+          "n_prev": 57,
+          "prev_lo": "2026-08-29"
+        }
+      }
+    },
+    "stage_train_nonjhs__test_jhs": {
+      "top1": 0.1832,
+      "top3": 0.3782,
+      "n_decisions": 1190,
+      "hot_baseline": {
+        "top1": 0.0487,
+        "top3": 0.1597,
+        "n_decisions": 1190
+      },
+      "split_meta": {
+        "train_games": 1360,
+        "test_games": 119,
+        "train_dec": 13600,
+        "test_dec": 1190,
+        "split_date": "2026-03-26",
+        "train_end": "2026-10-27",
+        "strong_pairs": 18,
+        "trend_meta": {
+          "tmax": "2026-10-27",
+          "recent_lo": "2026-09-28",
+          "n_recent": 165,
+          "n_prev": 6,
+          "prev_lo": "2026-08-29"
+        }
+      }
+    }
+  },
+  "lomo": {
+    "1": {
+      "top1": 0.1994,
+      "top3": 0.3801,
+      "n_decisions": 1760,
+      "hot_baseline": {
+        "top1": 0.0494,
+        "top3": 0.1892,
+        "n_decisions": 1760
+      },
+      "split_meta": {
+        "train_games": 1303,
+        "test_games": 176,
+        "train_dec": 13030,
+        "test_dec": 1760,
+        "split_date": "2026-01-02",
+        "train_end": "2026-10-27",
+        "strong_pairs": 27,
+        "trend_meta": {
+          "tmax": "2026-10-27",
+          "recent_lo": "2026-09-28",
+          "n_recent": 165,
+          "n_prev": 57,
+          "prev_lo": "2026-08-29"
+        }
+      }
+    },
+    "2": {
+      "top1": 0.2173,
+      "top3": 0.424,
+      "n_decisions": 1790,
+      "hot_baseline": {
+        "top1": 0.067,
+        "top3": 0.2123,
+        "n_decisions": 1790
+      },
+      "split_meta": {
+        "train_games": 1300,
+        "test_games": 179,
+        "train_dec": 13000,
+        "test_dec": 1790,
+        "split_date": "2026-02-01",
+        "train_end": "2026-10-27",
+        "strong_pairs": 22,
+        "trend_meta": {
+          "tmax": "2026-10-27",
+          "recent_lo": "2026-09-28",
+          "n_recent": 165,
+          "n_prev": 57,
+          "prev_lo": "2026-08-29"
+        }
+      }
+    },
+    "3": {
+      "top1": 0.2158,
+      "top3": 0.4037,
+      "n_decisions": 1900,
+      "hot_baseline": {
+        "top1": 0.0474,
+        "top3": 0.1805,
+        "n_decisions": 1900
+      },
+      "split_meta": {
+        "train_games": 1289,
+        "test_games": 190,
+        "train_dec": 12890,
+        "test_dec": 1900,
+        "split_date": "2026-03-01",
+        "train_end": "2026-10-27",
+        "strong_pairs": 20,
+        "trend_meta": {
+          "tmax": "2026-10-27",
+          "recent_lo": "2026-09-28",
+          "n_recent": 165,
+          "n_prev": 57,
+          "prev_lo": "2026-08-29"
+        }
+      }
+    },
+    "4": {
+      "top1": 0.195,
+      "top3": 0.4119,
+      "n_decisions": 1010,
+      "hot_baseline": {
+        "top1": 0.0515,
+        "top3": 0.197,
+        "n_decisions": 1010
+      },
+      "split_meta": {
+        "train_games": 1378,
+        "test_games": 101,
+        "train_dec": 13780,
+        "test_dec": 1010,
+        "split_date": "2026-04-01",
+        "train_end": "2026-10-27",
+        "strong_pairs": 20,
+        "trend_meta": {
+          "tmax": "2026-10-27",
+          "recent_lo": "2026-09-28",
+          "n_recent": 165,
+          "n_prev": 57,
+          "prev_lo": "2026-08-29"
+        }
+      }
+    },
+    "5": {
+      "top1": 0.2117,
+      "top3": 0.3901,
+      "n_decisions": 1110,
+      "hot_baseline": {
+        "top1": 0.0613,
+        "top3": 0.1667,
+        "n_decisions": 1110
+      },
+      "split_meta": {
+        "train_games": 1368,
+        "test_games": 111,
+        "train_dec": 13680,
+        "test_dec": 1110,
+        "split_date": "2026-05-01",
+        "train_end": "2026-10-27",
+        "strong_pairs": 22,
+        "trend_meta": {
+          "tmax": "2026-10-27",
+          "recent_lo": "2026-09-28",
+          "n_recent": 165,
+          "n_prev": 57,
+          "prev_lo": "2026-08-29"
+        }
+      }
+    },
+    "6": {
+      "top1": 0.2526,
+      "top3": 0.4819,
+      "n_decisions": 1160,
+      "hot_baseline": {
+        "top1": 0.0681,
+        "top3": 0.2009,
+        "n_decisions": 1160
+      },
+      "split_meta": {
+        "train_games": 1363,
+        "test_games": 116,
+        "train_dec": 13630,
+        "test_dec": 1160,
+        "split_date": "2026-06-17",
+        "train_end": "2026-10-27",
+        "strong_pairs": 26,
+        "trend_meta": {
+          "tmax": "2026-10-27",
+          "recent_lo": "2026-09-28",
+          "n_recent": 165,
+          "n_prev": 57,
+          "prev_lo": "2026-08-29"
+        }
+      }
+    },
+    "7": {
+      "top1": 0.2241,
+      "top3": 0.4447,
+      "n_decisions": 2820,
+      "hot_baseline": {
+        "top1": 0.0649,
+        "top3": 0.2011,
+        "n_decisions": 2820
+      },
+      "split_meta": {
+        "train_games": 1197,
+        "test_games": 282,
+        "train_dec": 11970,
+        "test_dec": 2820,
+        "split_date": "2026-07-01",
+        "train_end": "2026-10-27",
+        "strong_pairs": 16,
+        "trend_meta": {
+          "tmax": "2026-10-27",
+          "recent_lo": "2026-09-28",
+          "n_recent": 165,
+          "n_prev": 57,
+          "prev_lo": "2026-08-29"
+        }
+      }
+    },
+    "8": {
+      "top1": 0.2258,
+      "top3": 0.4467,
+      "n_decisions": 1200,
+      "hot_baseline": {
+        "top1": 0.0608,
+        "top3": 0.1617,
+        "n_decisions": 1200
+      },
+      "split_meta": {
+        "train_games": 1359,
+        "test_games": 120,
+        "train_dec": 13590,
+        "test_dec": 1200,
+        "split_date": "2026-08-12",
+        "train_end": "2026-10-27",
+        "strong_pairs": 21,
+        "trend_meta": {
+          "tmax": "2026-10-27",
+          "recent_lo": "2026-09-28",
+          "n_recent": 165,
+          "n_prev": 39,
+          "prev_lo": "2026-08-29"
+        }
+      }
+    },
+    "9": {
+      "top1": 0.1769,
+      "top3": 0.3795,
+      "n_decisions": 390,
+      "hot_baseline": {
+        "top1": 0.0564,
+        "top3": 0.1667,
+        "n_decisions": 390
+      },
+      "split_meta": {
+        "train_games": 1440,
+        "test_games": 39,
+        "train_dec": 14400,
+        "test_dec": 390,
+        "split_date": "2026-09-01",
+        "train_end": "2026-10-27",
+        "strong_pairs": 20,
+        "trend_meta": {
+          "tmax": "2026-10-27",
+          "recent_lo": "2026-09-28",
+          "n_recent": 165,
+          "n_prev": 18,
+          "prev_lo": "2026-08-29"
+        }
+      }
+    },
+    "10": {
+      "top1": 0.2018,
+      "top3": 0.4012,
+      "n_decisions": 1650,
+      "hot_baseline": {
+        "top1": 0.0576,
+        "top3": 0.1552,
+        "n_decisions": 1650
+      },
+      "split_meta": {
+        "train_games": 1314,
+        "test_games": 165,
+        "train_dec": 13140,
+        "test_dec": 1650,
+        "split_date": "2026-10-02",
+        "train_end": "2026-09-12",
+        "strong_pairs": 19,
+        "trend_meta": {
+          "tmax": "2026-09-12",
+          "recent_lo": "2026-08-14",
+          "n_recent": 142,
+          "n_prev": 185,
+          "prev_lo": "2026-07-15"
+        }
+      }
+    }
+  }
+}

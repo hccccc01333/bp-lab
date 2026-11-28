@@ -1,0 +1,222 @@
+{
+  "status": "D16_exploratory",
+  "boundary": [
+    "大盘数据为巅峰赛/排位，非 KPL；标签是胜负，不是教练动作",
+    "榜单快照 2026-11-04/05 晚于多数对局（10-18～11-10），post-hoc；不可作因果",
+    "玩家身份为抓包账号；执行者数据为另一数据源，与 BP 局 game_key 不互通",
+    "所有 AUC/胜率均为描述性，不能表述为推荐能提升胜率"
+  ],
+  "A_landscape": {
+    "games": 4688,
+    "date_min": "2026-10-18",
+    "date_max": "2026-11-19",
+    "picks_per_game": 10.0,
+    "bans_per_game": 10.0,
+    "win_rate_blue": 0.6007,
+    "score_mean": 2268.6,
+    "pick_top10_share": 0.2334,
+    "ban_top10_share": 0.608,
+    "pick_hhi": 0.0131,
+    "ban_hhi": 0.0471,
+    "pick_top10": [
+      [
+        577,
+        1601
+      ],
+      [
+        519,
+        1336
+      ],
+      [
+        135,
+        1240
+      ],
+      [
+        518,
+        1074
+      ],
+      [
+        312,
+        1015
+      ],
+      [
+        584,
+        1011
+      ],
+      [
+        502,
+        989
+      ],
+      [
+        515,
+        924
+      ],
+      [
+        190,
+        882
+      ],
+      [
+        191,
+        870
+      ]
+    ],
+    "ban_top10": [
+      [
+        509,
+        4117
+      ],
+      [
+        585,
+        3834
+      ],
+      [
+        525,
+        3730
+      ],
+      [
+        521,
+        3715
+      ],
+      [
+        140,
+        2762
+      ],
+      [
+        519,
+        2567
+      ],
+      [
+        531,
+        2070
+      ],
+      [
+        577,
+        2053
+      ],
+      [
+        502,
+        1955
+      ],
+      [
+        191,
+        1701
+      ]
+    ],
+    "pick_tier_share": {
+      "T0": 0.0845,
+      "T1": 0.1527,
+      "T2": 0.1871,
+      "unranked": 0.1917
+    },
+    "ban_tier_share": {
+      "T0": 0.0687,
+      "T1": 0.3043,
+      "T2": 0.1699,
+      "unranked": 0.0462
+    },
+    "pick_role_share": {
+      "对抗路": 0.3079,
+      "中路": 0.2097,
+      "发育路": 0.177,
+      "打野": 0.1543,
+      "游走": 0.1497,
+      "unknown": 0.0015
+    },
+    "ban_role_share": {
+      "游走": 0.3444,
+      "中路": 0.1868,
+      "对抗路": 0.1867,
+      "打野": 0.1429,
+      "发育路": 0.1391,
+      "unknown": 0.0002
+    },
+    "kpl_compare": {
+      "pick_spearman": 0.5448,
+      "ban_spearman": 0.5638,
+      "top20_jaccard": 0.45
+    },
+    "pick_ban_overlap_top10": 4,
+    "note": "大盘 pick/ban 的 HHI 与 KPL 相关性刻画集中度与跨域差异",
+    "teams_with_5_distinct_roles": 0.4424,
+    "distinct_roles_mean": 4.304
+  },
+  "B_player_execution": {
+    "games_clean": 3581,
+    "players": 14635,
+    "games_per_player_median": 1.0,
+    "players_ge2_games": 6660,
+    "players_ge5_games": 1761,
+    "heroes_per_player_median": 1.0,
+    "tier_coverage": 0.4242,
+    "skill_gap_mean": 0.0005,
+    "skill_gap_sd": 0.057,
+    "model_coef": {
+      "gap_skill": 0.8803,
+      "gap_tier": 0.0764,
+      "interaction": -0.055
+    },
+    "interaction_ci95": [
+      -0.1343,
+      0.0328
+    ],
+    "cells_win": {
+      "low_skill__low_tier": {
+        "n": 926,
+        "win": 0.3477
+      },
+      "low_skill__high_tier": {
+        "n": 867,
+        "win": 0.3679
+      },
+      "high_skill__low_tier": {
+        "n": 1027,
+        "win": 0.6212
+      },
+      "high_skill__high_tier": {
+        "n": 761,
+        "win": 0.6544
+      }
+    },
+    "note": "交互系数>0 表示梯度差放大实力优势；<0 才支持'高梯度弥补实力差距'。CI 跨0=无证据"
+  },
+  "C_signal_auc": {
+    "career_winrate_gap": {
+      "auc": 0.7009,
+      "ci95": [
+        0.6831,
+        0.7174
+      ]
+    },
+    "tier_gap": {
+      "auc": 0.5068,
+      "ci95": [
+        0.4885,
+        0.5243
+      ]
+    },
+    "prior_winrate_gap": {
+      "auc": 0.4964,
+      "ci95": [
+        0.4771,
+        0.5157
+      ]
+    },
+    "skill_plus_tier": {
+      "auc": 0.7011,
+      "ci95": [
+        0.6835,
+        0.7176
+      ]
+    },
+    "master_score_gap_EXCLUDED": "赛后积分变动（队均差 ±25，AUC≈1.0），泄漏，禁止用作特征",
+    "note": "AUC=0.5 表示无区分度；榜单 post-hoc；career_winrate 含当局，见 as-of 检验",
+    "asof_player_winrate_gap": {
+      "auc": 0.4964,
+      "ci95": [
+        0.4589,
+        0.532
+      ]
+    },
+    "asof_games_available": 933
+  }
+}

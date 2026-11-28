@@ -1,0 +1,86 @@
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.ruff_cache/
+.venv/
+.venv_llm/
+venv/
+
+# derived data / artifacts (rebuild with scripts/prepare_data.py)
+data/processed/*
+!data/processed/.gitkeep
+data/models/*
+!data/models/.gitkeep
+runs/*
+!runs/.gitkeep
+reports/figures/*.png
+reports/*.json
+reports/*.csv
+reports/*.txt
+
+# local source data is referenced in configs, never copied into the repo
+# downloaded 大盘 snapshots (rebuild with scripts/scrape_dapan.py)
+data/external/dapan/*
+!data/external/dapan/.gitkeep
+reports/*.log
+# player battle data / local Camp credentials
+data/external/camp_player/*
+!data/external/camp_player/.gitkeep
+.env
+# local data-root override (contains machine-specific paths; never commit)
+configs/local_paths.json
+# local Camp login exports / credentials
+.secrets/
+*.auth.json
+data/external/camp_player/**/*auth*.json
+# peak leaderboard / player BP snapshots (local, contains player IDs)
+data/external/camp_peak/*
+!data/external/camp_peak/.gitkeep
+
+# unified local scratch space (contents never committed; layout tracked via .gitkeep)
+_scratch/**
+!_scratch/
+!_scratch/README.md
+!_scratch/*/
+!_scratch/*/.gitkeep
+
+# legacy scratch guards (old files must not reappear)
+.tmp_*
+.tmp/
+.tmp_login/
+reports/shadow/shadow_test_*
+
+# legacy raw scraped page dumps — now use _scratch/downloads/ instead
+/bing.html
+/kpl_home.html
+/kpl_home.js
+/camp_change.html
+/camp_change.js
+/camp_hero_detail.html
+/camp_hero_detail.js
+/esports.html
+
+# local Camp hero-version / extra scrapes (rebuild with scripts/scrape_camp_hero_*.py)
+data/external/camp_hero_versions/
+data/external/camp_hero_extra/
+data/external/camp_hero_extra_sample/
+
+# 官网 hero page dumps (rebuild with scripts/scrape_official_hero_relations.py)
+data/external/official_hero/*.shtml
+data/external/official_hero/*.json
+
+# raw scraped API caches (rebuild with scripts; ~330 MB)
+data/raw/
+
+# large per-seed research dumps; .md summaries and multi_seed_summary.json are kept
+reports/research_lab_v3_*/**/metrics.json
+reports/research_lab_v3_*/**/model_metadata.json
+reports/research_lab_v4_*/**/metrics.json
+reports/research_lab_v4_*/**/model_metadata.json
+reports/research_lab_v3_*/**/predictions.parquet
+reports/research_lab_v4_*/**/predictions.parquet
+reports/bench_window_rolling*/**/*per_decision.csv
+
+# data-version sidecar metadata (local bookkeeping, not project files)
+*.data_version.json

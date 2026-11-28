@@ -1,0 +1,6 @@
+total 5-ban games: 3463
+1v1 鲁班大师 vs 盾山 (either side): 31
+2v1 {鲁班大师,鲁班七号} vs 盾山: 4
+2v2 {鲁班大师,鲁班七号} vs {盾山,艾琳}: 0
+any game containing all 4 heroes: 0
+top opposite-side pairs: [((np.int64(525), np.int64(133)), 207), ((np.int64(536), np.int64(503)), 147), ((np.int64(525), np.int64(519)), 141), ((np.int64(503), np.int64(536)), 130), ((np.int64(519), np.int64(177)), 126)]

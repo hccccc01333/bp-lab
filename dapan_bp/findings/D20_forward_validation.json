@@ -1,0 +1,119 @@
+{
+  "status": "D20_forward",
+  "split": {
+    "bp_train": "<2026-11-12",
+    "bp_test": "2026-11-12..11-19",
+    "win_train": "<2026-11-06",
+    "win_test": "2026-11-06..11-10"
+  },
+  "boundary": [
+    "daily snapshot ends 2026-11-09; test games 11-12..11-19 use a 3-10 day stale meta",
+    "KPL pair table uses all 2026 games (weak transfer, not as-of)",
+    "row order within game used as pick-order proxy",
+    "descriptive only; no win-rate claim"
+  ],
+  "A_forward_agreement": {
+    "test_games": 1350,
+    "decisions": 13500,
+    "top1": {
+      "heat": 0.0677,
+      "stage_v3": 0.0865,
+      "pair_all": 0.057,
+      "role_all": 0.0873,
+      "kpl_pair": 0.0194,
+      "hybrid": 0.0681
+    },
+    "top3": {
+      "heat": 0.1481,
+      "stage_v3": 0.1953,
+      "pair_all": 0.1327,
+      "role_all": 0.1942,
+      "kpl_pair": 0.0674,
+      "hybrid": 0.1519
+    },
+    "set_recall5_last2": {
+      "heat": 0.0052,
+      "stage_v3": 0.0115,
+      "pair_all": 0.0059,
+      "role_all": 0.0115,
+      "kpl_pair": 0.0026,
+      "hybrid": 0.0059
+    },
+    "set_recall10_last2": {
+      "heat": 0.0259,
+      "stage_v3": 0.0459,
+      "pair_all": 0.0226,
+      "role_all": 0.0459,
+      "kpl_pair": 0.013,
+      "hybrid": 0.0252
+    },
+    "top3_by_position": {
+      "heat": {
+        "pick_1": 0.3619,
+        "pick_2": 0.1704,
+        "pick_3": 0.1244,
+        "pick_4": 0.043,
+        "pick_5": 0.0407
+      },
+      "stage_v3": {
+        "pick_1": 0.3619,
+        "pick_2": 0.1704,
+        "pick_3": 0.1778,
+        "pick_4": 0.0937,
+        "pick_5": 0.1726
+      },
+      "pair_all": {
+        "pick_1": 0.2281,
+        "pick_2": 0.1652,
+        "pick_3": 0.1474,
+        "pick_4": 0.0563,
+        "pick_5": 0.0667
+      },
+      "role_all": {
+        "pick_1": 0.3619,
+        "pick_2": 0.1874,
+        "pick_3": 0.1778,
+        "pick_4": 0.087,
+        "pick_5": 0.157
+      },
+      "kpl_pair": {
+        "pick_1": 0.0607,
+        "pick_2": 0.0793,
+        "pick_3": 0.0844,
+        "pick_4": 0.0467,
+        "pick_5": 0.0659
+      },
+      "hybrid": {
+        "pick_1": 0.3556,
+        "pick_2": 0.1748,
+        "pick_3": 0.1381,
+        "pick_4": 0.043,
+        "pick_5": 0.0478
+      }
+    },
+    "paired_delta_v3_minus_heat_top3": {
+      "mean": 0.0472,
+      "ci95": [
+        0.0427,
+        0.0513
+      ],
+      "pct_games_better": 0.4215
+    }
+  },
+  "B_drift": {
+    "pick_spearman": 0.9711,
+    "ban_spearman": 0.9706,
+    "pick_top20_jaccard": 0.9,
+    "ban_top20_jaccard": 0.9,
+    "test_days_meta_stale": "daily ranking ends 11-09; test 11-12..11-19"
+  },
+  "C_win_signal_forward": {
+    "test_games": 1939,
+    "auc": 0.5704,
+    "ci95": [
+      0.5458,
+      0.5949
+    ],
+    "verdict": "CI跨0.5=未复现；CI不跨=弱假设获前向支持（仍不可宣称胜率收益）"
+  }
+}

@@ -1,0 +1,42 @@
+{
+  "skill_adv": {
+    "auc": 0.6420419232523663,
+    "ci95": [
+      0.6199488168356687,
+      0.6651442714777156
+    ],
+    "n_test": 2369,
+    "brier": 0.27458706580607445,
+    "coef": 0.0005586051224330784
+  },
+  "kpl_baseline": {
+    "train_cut": "2026-07-01",
+    "n_train": 9251,
+    "n_test": 606,
+    "models": {
+      "elo_only": {
+        "auc": 0.5870648415144786,
+        "brier": 0.2449139806152402
+      },
+      "v_only": {
+        "auc": 0.5419000585551247,
+        "brier": 0.25028967551042225
+      },
+      "elo_v": {
+        "auc": 0.5969750201628495,
+        "brier": 0.24538206587274666
+      }
+    },
+    "readme_reference": "Elo-only 0.615, Elo+picks ~0.613, ensemble 0.608"
+  },
+  "headline": {
+    "dapan_lineup_v_auc": 0.5107,
+    "dapan_lineup_v_ci": [
+      0.4875,
+      0.5348
+    ],
+    "dapan_skill_adv_auc": 0.6420419232523663,
+    "kpl_lineup_auc_reference": 0.608,
+    "conclusion": "大盘阵容无胜负信号（AUC≈0.51），玩家个人实力有强信号（AUC≈0.64）"
+  }
+}

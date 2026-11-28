@@ -1,0 +1,56 @@
+{
+  "line": "D11",
+  "topic": "抓取批次偏差 / train-test gap 归因",
+  "date": "2026-11-23",
+  "status": "completed",
+  "scope": "dapan_bp only; read-only on all source parquet; KPL side untouched",
+  "python": "D:\\Projects\\KPLBPagentRL\\.venv_llm\\Scripts\\python.exe",
+  "artifacts": {
+    "scripts": ["d11_00_profile.py","d11_01_explore.py","d11_main.py","d11_placebo.py","d11_break.py","d11_impact.py"],
+    "report": "reports/D11_batch_bias.md",
+    "findings": ["D11_results.json","D11_placebo.json","D11_break.json","D11_impact.json","D11_summary.json"]
+  },
+  "top_numbers": [
+    {"n": "0.778 vs 0.574", "what": "target_won=1 rate, train(n=599) vs test(n=2372); real break 11-05: 0.7449(n=1086,CI .718-.770) -> 0.5267(n=1593,CI .502-.551), z=11.99"},
+    {"n": "0.803 -> 0.657 -> 0.614", "what": "skill AUC train / test / train reweighted to test target_won rate (CI .563-.672); score-distribution reweighting gives 0.807 (no effect)"},
+    {"n": "1.0000 / ~0.05", "what": "skill AUC conditional on target_won=1 (n=444 train, n=1204 test, both exactly 1.0) / target_won=0 (0.043 train, 0.061 test)"},
+    {"n": "0.781 / 0.588", "what": "placebo sign-only AUC train/test; unsigned |masterScore| AUC 0.531/0.514 => magnitude is noise, sign x capture selection is the signal"},
+    {"n": "154 games / 5.18%", "what": "duplicate captures (train 4.0%, test 5.5%); dedup AUC 0.6923 vs 0.6930 raw - no impact"}
+  ],
+  "root_cause": {
+    "verdict": "抓取批次/选择规则差异（非时间/版本效应）",
+    "mechanism": "target_won == (acntCamp==winCamp) row-level 100%; on target_won=1 games sign(acntCamp) == y exactly, so skill=masterScore*sign(acntCamp) trivially reconstructs y. Overall AUC is a monotone function of P(target_won=1).",
+    "evidence": [
+      "score-distribution reweighting train->test: 0.803 -> 0.807 (no change)",
+      "target_won reweighting train->test: 0.803 -> 0.614",
+      "conditional on target_won, train and test AUCs identical (1.0 vs 1.0; 0.043 vs 0.061)",
+      "BP behavior stable across break: pick-rate r=0.9679 (133 heroes), ban-rate r=0.9970 (120 heroes)",
+      "same-account cross-break (n=71): target_won 0.730 -> 0.520, sign test p=0.0045",
+      "fresh table independently shows 0.7549 -> 0.5705"
+    ],
+    "break_date": "2026-11-05",
+    "d7_cut_was": "2026-11-01 (misaligned by 4 days)"
+  },
+  "impact_verdicts": [
+    {"item":"D1-01 阵容V test 0.51","verdict":"稳健"},
+    {"item":"D1-02 时效/阶段无信号","verdict":"稳健"},
+    {"item":"D1-03 实力主轴 0.642","verdict":"作废","reason":"entire AUC is sign(acntCamp) x capture-bias artifact, not just +0.06 post-game leak"},
+    {"item":"D1-04 one-hot 过拟合","verdict":"需复核","reason":"direction holds but train inflation may mix overfitting and batch bias"},
+    {"item":"D2-01/02/03/05/06/07, D2-04 main","verdict":"稳健","reason":"winCamp-derived team_win used; behavior distributions stable across break"},
+    {"item":"D2-04/05 historical-win control variable","verdict":"需复核","reason":"used target_won as D2 itself caveated"},
+    {"item":"D3 all, D4, D8, D9, D10","verdict":"稳健"},
+    {"item":"D7-01 test 0.650-0.658","verdict":"数字可复现/解释作废"},
+    {"item":"D7-02 masterScore post-game facts","verdict":"前半稳健"},
+    {"item":"D7-02 'true pre-game ~0.60'","verdict":"作废","reason":"0.60 is still the sign x capture artifact"},
+    {"item":"D7-03 ten-player identity","verdict":"稳健"},
+    {"item":"D7-04 BP feature zero/negative delta","verdict":"方向稳健/幅度需复核"},
+    {"item":"D7-05 skill x meta no interaction","verdict":"需复核"}
+  ],
+  "preserved_consensus": "阵容结构无独立胜负信号（D1/D3/D5/D7/KPL 跨线共识）不受影响——建立在正确标签的零结果上",
+  "next_steps": [
+    "向数据方要抓取 selection 规则、每局完整上报账号清单、BP 前 10 人 rating 快照",
+    "所有 masterScore*sign(acntCamp) 的 AUC 加注'含抓取选择伪信号'；跨样本比较先按 target_won 分层",
+    "把切分点从 11-01 改为 11-05 重跑 D7（预计 train 0.772 / test 0.622）",
+    "真正赛前实力用无符号分数的局内跨玩家对比（10 人 as-of 队均差），当前 n=129-159 AUC 0.59-0.62"
+  ]
+}

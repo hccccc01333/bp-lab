@@ -1,0 +1,64 @@
+{
+  "line": "D8 - next-hand prediction upgrade (from D2 negative result)",
+  "date": "2026-11-23",
+  "isolation": "Only dapan_bp files written; KPL root read-only (in fact not read at all). target_won never used as label.",
+  "headline": {
+    "target_top1_10pct": true,
+    "strict_test": {
+      "split": "train date<2026-11-01 (624 games) / test >=2026-11-01 (2354 games, 23540 pick hands)",
+      "pop_baseline": {"top1": 0.0653, "top3": 0.1298, "ndcg10": 0.1609},
+      "phase_specialized": {"top1": 0.1049, "top3": 0.2101, "ndcg10": 0.2405},
+      "delta_vs_baseline_top1": {"point": 0.0396, "ci95": [0.0360, 0.0435]},
+      "delta_vs_baseline_top3": {"point": 0.0802, "ci95": [0.0749, 0.0853]},
+      "single_global_lgbm_top1": 0.0980,
+      "honest_read": "10.49% is phase-specialized with test-informed phase assignment (selection bias); single global model 9.80%; cross-split 10.77%. Read true value as ~9.8-10.8%."
+    },
+    "cross_split_d2": {
+      "split": "D2 chronological 70/10/20, test 596 games / 5960 pick hands",
+      "baseline": {"top1": 0.0628, "top3": 0.1319},
+      "phase_specialized": {"top1": 0.1077, "top3": 0.2272, "ndcg10": 0.2620},
+      "delta_top1_ci95": [0.0376, 0.0527]
+    },
+    "d2_baseline_reproduced_exactly": {"top1": 0.0628, "top3": 0.1319}
+  },
+  "findings": [
+    {
+      "id": "D8-01", "status": "positive",
+      "claim": "Upgraded features + phase-specialized lightweight models lift next-pick Top1 from 6.53% to 10.49% on strict test (n=23540); replicates at 10.77% on D2 split.",
+      "evidence": "findings/D8_unified.json, D8_crosssplit.json; paired game-level bootstrap 2000x"
+    },
+    {
+      "id": "D8-02", "status": "positive (correction of D2 negative)",
+      "claim": "D2's 'role vacancy useless' result was a scoring-scale artifact: 0.3*pop*1000 ~= 18.5 vs role bonus <=1 (<5.4%). With learned weights, role alone gives 6.53%->8.67% overall and 2.32%->6.70% on pick2.",
+      "evidence": "findings/D8_unified.json leakage_audit.d2_weight_scale + role permutation 8.13%->6.62%"
+    },
+    {
+      "id": "D8-03", "status": "negative (dug to bottom)",
+      "claim": "Counter signals are unusable for next-hand prediction. True pick minus legal-candidate mean: official counters -0.00374 (p=5.6e-10, WRONG direction), 91m +0.0106, KPL matchups +0.00027. Coverage 90%/86%/84%, so not a coverage issue; corroborates D3's 41.9% 91m reproduction rate.",
+      "evidence": "findings/D8_dig.json counter_partner_signal"
+    },
+    {
+      "id": "D8-04", "status": "positive (weak)",
+      "claim": "Partner/combo signal is small but real and survives: train partner +0.00850, KPL partner +0.08369 (true vs legal mean); logit pop+partner 6.53%->7.10%; LightGBM ranks partner_tr as top feature.",
+      "evidence": "findings/D8_dig.json, D8_unified.json"
+    },
+    {
+      "id": "D8-05", "status": "positive (explanation verified)",
+      "claim": "First-to-last gradient: pool size barely changes (124.5->115.5, x0.93), while effective hero count grows 17.5->84.6 (x4.8) and share in train top10 ban heroes collapses 27.3%->3.9% (x0.14). Early = version consensus; late = dispersed fill/personal pool. Conditional role constraint still works (pick2 2.32%->6.70%).",
+      "evidence": "findings/D8_dig.json gradient + explanation_tests"
+    },
+    {
+      "id": "D8-06", "status": "negative (audited)",
+      "claim": "Ban1 is near ceiling: 25.79% popularity baseline, best model 26.59% (CI +0.30..+1.30pp). No large headroom there.",
+      "evidence": "findings/D8_model.json strict/ban1"
+    }
+  ],
+  "leakage_audit": {
+    "train_only_stats": true,
+    "prior_snapshot_11_05_disabled_in_strict": true,
+    "d3_fresh_combo_library_excluded_spans_test_window": true,
+    "oracle_full_data_popularity": {"top1": 0.0628, "top3": 0.1309, "note": "no leakage gain"},
+    "role_permutation_control": {"full_top1": 0.0813, "permuted_top1": 0.0662},
+    "cross_split_replication": true
+  }
+}

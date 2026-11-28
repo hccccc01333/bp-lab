@@ -1,0 +1,54 @@
+{
+  "line": "D10",
+  "topic": "ban 共识形成 + 逐日稳定性 + KPL→大盘 ban 传导",
+  "date": "2026-11-23",
+  "python": ".venv_llm\\Scripts\\python.exe",
+  "isolation": "read-only on KPL side; all outputs under dapan_bp",
+  "key_numbers": {
+    "ban_adjacent_day_rho_median": 0.8644,
+    "ban_adjacent_noise_null_median": 0.8591,
+    "ban_adjacent_noise_null_95band": [0.759, 0.919],
+    "ban_observed_percentile_in_null": 0.517,
+    "pick_adjacent_day_rho_median": 0.8344,
+    "player_halved_ban_pearson_r": 0.99865,
+    "random_halved_ban_pearson_r": 0.99891,
+    "top10_ban_bootstrap_stability": 1.0,
+    "reporter_gini": 0.235,
+    "cluster_dapan_ban_slotshare_denseA": 0.0219,
+    "cluster_dapan_ban_slotshare_denseB": 0.0145,
+    "cluster_trend_slope_per_day": -0.000503,
+    "cluster_trend_p": 0.128,
+    "kpl_to_dapan_delta_r_early_to_late": -0.008,
+    "kpl_to_dapan_delta_r_ci": [-0.036, 0.017],
+    "literal_lag_overlap_games": 24,
+    "literal_lag_overlap_days": 4,
+    "ban_vs_true_winrate_r_peak": 0.102,
+    "ban_vs_true_winrate_r_fresh": 0.018,
+    "ban_vs_popularity_rho": 0.861,
+    "winrate_split_half_reliability_peak": 0.204,
+    "winrate_split_half_reliability_fresh": -0.104
+  },
+  "verdicts": {
+    "ban_static_or_dynamic": "STATIC common knowledge: adjacent-day rho fully explained by sampling noise",
+    "consensus_source": "SAME HEROES, not same players (player-hash split r barely drops; top10 100% stable)",
+    "kpl_to_dapan_ban_transmission": "NOT FOUND: cluster not adopted, onset 2-6 yrs earlier, delta r ~ 0; literal lag underpowered",
+    "ban_vs_winrate": "ban is social/version-impression consensus (tracks popularity rho=0.86), NOT empirical strength (win-rate consensus itself unreliable)"
+  },
+  "caliber_warnings": [
+    "D2 ban rate = game presence (banned games / games), ~10x slot share; unify across reports",
+    "crawler ramp: 1-30 games/day before 10-29 vs 100-707 after -> naive first/last window confounded; use count-matched dense windows",
+    "KPL data ends 2026-10-27; overlap with dapan only 24 games / 4 days -> daily lag 0..14 not testable",
+    "target_won is scraper perspective (never used for team win); masterScore is post-game (never used in Task5)",
+    "peak/fresh overlap ~2976 games -> not fully independent samples"
+  ],
+  "artifacts": {
+    "scripts": ["d10_common.py", "d10_inspect.py", "d10_explore.py", "d10_task1.py", "d10_task2.py", "d10_task3.py", "d10_task4_lealag.py", "d10_task5_ban_vs_win.py"],
+    "report": "reports/D10_ban_consensus.md",
+    "findings": ["D10_task1_daily_stability.json", "D10_task2_consensus_source.json", "D10_task3_new_exit.json", "D10_task4_lealag.json", "D10_task5_ban_vs_win.json"]
+  },
+  "next_steps": [
+    "Obtain post-11-19 KPL ban time series to redo lag 0..14 with aligned windows",
+    "Convert to balanced panel (100 games/day) to re-estimate ban drift speed",
+    "Model ban consensus as popularity feedback loop jointly with D8 ban-squeeze effect"
+  ]
+}

@@ -1,0 +1,277 @@
+{
+  "meta": {
+    "strict_test_games": 2354,
+    "train_games": 624,
+    "note": "all numbers below from strict test games; feature values from train-only stats / external KB"
+  },
+  "counter_partner_signal": {
+    "details": {
+      "partner_tr": {
+        "mean_true_minus_legal": 0.0085,
+        "ci95_game_bootstrap": [
+          0.00834,
+          0.00866
+        ],
+        "p": 0.0,
+        "n_decisions": 23540,
+        "n_games": 2354
+      },
+      "partner_kpl": {
+        "mean_true_minus_legal": 0.08369,
+        "ci95_game_bootstrap": [
+          0.08034,
+          0.08689
+        ],
+        "p": 0.0,
+        "n_decisions": 23540,
+        "n_games": 2354
+      },
+      "counter_off": {
+        "mean_true_minus_legal": -0.00374,
+        "ci95_game_bootstrap": [
+          -0.00488,
+          -0.0025
+        ],
+        "p": 0.0,
+        "n_decisions": 23540,
+        "n_games": 2354
+      },
+      "counter_91": {
+        "mean_true_minus_legal": 0.01058,
+        "ci95_game_bootstrap": [
+          0.00879,
+          0.01234
+        ],
+        "p": 0.0,
+        "n_decisions": 23540,
+        "n_games": 2354
+      },
+      "counter_kpl": {
+        "mean_true_minus_legal": 0.00027,
+        "ci95_game_bootstrap": [
+          0.00019,
+          0.00037
+        ],
+        "p": 0.0,
+        "n_decisions": 23540,
+        "n_games": 2354
+      },
+      "counter_total": {
+        "mean_true_minus_legal": 0.00712,
+        "ci95_game_bootstrap": [
+          0.00508,
+          0.00912
+        ],
+        "p": 0.0,
+        "n_decisions": 23540,
+        "n_games": 2354
+      }
+    },
+    "coverage": {
+      "counter_off": 0.9,
+      "counter_91": 0.8638,
+      "counter_kpl": 0.8363,
+      "partner_tr": 0.8
+    },
+    "interpret": "D3 found 91m direction non-reproducible (41.9% vs 50%) and official counter coverage low; here we test whether the ACTUAL next pick carries counter/partner signal at all."
+  },
+  "gradient": [
+    {
+      "go": 6,
+      "phase": "pick1",
+      "n": 2354,
+      "n_legal": 127.0,
+      "pop_top1": 0.1878,
+      "lift_over_random": 23.85,
+      "hhi": 0.0571,
+      "eff_heroes": 17.5,
+      "top_hero_share": 0.1585,
+      "role_fit_rate": 1.0,
+      "in_top10_ban": 0.5905,
+      "in_top10_pick": 0.3649,
+      "mean_train_pick_rate": 0.1698
+    },
+    {
+      "go": 7,
+      "phase": "pick1",
+      "n": 2354,
+      "n_legal": 126.0,
+      "pop_top1": 0.1088,
+      "lift_over_random": 13.7,
+      "hhi": 0.0276,
+      "eff_heroes": 36.3,
+      "top_hero_share": 0.0773,
+      "role_fit_rate": 1.0,
+      "in_top10_ban": 0.3462,
+      "in_top10_pick": 0.3335,
+      "mean_train_pick_rate": 0.1499
+    },
+    {
+      "go": 8,
+      "phase": "pick1",
+      "n": 2354,
+      "n_legal": 125.0,
+      "pop_top1": 0.0901,
+      "lift_over_random": 11.26,
+      "hhi": 0.0201,
+      "eff_heroes": 49.8,
+      "top_hero_share": 0.0518,
+      "role_fit_rate": 0.9206,
+      "in_top10_ban": 0.229,
+      "in_top10_pick": 0.3042,
+      "mean_train_pick_rate": 0.1387
+    },
+    {
+      "go": 9,
+      "phase": "pick1",
+      "n": 2354,
+      "n_legal": 124.0,
+      "pop_top1": 0.0578,
+      "lift_over_random": 7.16,
+      "hhi": 0.0176,
+      "eff_heroes": 56.7,
+      "top_hero_share": 0.0455,
+      "role_fit_rate": 0.9444,
+      "in_top10_ban": 0.178,
+      "in_top10_pick": 0.2481,
+      "mean_train_pick_rate": 0.125
+    },
+    {
+      "go": 10,
+      "phase": "pick1",
+      "n": 2354,
+      "n_legal": 123.0,
+      "pop_top1": 0.0527,
+      "lift_over_random": 6.48,
+      "hhi": 0.0158,
+      "eff_heroes": 63.4,
+      "top_hero_share": 0.037,
+      "role_fit_rate": 0.8624,
+      "in_top10_ban": 0.1406,
+      "in_top10_pick": 0.2515,
+      "mean_train_pick_rate": 0.1216
+    },
+    {
+      "go": 11,
+      "phase": "pick1",
+      "n": 2354,
+      "n_legal": 122.0,
+      "pop_top1": 0.0633,
+      "lift_over_random": 7.72,
+      "hhi": 0.0158,
+      "eff_heroes": 63.1,
+      "top_hero_share": 0.0442,
+      "role_fit_rate": 0.8568,
+      "in_top10_ban": 0.1521,
+      "in_top10_pick": 0.2651,
+      "mean_train_pick_rate": 0.1241
+    },
+    {
+      "go": 16,
+      "phase": "pick2",
+      "n": 2354,
+      "n_legal": 117.0,
+      "pop_top1": 0.0268,
+      "lift_over_random": 3.13,
+      "hhi": 0.0124,
+      "eff_heroes": 81.0,
+      "top_hero_share": 0.0289,
+      "role_fit_rate": 0.7685,
+      "in_top10_ban": 0.0463,
+      "in_top10_pick": 0.1398,
+      "mean_train_pick_rate": 0.0964
+    },
+    {
+      "go": 17,
+      "phase": "pick2",
+      "n": 2354,
+      "n_legal": 116.0,
+      "pop_top1": 0.0187,
+      "lift_over_random": 2.17,
+      "hhi": 0.0113,
+      "eff_heroes": 88.1,
+      "top_hero_share": 0.0251,
+      "role_fit_rate": 0.8025,
+      "in_top10_ban": 0.0361,
+      "in_top10_pick": 0.1096,
+      "mean_train_pick_rate": 0.0893
+    },
+    {
+      "go": 18,
+      "phase": "pick2",
+      "n": 2354,
+      "n_legal": 115.0,
+      "pop_top1": 0.0263,
+      "lift_over_random": 3.03,
+      "hhi": 0.0126,
+      "eff_heroes": 79.2,
+      "top_hero_share": 0.0297,
+      "role_fit_rate": 0.7404,
+      "in_top10_ban": 0.0416,
+      "in_top10_pick": 0.1342,
+      "mean_train_pick_rate": 0.0956
+    },
+    {
+      "go": 19,
+      "phase": "pick2",
+      "n": 2354,
+      "n_legal": 114.0,
+      "pop_top1": 0.0208,
+      "lift_over_random": 2.37,
+      "hhi": 0.0118,
+      "eff_heroes": 84.6,
+      "top_hero_share": 0.0255,
+      "role_fit_rate": 0.7188,
+      "in_top10_ban": 0.0323,
+      "in_top10_pick": 0.1062,
+      "mean_train_pick_rate": 0.0882
+    }
+  ],
+  "gradient_aggregate": {
+    "pick1": {
+      "n": 14124,
+      "pop_top1": 0.0934,
+      "mean_n_legal": 124.5,
+      "mean_eff_heroes": 47.8,
+      "mean_top_share": 0.0691,
+      "role_fit_rate": 0.9307,
+      "in_top10_ban": 0.2727,
+      "in_top10_pick": 0.2945
+    },
+    "pick2": {
+      "n": 9416,
+      "pop_top1": 0.0232,
+      "mean_n_legal": 115.5,
+      "mean_eff_heroes": 83.2,
+      "mean_top_share": 0.0273,
+      "role_fit_rate": 0.7575,
+      "in_top10_ban": 0.0391,
+      "in_top10_pick": 0.1225
+    }
+  },
+  "explanation_tests": {
+    "T1_pool_shrinkage": {
+      "n_legal_pick1": 124.5,
+      "n_legal_pick2": 115.5,
+      "ratio": 0.9277,
+      "pop_top1_ratio": 0.2484,
+      "verdict": "pool shrinks ~8% while Top1 drops ~75%; pool size alone CANNOT explain gradient"
+    },
+    "T2_consensus_dispersion": {
+      "eff_heroes_pick1": 47.8,
+      "eff_heroes_pick2": 83.2,
+      "top_share_pick1": 0.0691,
+      "top_share_pick2": 0.0273,
+      "in_top10_ban_pick1": 0.2727,
+      "in_top10_ban_pick2": 0.0391,
+      "verdict": "if late picks spread over more effective heroes and leave the top-ban consensus set, the 'early=version consensus / late=fill+personal' explanation is supported"
+    },
+    "T3_role_fill_rescue": {
+      "source": "findings/D8_model.json strict/pick2",
+      "pop_baseline_top1": 0.0232,
+      "pop_role_top1": 0.07,
+      "full_logit_top1": 0.0633,
+      "verdict": "late picks are individually dispersed but CONDITIONALLY predictable given the missing role; this directly verifies the 'late = role fill' half of the explanation"
+    }
+  }
+}

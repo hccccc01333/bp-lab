@@ -1,0 +1,306 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>KPL BP 推演板 · 下一手预测演示</title>
+<style>
+  :root{
+    --bg:#0b0f1a; --panel:#131a2a; --panel2:#1b2438; --line:#2a3550;
+    --blue:#3d8bff; --bluedim:#1c3f7a; --red:#ff4d5e; --reddim:#7a1f2a;
+    --gold:#ffc53d; --txt:#e8eefc; --sub:#8fa0c4; --hit:#37d67a; --miss:#8894b0;
+  }
+  *{box-sizing:border-box;margin:0;padding:0}
+  body{background:var(--bg);color:var(--txt);font-family:"Microsoft YaHei","PingFang SC",system-ui,sans-serif;min-height:100vh}
+  .wrap{max-width:1500px;margin:0 auto;padding:18px 22px 40px}
+  h1{font-size:20px;font-weight:800;letter-spacing:1px;display:flex;align-items:center;gap:10px}
+  h1 .tag{font-size:11px;font-weight:600;background:linear-gradient(90deg,#3d8bff,#7b5cff);padding:3px 9px;border-radius:20px;letter-spacing:0}
+  .subtitle{color:var(--sub);font-size:12px;margin-top:4px}
+
+  /* control bar */
+  .bar{display:flex;flex-wrap:wrap;gap:10px;align-items:center;background:var(--panel);border:1px solid var(--line);
+       border-radius:12px;padding:12px 16px;margin:16px 0}
+  .bar label{font-size:12px;color:var(--sub);margin-right:4px}
+  select,button{background:var(--panel2);color:var(--txt);border:1px solid var(--line);border-radius:8px;
+       padding:7px 12px;font-size:13px;cursor:pointer;font-family:inherit}
+  select:hover,button:hover{border-color:var(--blue)}
+  button.primary{background:linear-gradient(90deg,#2f6fe0,#4a8fff);border:none;font-weight:700;padding:8px 18px}
+  button.primary:hover{filter:brightness(1.12)}
+  button.ghost{background:transparent}
+  .spacer{flex:1}
+  .stepinfo{font-size:13px;color:var(--gold);font-weight:700;white-space:nowrap}
+
+  /* board */
+  .board{display:grid;grid-template-columns:1fr 300px 1fr;gap:14px;align-items:start}
+  .camp{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:14px}
+  .camp.blue{border-top:3px solid var(--blue)}
+  .camp.red{border-top:3px solid var(--red)}
+  .camp-hd{display:flex;justify-content:space-between;align-items:center;margin-bottom:10px}
+  .camp-name{font-size:16px;font-weight:800}
+  .blue .camp-name{color:#7db4ff} .red .camp-name{color:#ff8a95}
+  .camp-side{font-size:11px;color:var(--sub)}
+  .sec-title{font-size:11px;color:var(--sub);letter-spacing:2px;margin:12px 0 6px;text-transform:uppercase}
+  .bans{display:flex;gap:6px;flex-wrap:wrap}
+  .ban{width:52px;height:56px;border-radius:8px;border:1px dashed var(--line);background:#0e1422;position:relative;overflow:hidden}
+  .ban img{width:100%;height:100%;object-fit:cover;filter:grayscale(.85) brightness(.6)}
+  .ban .x{position:absolute;top:2px;right:3px;color:#ff4d5e;font-size:20px;font-weight:800;text-shadow:0 0 6px #000;opacity:.95}
+  .ban .bn{position:absolute;left:0;right:0;bottom:0;background:#000b;font-size:10px;text-align:center;padding:1px 0;
+           white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .picks{display:flex;gap:8px;flex-wrap:wrap}
+  .pick{width:88px;border-radius:10px;background:var(--panel2);border:1px solid var(--line);overflow:hidden;position:relative;
+        transition:.25s;opacity:0;transform:translateY(8px)}
+  .pick.show{opacity:1;transform:none}
+  .pick img{width:100%;height:76px;object-fit:cover;display:block}
+  .pick .nm{font-size:12px;text-align:center;padding:5px 2px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pick .rl{position:absolute;top:4px;left:4px;font-size:10px;background:#000a;padding:1px 5px;border-radius:6px;color:#ffc53d}
+  .pick.just{box-shadow:0 0 0 2px var(--gold),0 0 18px #ffc53d88}
+
+  /* center panel */
+  .center{display:flex;flex-direction:column;gap:12px}
+  .decision{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px;text-align:center}
+  .decision .who{font-size:13px;color:var(--sub)}
+  .decision .action{font-size:26px;font-weight:900;margin:6px 0 2px}
+  .action.ban{color:var(--red)} .action.pick{color:var(--blue)}
+  .hintline{font-size:11px;color:var(--sub);margin-bottom:12px}
+  .predtitle{font-size:12px;color:var(--gold);font-weight:700;margin:10px 0 8px;display:flex;justify-content:center;gap:6px;align-items:center}
+  .cands{display:flex;flex-direction:column;gap:6px}
+  .cand{display:flex;align-items:center;gap:8px;background:var(--panel2);border:1px solid var(--line);border-radius:9px;
+        padding:5px 9px;position:relative;overflow:hidden;transition:.25s}
+  .cand .bar{position:absolute;left:0;top:0;bottom:0;background:#2f6fe033;z-index:0}
+  .cand img{width:34px;height:34px;border-radius:6px;object-fit:cover;z-index:1}
+  .cand .cn{font-size:13px;font-weight:600;z-index:1;flex:1;text-align:left}
+  .cand .rk{font-size:11px;color:var(--sub);z-index:1}
+  .cand.hit{background:#123a26;border-color:var(--hit)}
+  .cand.hit .cn{color:var(--hit)}
+  .cand.hit .bar{background:#37d67a33}
+  .cand.revealed{animation:pop .4s ease}
+  @keyframes pop{0%{transform:scale(1)}50%{transform:scale(1.06)}100%{transform:scale(1)}}
+  .answer{background:var(--panel2);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center;min-height:74px}
+  .answer .lbl{font-size:11px;color:var(--sub)}
+  .answer .hero{display:flex;align-items:center;justify-content:center;gap:10px;margin-top:6px}
+  .answer img{width:44px;height:44px;border-radius:8px;object-fit:cover;border:2px solid var(--gold)}
+  .answer .hn{font-size:19px;font-weight:800}
+  .verdict{font-size:13px;font-weight:800;margin-top:6px}
+  .verdict.hit{color:var(--hit)} .verdict.miss{color:var(--miss)}
+  .controls{display:flex;gap:8px;justify-content:center;margin-top:10px}
+
+  /* stats */
+  .stats{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;margin-top:16px}
+  .stat{background:var(--panel);border:1px solid var(--line);border-radius:12px;padding:12px;text-align:center}
+  .stat .k{font-size:11px;color:var(--sub)}
+  .stat .v{font-size:24px;font-weight:900;margin-top:3px}
+  .stat.ours .v{color:var(--blue)} .stat.comp .v{color:var(--miss)} .stat.adv .v{color:var(--gold)}
+  .foot{color:var(--sub);font-size:11px;margin-top:18px;line-height:1.7;text-align:center}
+  .legend{display:flex;gap:16px;justify-content:center;font-size:11px;color:var(--sub);margin-top:10px}
+  .legend b{color:var(--hit)}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <h1>KPL BP 推演板 <span class="tag">下一手预测 · OOS 盲测</span></h1>
+  <div class="subtitle">逐手推演真实比赛：AI 在教练做决定前给出预测，翻开答案看是否命中。指标为「与教练选择的一致率」，非胜率预测。</div>
+
+  <div class="bar">
+    <label>系列赛</label><select id="seriesSel"></select>
+    <label>局</label><select id="gameSel"></select>
+    <div class="spacer"></div>
+    <span class="stepinfo" id="stepInfo">第 0 / 0 手</span>
+    <button id="prevBtn" class="ghost">← 上一步</button>
+    <button id="nextBtn" class="primary">下一步 →</button>
+    <button id="playBtn" class="ghost">▶ 自动播放</button>
+    <button id="resetBtn" class="ghost">重置</button>
+  </div>
+
+  <div class="board">
+    <div class="camp blue" id="campBlue"></div>
+    <div class="center">
+      <div class="decision" id="decision"></div>
+      <div class="answer" id="answer"><div class="lbl">教练真实选择（点击「翻开答案」揭晓）</div></div>
+      <div class="controls">
+        <button id="revealBtn" class="primary">翻开答案</button>
+      </div>
+      <div class="legend">
+        <span><b>绿色</b> = 命中教练选择</span>
+        <span>Top-3 = 预测前三候选含真实答案</span>
+      </div>
+    </div>
+    <div class="camp red" id="campRed"></div>
+  </div>
+
+  <div class="stats">
+    <div class="stat ours"><div class="k">本局推演 · 我方 Top-3</div><div class="v" id="sOur">0/0</div></div>
+    <div class="stat comp"><div class="k">本局推演 · 无策 Top-3</div><div class="v" id="sComp">0/0</div></div>
+    <div class="stat adv"><div class="k">全局 OOS 领先（880 决策）</div><div class="v" id="sAdv">+12.8pp</div></div>
+    <div class="stat"><div class="k">全局 Top-3：我方 / 无策</div><div class="v" id="sTotal">35.5 / 22.6</div></div>
+  </div>
+
+  <div class="foot">
+    演示数据：2026 年 11 月 KPL 年度总决赛 8 个 BO7 系列赛，纯样本外（模型未见过的比赛）。<br>
+    「无策 D4.0」为商业产品对照（黑盒）。本页仅展示与教练动作的<b>一致率</b>，不代表对局胜负，也不代表「超越教练」。
+  </div>
+</div>
+
+<script src="demo_data.js"></script>
+<script>
+const D = window.DEMO;
+const ICON = D.icons || {};
+const ROLE = D.roles || {};
+let si=0, gi=0, ri=0, revealed=false, playing=false, playTimer=null;
+
+const $ = id => document.getElementById(id);
+const seriesSel=$('seriesSel'), gameSel=$('gameSel');
+
+function icon(name){ return ICON[name] ? '<img src="'+ICON[name]+'" onerror="this.style.display=\'none\'">' : ''; }
+
+function initGlobalStats(){
+  let o3=0,w3=0,n=0;
+  D.series.forEach(s=>s.games.forEach(g=>g.rows.forEach(r=>{
+    n++; if(hit(r.top,r.actual,3))o3++; if(hit(r.wtop,r.actual,3))w3++;
+  })));
+  const adv=((o3-w3)/n*100);
+  $('sAdv').textContent=(adv>=0?'+':'')+adv.toFixed(1)+'pp';
+  $('sTotal').textContent=(o3/n*100).toFixed(1)+' / '+(w3/n*100).toFixed(1);
+}
+
+function initSelectors(){
+  D.series.forEach((s,i)=>{
+    const o=document.createElement('option'); o.value=i;
+    o.textContent = s.date+'  '+s.teams[0]+' vs '+s.teams[1];
+    seriesSel.appendChild(o);
+  });
+  seriesSel.onchange=()=>{ si=+seriesSel.value; gi=0; ri=0; loadGames(); };
+  gameSel.onchange=()=>{ gi=+gameSel.value; ri=0; render(); };
+  loadGames();
+}
+function loadGames(){
+  gameSel.innerHTML='';
+  D.series[si].games.forEach((g,i)=>{
+    const o=document.createElement('option'); o.value=i; o.textContent='第 '+g.game+' 局';
+    gameSel.appendChild(o);
+  });
+  gameSel.value=gi; render();
+}
+function curGame(){ return D.series[si].games[gi]; }
+function hit(top, actual, n){ return (top||[]).slice(0,n).indexOf(actual)>=0; }
+
+function renderCamp(el, side){
+  const g=curGame();
+  // build state up to ri (exclusive); if revealed, include current decision
+  const shown = ri + (revealed?1:0);
+  let bans=[], picks=[];
+  for(let k=0;k<shown;k++){
+    const r=g.rows[k];
+    if(r.side!==side) continue;
+    if(r.type==='ban') bans.push(r.actual);
+    else picks.push(r.actual);
+  }
+  const isBlue = side==='blue';
+  const gt = g.teams || D.series[si].teams;
+  const tname = gt[isBlue?0:1];
+  let banHtml='', pickHtml='';
+  for(let i=0;i<5;i++){
+    const h=bans[i];
+    banHtml += '<div class="ban">'+(h?icon(h)+'<div class="x">×</div><div class="bn">'+h+'</div>':'')+'</div>';
+  }
+  for(let i=0;i<5;i++){
+    const h=picks[i];
+    const just = revealed && ri<shown && g.rows[ri].side===side && g.rows[ri].type==='pick' && i===picks.length-1;
+    pickHtml += '<div class="pick '+(h?'show':'')+(just?' just':'')+'">'+(h?icon(h)+'<div class="rl">'+(ROLE[h]||'')+'</div><div class="nm">'+h+'</div>':'')+'</div>';
+  }
+  el.innerHTML =
+    '<div class="camp-hd"><div class="camp-name">'+(isBlue?'蓝色方':'红色方')+' · '+tname+'</div>'+
+    '<div class="camp-side">'+(isBlue?'BLUE':'RED')+'</div></div>'+
+    '<div class="sec-title">禁用 BAN · '+bans.length+'/5</div><div class="bans">'+banHtml+'</div>'+
+    '<div class="sec-title">选用 PICK · '+picks.length+'/5</div><div class="picks">'+pickHtml+'</div>';
+}
+
+function renderDecision(){
+  const g=curGame(), r=g.rows[ri];
+  const gt = g.teams || D.series[si].teams;
+  const sideTxt = r.side==='blue'?'蓝色方 '+gt[0]:'红色方 '+gt[1];
+  const typeTxt = r.type==='ban'?'禁用 BAN':'选用 PICK';
+  let cands='';
+  r.top.slice(0,5).forEach((h,i)=>{
+    const isHit = revealed && h===r.actual;
+    const pct = Math.max(12, 92 - i*16);
+    cands += '<div class="cand '+(isHit?'hit':'')+' '+(revealed?'revealed':'')+'">'+
+      '<div class="bar" style="width:'+pct+'%"></div>'+icon(h)+
+      '<div class="cn">'+h+'</div><div class="rk">#'+(i+1)+'</div></div>';
+  });
+  $('decision').innerHTML =
+    '<div class="who">第 '+(ri+1)+' 手 · '+sideTxt+'</div>'+
+    '<div class="action '+r.type+'">'+typeTxt+'</div>'+
+    '<div class="hintline">AI 在教练决定前给出预测（按可能性排序）</div>'+
+    '<div class="predtitle">AI 预测候选</div><div class="cands">'+cands+'</div>';
+
+  const ans=$('answer');
+  if(!revealed){
+    ans.innerHTML='<div class="lbl">教练真实选择（点击「翻开答案」揭晓）</div>';
+  }else{
+    const h1=hit(r.top,r.actual,1), h3=hit(r.top,r.actual,3);
+    const v = h1?'Top-1 命中！':(h3?'Top-3 命中':'未进入 Top-3');
+    ans.innerHTML='<div class="lbl">教练真实选择</div>'+
+      '<div class="hero">'+icon(r.actual)+'<div class="hn">'+r.actual+'</div></div>'+
+      '<div class="verdict '+(h3?'hit':'miss')+'">'+v+'</div>';
+  }
+}
+
+function renderStats(){
+  const g=curGame();
+  const upto = ri + (revealed?1:0);
+  let o1=0,o3=0,c3=0,n=0;
+  for(let k=0;k<upto;k++){
+    const r=g.rows[k]; n++;
+    if(hit(r.top,r.actual,1))o1++;
+    if(hit(r.top,r.actual,3))o3++;
+    if(hit(r.wtop,r.actual,3))c3++;
+  }
+  $('sOur').textContent=o3+'/'+n;
+  $('sComp').textContent=c3+'/'+n;
+}
+
+function render(){
+  const g=curGame();
+  $('stepInfo').textContent='第 '+(ri+1)+' / '+g.rows.length+' 手';
+  renderCamp($('campBlue'),'blue');
+  renderCamp($('campRed'),'red');
+  renderDecision();
+  renderStats();
+  $('revealBtn').textContent = revealed?'已翻开':'翻开答案';
+  $('revealBtn').disabled = revealed;
+  $('prevBtn').disabled = ri===0 && !revealed;
+  const last = ri===g.rows.length-1;
+  $('nextBtn').textContent = revealed?(last?'本局结束':'下一步 →'):'下一步 →';
+}
+
+function reveal(){ if(!revealed){ revealed=true; render(); } }
+function step(){
+  const g=curGame();
+  if(!revealed){ reveal(); return; }
+  if(ri<g.rows.length-1){ ri++; revealed=false; render(); }
+  else { stopPlay(); }
+}
+function stopPlay(){ playing=false; clearInterval(playTimer); $('playBtn').textContent='▶ 自动播放'; }
+
+$('revealBtn').onclick=reveal;
+$('nextBtn').onclick=()=>{ stopPlay(); step(); };
+$('prevBtn').onclick=()=>{ stopPlay(); if(revealed){revealed=false;} else if(ri>0){ri--;} render(); };
+$('resetBtn').onclick=()=>{ stopPlay(); ri=0; revealed=false; render(); };
+$('playBtn').onclick=()=>{
+  if(playing){ stopPlay(); return; }
+  playing=true; $('playBtn').textContent='⏸ 暂停';
+  playTimer=setInterval(()=>{
+    const g=curGame();
+    if(ri===g.rows.length-1 && revealed){ stopPlay(); return; }
+    step();
+  }, 1400);
+};
+document.addEventListener('keydown',e=>{
+  if(e.key===' '||e.key==='ArrowRight'){ e.preventDefault(); stopPlay(); step(); }
+  if(e.key==='ArrowLeft'){ e.preventDefault(); stopPlay(); $('prevBtn').click(); }
+});
+initGlobalStats();
+initSelectors();
+</script>
+</body>
+</html>

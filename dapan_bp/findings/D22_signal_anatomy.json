@@ -1,0 +1,190 @@
+{
+  "status": "D22_exploratory",
+  "boundary": [
+    "offline only; no randomization, no causal claim",
+    "daily snapshot ends 2026-11-09; forward games use stale meta",
+    "execution rows lack pick order; 'first3' uses first three rows per team"
+  ],
+  "A_win_signal": {
+    "test_games": 1939,
+    "by_bracket": {
+      "巅峰千强": {
+        "raw": {
+          "auc": 0.5704,
+          "ci95": [
+            0.5437,
+            0.5963
+          ]
+        },
+        "shrunk": {
+          "auc": 0.5766,
+          "ci95": [
+            0.5508,
+            0.6051
+          ]
+        },
+        "no_top5": {
+          "auc": 0.489,
+          "ci95": [
+            0.4649,
+            0.514
+          ]
+        },
+        "first3": {
+          "auc": 0.5623,
+          "ci95": [
+            0.5356,
+            0.5884
+          ]
+        }
+      },
+      "顶端排位": {
+        "raw": {
+          "auc": 0.4908,
+          "ci95": [
+            0.466,
+            0.5153
+          ]
+        },
+        "shrunk": {
+          "auc": 0.4932,
+          "ci95": [
+            0.4674,
+            0.5161
+          ]
+        },
+        "no_top5": {
+          "auc": 0.4699,
+          "ci95": [
+            0.4439,
+            0.4928
+          ]
+        },
+        "first3": {
+          "auc": 0.4955,
+          "ci95": [
+            0.4687,
+            0.52
+          ]
+        }
+      },
+      "全分段": {
+        "raw": {
+          "auc": 0.4685,
+          "ci95": [
+            0.4418,
+            0.4942
+          ]
+        },
+        "shrunk": {
+          "auc": 0.4715,
+          "ci95": [
+            0.4457,
+            0.497
+          ]
+        },
+        "no_top5": {
+          "auc": 0.4609,
+          "ci95": [
+            0.4368,
+            0.4845
+          ]
+        },
+        "first3": {
+          "auc": 0.4756,
+          "ci95": [
+            0.4489,
+            0.4991
+          ]
+        }
+      },
+      "1350+": {
+        "raw": {
+          "auc": 0.5335,
+          "ci95": [
+            0.5061,
+            0.5595
+          ]
+        },
+        "shrunk": {
+          "auc": 0.5352,
+          "ci95": [
+            0.5062,
+            0.5601
+          ]
+        },
+        "no_top5": {
+          "auc": 0.4839,
+          "ci95": [
+            0.4586,
+            0.5097
+          ]
+        },
+        "first3": {
+          "auc": 0.5149,
+          "ci95": [
+            0.4911,
+            0.5412
+          ]
+        }
+      },
+      "赛事": {
+        "raw": {
+          "auc": 0.4963,
+          "ci95": [
+            0.4719,
+            0.5212
+          ]
+        },
+        "shrunk": {
+          "auc": 0.4985,
+          "ci95": [
+            0.4741,
+            0.5246
+          ]
+        },
+        "no_top5": {
+          "auc": 0.4785,
+          "ci95": [
+            0.456,
+            0.5027
+          ]
+        },
+        "first3": {
+          "auc": 0.4996,
+          "ci95": [
+            0.4762,
+            0.5267
+          ]
+        }
+      }
+    },
+    "negative_control_shuffled_teams_auc": 0.5132
+  },
+  "B_lineup_structure": {
+    "n_lineups": 9376,
+    "mean_topK_heroes_per_lineup": {
+      "top5": 0.389,
+      "top10": 0.888,
+      "top20": 1.772
+    },
+    "random_expectation": {
+      "top5": 0.188,
+      "top10": 0.376,
+      "top20": 0.752
+    },
+    "distinct_lineups": 9348,
+    "lineups_repeated_ge2": 28,
+    "max_lineup_repeat": 2,
+    "pct_games_with_repeated_lineup": 0.006,
+    "pct_lineups_with_top20_pair": 0.2296
+  },
+  "C_bracket_sensitivity_first2_top3": {
+    "巅峰千强": 0.2622,
+    "顶端排位": 0.03,
+    "全分段": 0.0296,
+    "1350+": 0.1374,
+    "赛事": 0.1089,
+    "heat_global": 0.2661
+  }
+}

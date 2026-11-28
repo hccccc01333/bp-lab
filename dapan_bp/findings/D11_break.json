@@ -1,0 +1,127 @@
+{
+  "auc_by_era": {
+    "pre1105": {
+      "label": "pre1105",
+      "n": 1087,
+      "n_pos": 545,
+      "auc": 0.7724,
+      "ci_lo": 0.7434,
+      "ci_hi": 0.8007
+    },
+    "post1105": {
+      "label": "post1105",
+      "n": 1593,
+      "n_pos": 789,
+      "auc": 0.6221,
+      "ci_lo": 0.5955,
+      "ci_hi": 0.648
+    },
+    "train1101": {
+      "label": "train1101",
+      "n": 572,
+      "n_pos": 276,
+      "auc": 0.803,
+      "ci_lo": 0.7644,
+      "ci_hi": 0.8393
+    },
+    "test1101": {
+      "label": "test1101",
+      "n": 2108,
+      "n_pos": 1058,
+      "auc": 0.6574,
+      "ci_lo": 0.6332,
+      "ci_hi": 0.68
+    }
+  },
+  "tw_by_era": {
+    "pre1105": {
+      "n": 1087,
+      "tw_n": 1086,
+      "wins": 809,
+      "rate": 0.7449,
+      "ci": [
+        0.7182,
+        0.77
+      ],
+      "camp1_win": 0.5014,
+      "score_mean": 2287.2,
+      "score_sd": 42.6,
+      "n_user": 501
+    },
+    "post1105": {
+      "n": 1593,
+      "tw_n": 1593,
+      "wins": 839,
+      "rate": 0.5267,
+      "ci": [
+        0.5021,
+        0.5511
+      ],
+      "camp1_win": 0.4953,
+      "score_mean": 2270.3,
+      "score_sd": 73.0,
+      "n_user": 664
+    },
+    "all": {
+      "n": 2680,
+      "tw_n": 2679,
+      "wins": 1648,
+      "rate": 0.6152,
+      "ci": [
+        0.5966,
+        0.6334
+      ],
+      "camp1_win": 0.4978,
+      "score_mean": 2277.2,
+      "score_sd": 63.0,
+      "n_user": 1093
+    }
+  },
+  "bias_decomposition": {
+    "pre_share_of_games": 0.4056,
+    "pre_share_of_wins": 0.4909,
+    "excess": 0.0853,
+    "note": "early era is 40.5% of games but ~49% of all scraped wins"
+  },
+  "same_account_cross_break": {
+    "ge1": {
+      "n_accounts": 71,
+      "pre_rate": 0.73,
+      "post_rate": 0.52,
+      "mean_diff": 0.2101,
+      "n_pre_higher": 33,
+      "n_post_higher": 13,
+      "sign_test_p": 0.004534
+    },
+    "ge2": {
+      "n_accounts": 15,
+      "pre_rate": 0.8667,
+      "post_rate": 0.6056,
+      "mean_diff": 0.2611,
+      "n_pre_higher": 10,
+      "n_post_higher": 1,
+      "sign_test_p": 0.011719
+    },
+    "ge3": {
+      "n_accounts": 2,
+      "pre_rate": 0.8333,
+      "post_rate": 0.4583,
+      "mean_diff": 0.375,
+      "n_pre_higher": 2,
+      "n_post_higher": 0,
+      "sign_test_p": 0.5
+    }
+  },
+  "dup_by_era": {
+    "pre1105": {
+      "n": 53,
+      "rate": 0.0488,
+      "games": 1087
+    },
+    "post1105": {
+      "n": 97,
+      "rate": 0.0609,
+      "games": 1593
+    }
+  }
+}

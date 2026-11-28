@@ -1,0 +1,50 @@
+{
+  "study": "D6-state-machine",
+  "data": {},
+  "results": {
+    "unit_tests": {
+      "run": 12,
+      "failures": 0,
+      "errors": 0,
+      "pass": true
+    },
+    "replay_peak": {
+      "ok": 2978,
+      "step_mismatch": 0,
+      "illegal_action": 0,
+      "incomplete": 0,
+      "too_many_steps": 0
+    },
+    "replay_fresh": {
+      "ok": 4688,
+      "step_mismatch": 0,
+      "illegal_action": 0,
+      "incomplete": 0,
+      "too_many_steps": 0
+    },
+    "replay_anomalies": {
+      "peak_multi_logger_games": 149,
+      "duplicate_ban_games": 2,
+      "duplicate_ban_rate": 0.000671591672263264,
+      "heroes_involved": [
+        509,
+        519
+      ],
+      "present_in_both_datasets": true,
+      "handling": "dedupe (game_key,global_order); allow_duplicate_bans=True for ban steps only"
+    }
+  },
+  "findings": [
+    {
+      "id": "D6-SM",
+      "type": "正",
+      "conclusion": "状态机在两套独立真实数据上 100% 回放通过",
+      "数字": "peak 2,978/2,978, fresh 4,688/4,688; 单元测试 12 个全过",
+      "深挖": "正结果审查：fresh 回放依赖行序，已由 d6_order.py 独立验证行序100%匹配模板；无循环论证。"
+    }
+  ],
+  "caveats": [
+    "fresh 无全局顺序字段，回放依赖原始行序；若数据导出重排会失效。",
+    "排位模式只有单元测试，无真实对局验证（数据缺失）。"
+  ]
+}

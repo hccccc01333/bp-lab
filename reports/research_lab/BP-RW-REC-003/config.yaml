@@ -1,0 +1,20 @@
+experiment_id: BP-RW-REC-003
+experiment_key: ''
+task: coach_prediction
+algorithm: frequency
+dataset_version: bp_dataset_v1
+split_version: forward_v1
+ruleset: kpl_global_bp
+validity: hero_mask_tier_b
+candidate_policy: full_legal_pool
+seed: 42
+primary_metric: top3
+baseline: A01_frequency
+max_train_tasks: 4000
+hyperparams:
+  alpha: 1.0
+  markov_weight: 0.25
+task_adjustment_support: rework_runner_v1
+variant_key: hero_b
+evaluation_corpus: tier_b / archived A01 test decisions
+carrier_algorithm: A01 Frequency/Markov (deterministic)

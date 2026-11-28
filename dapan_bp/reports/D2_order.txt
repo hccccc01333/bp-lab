@@ -1,0 +1,60 @@
+样本：去重后 2978 局 × 20 手 = 59560 行；时间窗 2026-10-18 → 2026-11-10（巅峰 2003–2497 分）
+
+== 每个 global_order 的 (team,kind,order,phase) 是否唯一 ==
+ global_order team kind  order phase  n_variants_team  n_variants_kind  n_variants_order  n_variants_phase  n_games
+            0 blue  ban      0  ban1                1                1                 1                 1     2978
+            1  red  ban      0  ban1                1                1                 1                 1     2978
+            2 blue  ban      1  ban1                1                1                 1                 1     2978
+            3  red  ban      1  ban1                1                1                 1                 1     2978
+            4 blue  ban      2  ban1                1                1                 1                 1     2978
+            5  red  ban      2  ban1                1                1                 1                 1     2978
+            6 blue pick      0 pick1                1                1                 1                 1     2978
+            7  red pick      0 pick1                1                1                 1                 1     2978
+            8  red pick      1 pick1                1                1                 1                 1     2978
+            9 blue pick      1 pick1                1                1                 1                 1     2978
+           10 blue pick      2 pick1                1                1                 1                 1     2978
+           11  red pick      2 pick1                1                1                 1                 1     2978
+           12  red  ban      3  ban2                1                1                 1                 1     2978
+           13 blue  ban      3  ban2                1                1                 1                 1     2978
+           14  red  ban      4  ban2                1                1                 1                 1     2978
+           15 blue  ban      4  ban2                1                1                 1                 1     2978
+           16  red pick      3 pick2                1                1                 1                 1     2978
+           17 blue pick      3 pick2                1                1                 1                 1     2978
+           18 blue pick      4 pick2                1                1                 1                 1     2978
+           19  red pick      4 pick2                1                1                 1                 1     2978
+最大变体数 = 1  → 顺序模板 完全固定 
+完全符合模板的局数：2978 / 2978 = 1.0000
+
+每局各 phase 手数分布：
+  ban1 {6: np.int64(2978)}
+  ban2 {4: np.int64(2978)}
+  pick1 {6: np.int64(2978)}
+  pick2 {4: np.int64(2978)}
+
+== 真实顺序模板（global_order: team kind-order phase）==
+  0: blue ban -0 ban1
+  1: red  ban -0 ban1
+  2: blue ban -1 ban1
+  3: red  ban -1 ban1
+  4: blue ban -2 ban1
+  5: red  ban -2 ban1
+  6: blue pick-0 pick1
+  7: red  pick-0 pick1
+  8: red  pick-1 pick1
+  9: blue pick-1 pick1
+ 10: blue pick-2 pick1
+ 11: red  pick-2 pick1
+ 12: red  ban -3 ban2
+ 13: blue ban -3 ban2
+ 14: red  ban -4 ban2
+ 15: blue ban -4 ban2
+ 16: red  pick-3 pick2
+ 17: blue pick-3 pick2
+ 18: blue pick-4 pick2
+ 19: red  pick-4 pick2
+
+== 谁先手 ==
+ ban1 首手 team: blue | pick1 首手 team: blue | ban2 首手 team: red | pick2 首手 team: red
+ 结构：ban1 3+3（蓝先）→ pick1 3+3（蓝先，第2手红先）→ ban2 2+2（红先）→ pick2 2+2（红先）
+
+KPL 对照：games.parquet 只有 picks_blue/red 列表（无逐手 global_order），无法验证 KPL 顺序模板；仅记录 ban_count 分布: {0: np.int64(3), 3: np.int64(8), 4: np.int64(6383), 5: np.int64(3463)}

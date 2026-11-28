@@ -1,0 +1,408 @@
+{
+  "source_csv": "reports\\bench_p1\\bench_20261120T183306_1edd10ea_per_decision.csv",
+  "protocol": "prereg_p1_first_batch.md",
+  "cluster": "series",
+  "seed": 20261120,
+  "n_boot": 5000,
+  "pairs": {
+    "h1_listnet_vs_bc": {
+      "a": "listnet_hero_id",
+      "b": "masked_bc",
+      "n_decisions": 600,
+      "metrics": {
+        "top3": {
+          "delta": 0.019044844044844047,
+          "ci": [
+            -0.001856272961455889,
+            0.041347670791268346
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 41,
+          "sign": {
+            "positive": 11,
+            "negative": 6,
+            "ties": 24
+          }
+        },
+        "nll": {
+          "delta": 0.2791209722429222,
+          "ci": [
+            0.19791747186129205,
+            0.35847441057216384
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 41,
+          "sign": {
+            "positive": 35,
+            "negative": 6,
+            "ties": 0
+          }
+        }
+      }
+    },
+    "h2_pimc_vs_meta": {
+      "a": "pimc_determinization",
+      "b": "meta_prior",
+      "n_decisions": 600,
+      "metrics": {
+        "nll": {
+          "delta": 4.360909912277483,
+          "ci": [
+            4.022861727006439,
+            4.7038273489732525
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 41,
+          "sign": {
+            "positive": 41,
+            "negative": 0,
+            "ties": 0
+          }
+        },
+        "top3": {
+          "delta": 0.14538946968145228,
+          "ci": [
+            0.10404340278867738,
+            0.1885265948920256
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 41,
+          "sign": {
+            "positive": 33,
+            "negative": 2,
+            "ties": 6
+          }
+        }
+      }
+    },
+    "h2_gumbel_vs_meta": {
+      "a": "gumbel_mcts_lite",
+      "b": "meta_prior",
+      "n_decisions": 600,
+      "metrics": {
+        "nll": {
+          "delta": -0.8249675592608544,
+          "ci": [
+            -0.8814807097445162,
+            -0.7670200101084614
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 41,
+          "sign": {
+            "positive": 0,
+            "negative": 41,
+            "ties": 0
+          }
+        },
+        "top3": {
+          "delta": 0.08651089827598482,
+          "ci": [
+            0.06367069241610426,
+            0.10887025331065067
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 41,
+          "sign": {
+            "positive": 31,
+            "negative": 1,
+            "ties": 9
+          }
+        }
+      }
+    },
+    "h2_rosmo_vs_meta": {
+      "a": "one_step_rosmo",
+      "b": "meta_prior",
+      "n_decisions": 600,
+      "metrics": {
+        "nll": {
+          "delta": -0.8871523838273798,
+          "ci": [
+            -0.9492754665324947,
+            -0.8221357885958048
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 41,
+          "sign": {
+            "positive": 0,
+            "negative": 41,
+            "ties": 0
+          }
+        },
+        "top3": {
+          "delta": 0.11074099618629975,
+          "ci": [
+            0.08474375698397352,
+            0.13753688515914067
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 41,
+          "sign": {
+            "positive": 31,
+            "negative": 0,
+            "ties": 10
+          }
+        }
+      }
+    },
+    "h3_rm_vs_recent": {
+      "a": "rm_plus_reduced",
+      "b": "recent_window_prior",
+      "n_decisions": 600,
+      "metrics": {
+        "top3": {
+          "delta": -0.1665146764918747,
+          "ci": [
+            -0.20634004154714106,
+            -0.12482851383130035
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 41,
+          "sign": {
+            "positive": 1,
+            "negative": 35,
+            "ties": 5
+          }
+        },
+        "nll": {
+          "delta": 3.073562926620949,
+          "ci": [
+            2.905525609349321,
+            3.2434126863743367
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 41,
+          "sign": {
+            "positive": 41,
+            "negative": 0,
+            "ties": 0
+          }
+        }
+      }
+    },
+    "h3_cfr_vs_recent": {
+      "a": "cfr_plus_reduced",
+      "b": "recent_window_prior",
+      "n_decisions": 600,
+      "metrics": {
+        "top3": {
+          "delta": -0.17392969655828733,
+          "ci": [
+            -0.2133841429055283,
+            -0.13417808943785609
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 41,
+          "sign": {
+            "positive": 1,
+            "negative": 35,
+            "ties": 5
+          }
+        },
+        "nll": {
+          "delta": 2.8403376347288565,
+          "ci": [
+            2.6718814432962854,
+            3.0056815534230568
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 41,
+          "sign": {
+            "positive": 41,
+            "negative": 0,
+            "ties": 0
+          }
+        }
+      }
+    },
+    "h3_dcfr_vs_recent": {
+      "a": "dcfr_reduced",
+      "b": "recent_window_prior",
+      "n_decisions": 600,
+      "metrics": {
+        "top3": {
+          "delta": -0.1824563439441433,
+          "ci": [
+            -0.22163980775739886,
+            -0.14162713390491283
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 41,
+          "sign": {
+            "positive": 1,
+            "negative": 36,
+            "ties": 4
+          }
+        },
+        "nll": {
+          "delta": 3.0960731540777218,
+          "ci": [
+            2.925608201831531,
+            3.2653904412925936
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 41,
+          "sign": {
+            "positive": 41,
+            "negative": 0,
+            "ties": 0
+          }
+        }
+      }
+    },
+    "h3_qre_vs_recent": {
+      "a": "qre_logit",
+      "b": "recent_window_prior",
+      "n_decisions": 600,
+      "metrics": {
+        "top3": {
+          "delta": -0.17305342871645277,
+          "ci": [
+            -0.2092310151168159,
+            -0.13590734739813606
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 41,
+          "sign": {
+            "positive": 1,
+            "negative": 35,
+            "ties": 5
+          }
+        },
+        "nll": {
+          "delta": 2.7265757043192993,
+          "ci": [
+            2.5673125754429362,
+            2.8863895845887684
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 41,
+          "sign": {
+            "positive": 41,
+            "negative": 0,
+            "ties": 0
+          }
+        }
+      }
+    },
+    "h4_recent_vs_rosmo": {
+      "a": "recent_window_prior",
+      "b": "one_step_rosmo",
+      "n_decisions": 600,
+      "metrics": {
+        "top3": {
+          "delta": 0.04466842112166263,
+          "ci": [
+            0.009814949260210962,
+            0.0822980810751332
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 41,
+          "sign": {
+            "positive": 22,
+            "negative": 10,
+            "ties": 9
+          }
+        },
+        "nll": {
+          "delta": -0.16446451610913063,
+          "ci": [
+            -0.2044130917707127,
+            -0.12566411344373962
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 41,
+          "sign": {
+            "positive": 5,
+            "negative": 36,
+            "ties": 0
+          }
+        }
+      }
+    },
+    "h4_recent_vs_gumbel": {
+      "a": "recent_window_prior",
+      "b": "gumbel_mcts_lite",
+      "n_decisions": 600,
+      "metrics": {
+        "top3": {
+          "delta": 0.06889851903197756,
+          "ci": [
+            0.043670589022449434,
+            0.09733862647834318
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 41,
+          "sign": {
+            "positive": 23,
+            "negative": 1,
+            "ties": 17
+          }
+        },
+        "nll": {
+          "delta": -0.22664934067565592,
+          "ci": [
+            -0.26064161893205734,
+            -0.18983598198137633
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 41,
+          "sign": {
+            "positive": 2,
+            "negative": 39,
+            "ties": 0
+          }
+        }
+      }
+    },
+    "bonus_pimc_vs_recent": {
+      "a": "pimc_determinization",
+      "b": "recent_window_prior",
+      "n_decisions": 600,
+      "metrics": {
+        "top1": {
+          "delta": 0.016807801635321046,
+          "ci": [
+            -0.004334966160871951,
+            0.040179270566154945
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 41,
+          "sign": {
+            "positive": 12,
+            "negative": 8,
+            "ties": 21
+          }
+        },
+        "top3": {
+          "delta": -0.010019947626510102,
+          "ci": [
+            -0.04485067143615527,
+            0.02357268941811328
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 41,
+          "sign": {
+            "positive": 12,
+            "negative": 14,
+            "ties": 15
+          }
+        },
+        "nll": {
+          "delta": 5.4125268122139945,
+          "ci": [
+            5.058849920040149,
+            5.760458510697911
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 41,
+          "sign": {
+            "positive": 41,
+            "negative": 0,
+            "ties": 0
+          }
+        }
+      }
+    }
+  }
+}

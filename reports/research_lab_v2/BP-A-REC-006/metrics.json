@@ -1,0 +1,154 @@
+{
+  "experiment_id": "BP-A-REC-006",
+  "experiment_key": "A06",
+  "task": "coach_prediction",
+  "algorithm": "v29np",
+  "dataset_version": "bp_dataset_v1",
+  "split_version": "forward_v1",
+  "ruleset": "kpl_global_bp",
+  "validity": "rework_tier_b",
+  "games_path": "D:\\Projects\\KPLBPagentRL\\data\\processed\\hero_reworks\\games_valid_tier_b.parquet",
+  "validity_audit": {
+    "tier": "tier_b",
+    "n_games": 2450,
+    "n_stale_games": 0,
+    "stale_game_rate": 0.0,
+    "by_split": {
+      "train": {
+        "n": 2246,
+        "n_stale": 0,
+        "stale_rate": 0.0
+      },
+      "val": {
+        "n": 39,
+        "n_stale": 0,
+        "stale_rate": 0.0
+      },
+      "test": {
+        "n": 165,
+        "n_stale": 0,
+        "stale_rate": 0.0
+      },
+      "forward": {
+        "n": 0,
+        "n_stale": 0,
+        "stale_rate": NaN
+      }
+    },
+    "top_stale_heroes": [],
+    "meta_rate_asof_leak": false,
+    "meta_rate_note": "pick/ban rates rebuilt per decision date using games dated <= as_of-2d (lag >= 2 snapshots); no future corpus information",
+    "rework_source": "docs/hero_rework_filter.md (tianyuan adjustments, 3,644 records)",
+    "meta_rate_mode": "lagged"
+  },
+  "meta_rate_mode": "lagged",
+  "version_audit": {
+    "n_decisions": 480,
+    "n_stale_major_slots": 131,
+    "n_recent_change_slots": 156,
+    "recent_change_days": 7,
+    "per_split": {
+      "train": {
+        "n": 160,
+        "n_stale": 128,
+        "n_recent": 15
+      },
+      "val": {
+        "n": 160,
+        "n_stale": 3,
+        "n_recent": 43
+      },
+      "test": {
+        "n": 160,
+        "n_stale": 0,
+        "n_recent": 98
+      }
+    },
+    "top_recently_changed_heroes": [
+      {
+        "hero_id": 525,
+        "n_slots": 35
+      },
+      {
+        "hero_id": 521,
+        "n_slots": 29
+      },
+      {
+        "hero_id": 107,
+        "n_slots": 29
+      },
+      {
+        "hero_id": 577,
+        "n_slots": 21
+      },
+      {
+        "hero_id": 177,
+        "n_slots": 15
+      },
+      {
+        "hero_id": 194,
+        "n_slots": 5
+      },
+      {
+        "hero_id": 112,
+        "n_slots": 4
+      },
+      {
+        "hero_id": 518,
+        "n_slots": 4
+      }
+    ],
+    "mean_patch_distance": 4.139174027214132,
+    "note": "audit only: version-change labels include balance/buff/nerf events and are noisier than the tier_b rework ledger; this does NOT change the validity verdict"
+  },
+  "n_games_dropped": 7407,
+  "caveat": "",
+  "data_validity_sensitivity": {},
+  "candidate_policy": "full_legal_pool",
+  "seed": 42,
+  "primary_metric": "top3",
+  "baseline": "A01_frequency",
+  "max_train_tasks": 4000,
+  "hyperparams": {
+    "checkpoint": ""
+  },
+  "synthetic": false,
+  "sample": 160,
+  "n_boot": 500,
+  "research_lab_version": "kplbp-research-lab/0.1.0",
+  "git_commit": "73991b9a91e2",
+  "created_at": "2026-11-21T04:11:37.075859+00:00",
+  "status": "unavailable",
+  "verdict": "pending_reproduction",
+  "failure_reason": "v29np predict failed: v29np selector unavailable: missing required assets: prematch games archive: external_source\\data\\processed\\prematch_games_raw.jsonl OR data\\processed\\prematch_games_raw.jsonl",
+  "warnings": [
+    "meta_rate_mode=lagged: per-decision as-of rates, no full-corpus meta leak",
+    "audit_leakage deferred: no tasks supplied to preflight",
+    "meta_rate_mode=lagged: per-decision as-of pick/ban rates replace heroes.parquet full-corpus rates",
+    "validity=rework_tier_b: stale_game_rate=0.000, n_games_dropped=7407",
+    "[train] 2023042101 g1: incomplete ban list",
+    "[train] 2025071902 g2: incomplete ban list",
+    "[train] 2026042503 g3: incomplete ban list",
+    "[train] 2026042601 g4: incomplete ban list",
+    "[train] 2026062701 g4: incomplete ban list",
+    "[train] 2026071003 g4: incomplete ban list",
+    "[train] 2026073001 g5: incomplete ban list",
+    "[train] 2026081401 g5: incomplete ban list",
+    "[train] blind_game7=True but the offline corpus has no usable 3-3 game-7 records (only 2 game_no=7 rows, none blind); use --synthetic --blind-game7 to exercise the BlindPickState path.",
+    "[train] sampled 160/44188 decisions with seed=42",
+    "[val] blind_game7=True but the offline corpus has no usable 3-3 game-7 records (only 2 game_no=7 rows, none blind); use --synthetic --blind-game7 to exercise the BlindPickState path.",
+    "[val] sampled 160/780 decisions with seed=42",
+    "[test] blind_game7=True but the offline corpus has no usable 3-3 game-7 records (only 2 game_no=7 rows, none blind); use --synthetic --blind-game7 to exercise the BlindPickState path.",
+    "[test] sampled 160/3300 decisions with seed=42"
+  ],
+  "n_train": 160,
+  "n_val": 160,
+  "n_test": 160,
+  "evaluation": {},
+  "comparison": {},
+  "calibration": {},
+  "leakage_audit": {},
+  "data_cutoff": "2026-10-27",
+  "finished_at": "2026-11-21T04:11:49.510393+00:00",
+  "runtime_seconds": 12.4352
+}

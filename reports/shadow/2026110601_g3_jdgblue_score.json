@@ -1,0 +1,826 @@
+{
+  "schema": "kpl-bp-shadow-score-v1",
+  "sealed": "runs\\shadow\\2026110601_g3_jdgblue\\sealed.json",
+  "verified": {
+    "seal": true,
+    "ppo": true,
+    "bc": true,
+    "seq": true,
+    "seq2": true,
+    "code": true,
+    "hero_table": true
+  },
+  "match": {
+    "match_id": "2026110601_g3_jdgblue",
+    "blue_team": "北京JDG",
+    "red_team": "北京WB",
+    "match_date": null,
+    "notes": null
+  },
+  "bp_meta": {
+    "actions": [
+      {
+        "side": "blue",
+        "kind": "ban",
+        "hero_id": 521
+      },
+      {
+        "side": "red",
+        "kind": "ban",
+        "hero_id": 509
+      },
+      {
+        "side": "blue",
+        "kind": "ban",
+        "hero_id": 537
+      },
+      {
+        "side": "red",
+        "kind": "ban",
+        "hero_id": 525
+      },
+      {
+        "side": "blue",
+        "kind": "pick",
+        "hero_id": 140
+      },
+      {
+        "side": "red",
+        "kind": "pick",
+        "hero_id": 536
+      },
+      {
+        "side": "red",
+        "kind": "pick",
+        "hero_id": 177
+      },
+      {
+        "side": "blue",
+        "kind": "pick",
+        "hero_id": 548
+      },
+      {
+        "side": "blue",
+        "kind": "pick",
+        "hero_id": 577
+      },
+      {
+        "side": "red",
+        "kind": "pick",
+        "hero_id": 186
+      },
+      {
+        "side": "red",
+        "kind": "ban",
+        "hero_id": 180
+      },
+      {
+        "side": "blue",
+        "kind": "ban",
+        "hero_id": 581
+      },
+      {
+        "side": "red",
+        "kind": "ban",
+        "hero_id": 531
+      },
+      {
+        "side": "blue",
+        "kind": "ban",
+        "hero_id": 517
+      },
+      {
+        "side": "red",
+        "kind": "ban",
+        "hero_id": 126
+      },
+      {
+        "side": "blue",
+        "kind": "ban",
+        "hero_id": 107
+      },
+      {
+        "side": "red",
+        "kind": "pick",
+        "hero_id": 523
+      },
+      {
+        "side": "blue",
+        "kind": "pick",
+        "hero_id": 138
+      },
+      {
+        "side": "blue",
+        "kind": "pick",
+        "hero_id": 193
+      },
+      {
+        "side": "red",
+        "kind": "pick",
+        "hero_id": 130
+      }
+    ]
+  },
+  "metrics": {
+    "n": 20,
+    "top1": 0.2,
+    "top3": 0.45,
+    "log_loss": 3.372363164987133,
+    "mrr": 0.36676758183337127
+  },
+  "pick": {
+    "n": 10,
+    "top1": 0.1,
+    "top3": 0.2,
+    "log_loss": 4.378732603259995,
+    "mrr": 0.2324386724386725
+  },
+  "ban": {
+    "n": 10,
+    "top1": 0.3,
+    "top3": 0.7,
+    "log_loss": 2.365993726714272,
+    "mrr": 0.5010964912280701
+  },
+  "ban1": {
+    "n": 4,
+    "top1": 0.5,
+    "top3": 0.75,
+    "log_loss": 2.06394641241627,
+    "mrr": 0.6354166666666667
+  },
+  "pick1": {
+    "n": 6,
+    "top1": 0.16666666666666666,
+    "top3": 0.3333333333333333,
+    "log_loss": 3.088642356567775,
+    "mrr": 0.3097883597883598
+  },
+  "ban2": {
+    "n": 6,
+    "top1": 0.16666666666666666,
+    "top3": 0.6666666666666666,
+    "log_loss": 2.56735860291294,
+    "mrr": 0.41154970760233917
+  },
+  "pick2": {
+    "n": 4,
+    "top1": 0.0,
+    "top3": 0.0,
+    "log_loss": 6.313867973298323,
+    "mrr": 0.11641414141414141
+  },
+  "sealed_predictions": {
+    "blue_first_ban": {
+      "hit": true,
+      "rank": 2,
+      "top3": [
+        {
+          "hero_id": 194,
+          "hero": "苏烈",
+          "role": "游走",
+          "prob": 0.28218600153923035
+        },
+        {
+          "hero_id": 521,
+          "hero": "海月",
+          "role": "中路",
+          "prob": 0.2231503427028656
+        },
+        {
+          "hero_id": 312,
+          "hero": "沈梦溪",
+          "role": "中路",
+          "prob": 0.17084738612174988
+        }
+      ]
+    },
+    "red_first_ban_after_blue": {
+      "hit": true,
+      "rank": 1,
+      "blue_ban": 521,
+      "top3": [
+        {
+          "hero_id": 509,
+          "hero": "盾山",
+          "role": "游走",
+          "prob": 0.5530411601066589
+        },
+        {
+          "hero_id": 525,
+          "hero": "鲁班大师",
+          "role": "游走",
+          "prob": 0.1494731307029724
+        },
+        {
+          "hero_id": 519,
+          "hero": "敖隐",
+          "role": "发育路",
+          "prob": 0.047533344477415085
+        }
+      ]
+    }
+  },
+  "steps": [
+    {
+      "step": 0,
+      "phase": "ban1",
+      "side": "blue",
+      "kind": "ban",
+      "hero_id": 521,
+      "hero": "海月",
+      "rank": 2,
+      "prob": 0.2231503427028656,
+      "top3": [
+        {
+          "hero_id": 194,
+          "hero": "苏烈",
+          "role": "游走",
+          "prob": 0.28218600153923035
+        },
+        {
+          "hero_id": 521,
+          "hero": "海月",
+          "role": "中路",
+          "prob": 0.2231503427028656
+        },
+        {
+          "hero_id": 312,
+          "hero": "沈梦溪",
+          "role": "中路",
+          "prob": 0.17084738612174988
+        }
+      ]
+    },
+    {
+      "step": 1,
+      "phase": "ban1",
+      "side": "red",
+      "kind": "ban",
+      "hero_id": 509,
+      "hero": "盾山",
+      "rank": 1,
+      "prob": 0.5530411601066589,
+      "top3": [
+        {
+          "hero_id": 509,
+          "hero": "盾山",
+          "role": "游走",
+          "prob": 0.5530411601066589
+        },
+        {
+          "hero_id": 525,
+          "hero": "鲁班大师",
+          "role": "游走",
+          "prob": 0.1494731307029724
+        },
+        {
+          "hero_id": 519,
+          "hero": "敖隐",
+          "role": "发育路",
+          "prob": 0.047533344477415085
+        }
+      ]
+    },
+    {
+      "step": 2,
+      "phase": "ban1",
+      "side": "blue",
+      "kind": "ban",
+      "hero_id": 537,
+      "hero": "司空震",
+      "rank": 24,
+      "prob": 0.0047857570461928844,
+      "top3": [
+        {
+          "hero_id": 194,
+          "hero": "苏烈",
+          "role": "游走",
+          "prob": 0.2005692422389984
+        },
+        {
+          "hero_id": 585,
+          "hero": "元流之子(辅助)",
+          "role": "游走",
+          "prob": 0.1540941596031189
+        },
+        {
+          "hero_id": 312,
+          "hero": "沈梦溪",
+          "role": "中路",
+          "prob": 0.11361275613307953
+        }
+      ]
+    },
+    {
+      "step": 3,
+      "phase": "ban1",
+      "side": "red",
+      "kind": "ban",
+      "hero_id": 525,
+      "hero": "鲁班大师",
+      "rank": 1,
+      "prob": 0.43979692459106445,
+      "top3": [
+        {
+          "hero_id": 525,
+          "hero": "鲁班大师",
+          "role": "游走",
+          "prob": 0.43979692459106445
+        },
+        {
+          "hero_id": 519,
+          "hero": "敖隐",
+          "role": "发育路",
+          "prob": 0.1089085265994072
+        },
+        {
+          "hero_id": 178,
+          "hero": "杨戬",
+          "role": "打野",
+          "prob": 0.06445978581905365
+        }
+      ]
+    },
+    {
+      "step": 4,
+      "phase": "pick1",
+      "side": "blue",
+      "kind": "pick",
+      "hero_id": 140,
+      "hero": "关羽",
+      "rank": 14,
+      "prob": 0.009378098882734776,
+      "top3": [
+        {
+          "hero_id": 548,
+          "hero": "戈娅",
+          "role": "发育路",
+          "prob": 0.19524897634983063
+        },
+        {
+          "hero_id": 199,
+          "hero": "公孙离",
+          "role": "发育路",
+          "prob": 0.19432328641414642
+        },
+        {
+          "hero_id": 577,
+          "hero": "少司缘",
+          "role": "游走",
+          "prob": 0.18414579331874847
+        }
+      ]
+    },
+    {
+      "step": 5,
+      "phase": "pick1",
+      "side": "red",
+      "kind": "pick",
+      "hero_id": 536,
+      "hero": "夏洛特",
+      "rank": 9,
+      "prob": 0.023939941078424454,
+      "top3": [
+        {
+          "hero_id": 194,
+          "hero": "苏烈",
+          "role": "游走",
+          "prob": 0.2507590353488922
+        },
+        {
+          "hero_id": 577,
+          "hero": "少司缘",
+          "role": "游走",
+          "prob": 0.17275333404541016
+        },
+        {
+          "hero_id": 548,
+          "hero": "戈娅",
+          "role": "发育路",
+          "prob": 0.13240252435207367
+        }
+      ]
+    },
+    {
+      "step": 6,
+      "phase": "pick1",
+      "side": "red",
+      "kind": "pick",
+      "hero_id": 177,
+      "hero": "苍",
+      "rank": 5,
+      "prob": 0.05822604522109032,
+      "top3": [
+        {
+          "hero_id": 194,
+          "hero": "苏烈",
+          "role": "游走",
+          "prob": 0.1988358050584793
+        },
+        {
+          "hero_id": 577,
+          "hero": "少司缘",
+          "role": "游走",
+          "prob": 0.1752380132675171
+        },
+        {
+          "hero_id": 548,
+          "hero": "戈娅",
+          "role": "发育路",
+          "prob": 0.1044938787817955
+        }
+      ]
+    },
+    {
+      "step": 7,
+      "phase": "pick1",
+      "side": "blue",
+      "kind": "pick",
+      "hero_id": 548,
+      "hero": "戈娅",
+      "rank": 3,
+      "prob": 0.0768091082572937,
+      "top3": [
+        {
+          "hero_id": 577,
+          "hero": "少司缘",
+          "role": "游走",
+          "prob": 0.19852373003959656
+        },
+        {
+          "hero_id": 171,
+          "hero": "张飞",
+          "role": "游走",
+          "prob": 0.10691353678703308
+        },
+        {
+          "hero_id": 548,
+          "hero": "戈娅",
+          "role": "发育路",
+          "prob": 0.0768091082572937
+        }
+      ]
+    },
+    {
+      "step": 8,
+      "phase": "pick1",
+      "side": "blue",
+      "kind": "pick",
+      "hero_id": 577,
+      "hero": "少司缘",
+      "rank": 1,
+      "prob": 0.2168009877204895,
+      "top3": [
+        {
+          "hero_id": 577,
+          "hero": "少司缘",
+          "role": "游走",
+          "prob": 0.2168009877204895
+        },
+        {
+          "hero_id": 171,
+          "hero": "张飞",
+          "role": "游走",
+          "prob": 0.14599332213401794
+        },
+        {
+          "hero_id": 156,
+          "hero": "张良",
+          "role": "游走",
+          "prob": 0.04909050837159157
+        }
+      ]
+    },
+    {
+      "step": 9,
+      "phase": "pick1",
+      "side": "red",
+      "kind": "pick",
+      "hero_id": 186,
+      "hero": "太乙真人",
+      "rank": 7,
+      "prob": 0.041104450821876526,
+      "top3": [
+        {
+          "hero_id": 312,
+          "hero": "沈梦溪",
+          "role": "中路",
+          "prob": 0.13073234260082245
+        },
+        {
+          "hero_id": 194,
+          "hero": "苏烈",
+          "role": "游走",
+          "prob": 0.12173208594322205
+        },
+        {
+          "hero_id": 171,
+          "hero": "张飞",
+          "role": "游走",
+          "prob": 0.1130332350730896
+        }
+      ]
+    },
+    {
+      "step": 10,
+      "phase": "ban2",
+      "side": "red",
+      "kind": "ban",
+      "hero_id": 180,
+      "hero": "哪吒",
+      "rank": 2,
+      "prob": 0.11220159381628036,
+      "top3": [
+        {
+          "hero_id": 531,
+          "hero": "镜",
+          "role": "打野",
+          "prob": 0.11862552911043167
+        },
+        {
+          "hero_id": 180,
+          "hero": "哪吒",
+          "role": "打野",
+          "prob": 0.11220159381628036
+        },
+        {
+          "hero_id": 193,
+          "hero": "铠",
+          "role": "打野",
+          "prob": 0.07465557008981705
+        }
+      ]
+    },
+    {
+      "step": 11,
+      "phase": "ban2",
+      "side": "blue",
+      "kind": "ban",
+      "hero_id": 581,
+      "hero": "元流之子(坦克)",
+      "rank": 3,
+      "prob": 0.065879225730896,
+      "top3": [
+        {
+          "hero_id": 517,
+          "hero": "大司命",
+          "role": "打野",
+          "prob": 0.32842203974723816
+        },
+        {
+          "hero_id": 312,
+          "hero": "沈梦溪",
+          "role": "中路",
+          "prob": 0.07848281413316727
+        },
+        {
+          "hero_id": 581,
+          "hero": "元流之子(坦克)",
+          "role": "打野",
+          "prob": 0.065879225730896
+        }
+      ]
+    },
+    {
+      "step": 12,
+      "phase": "ban2",
+      "side": "red",
+      "kind": "ban",
+      "hero_id": 531,
+      "hero": "镜",
+      "rank": 4,
+      "prob": 0.07167298346757889,
+      "top3": [
+        {
+          "hero_id": 533,
+          "hero": "阿古朵",
+          "role": "打野",
+          "prob": 0.13099752366542816
+        },
+        {
+          "hero_id": 503,
+          "hero": "狂铁",
+          "role": "对抗路",
+          "prob": 0.0865321159362793
+        },
+        {
+          "hero_id": 126,
+          "hero": "夏侯惇",
+          "role": "打野",
+          "prob": 0.07989136129617691
+        }
+      ]
+    },
+    {
+      "step": 13,
+      "phase": "ban2",
+      "side": "blue",
+      "kind": "ban",
+      "hero_id": 517,
+      "hero": "大司命",
+      "rank": 1,
+      "prob": 0.29828664660453796,
+      "top3": [
+        {
+          "hero_id": 517,
+          "hero": "大司命",
+          "role": "打野",
+          "prob": 0.29828664660453796
+        },
+        {
+          "hero_id": 312,
+          "hero": "沈梦溪",
+          "role": "中路",
+          "prob": 0.10068648308515549
+        },
+        {
+          "hero_id": 157,
+          "hero": "不知火舞",
+          "role": "中路",
+          "prob": 0.05422348156571388
+        }
+      ]
+    },
+    {
+      "step": 14,
+      "phase": "ban2",
+      "side": "red",
+      "kind": "ban",
+      "hero_id": 126,
+      "hero": "夏侯惇",
+      "rank": 3,
+      "prob": 0.09659978002309799,
+      "top3": [
+        {
+          "hero_id": 533,
+          "hero": "阿古朵",
+          "role": "打野",
+          "prob": 0.12528415024280548
+        },
+        {
+          "hero_id": 503,
+          "hero": "狂铁",
+          "role": "对抗路",
+          "prob": 0.10124154388904572
+        },
+        {
+          "hero_id": 126,
+          "hero": "夏侯惇",
+          "role": "打野",
+          "prob": 0.09659978002309799
+        }
+      ]
+    },
+    {
+      "step": 15,
+      "phase": "ban2",
+      "side": "blue",
+      "kind": "ban",
+      "hero_id": 107,
+      "hero": "赵云",
+      "rank": 19,
+      "prob": 0.013376700691878796,
+      "top3": [
+        {
+          "hero_id": 312,
+          "hero": "沈梦溪",
+          "role": "中路",
+          "prob": 0.10794193297624588
+        },
+        {
+          "hero_id": 502,
+          "hero": "裴擒虎",
+          "role": "打野",
+          "prob": 0.10227058827877045
+        },
+        {
+          "hero_id": 130,
+          "hero": "宫本武藏",
+          "role": "打野",
+          "prob": 0.09159012883901596
+        }
+      ]
+    },
+    {
+      "step": 16,
+      "phase": "pick2",
+      "side": "red",
+      "kind": "pick",
+      "hero_id": 523,
+      "hero": "西施",
+      "rank": 18,
+      "prob": 0.011940903961658478,
+      "top3": [
+        {
+          "hero_id": 312,
+          "hero": "沈梦溪",
+          "role": "中路",
+          "prob": 0.1748782843351364
+        },
+        {
+          "hero_id": 502,
+          "hero": "裴擒虎",
+          "role": "打野",
+          "prob": 0.08190391212701797
+        },
+        {
+          "hero_id": 178,
+          "hero": "杨戬",
+          "role": "打野",
+          "prob": 0.07567956298589706
+        }
+      ]
+    },
+    {
+      "step": 17,
+      "phase": "pick2",
+      "side": "blue",
+      "kind": "pick",
+      "hero_id": 138,
+      "hero": "王维",
+      "rank": 99,
+      "prob": 3.0472847356577404e-07,
+      "top3": [
+        {
+          "hero_id": 502,
+          "hero": "裴擒虎",
+          "role": "打野",
+          "prob": 0.09304221719503403
+        },
+        {
+          "hero_id": 533,
+          "hero": "阿古朵",
+          "role": "打野",
+          "prob": 0.08855433017015457
+        },
+        {
+          "hero_id": 178,
+          "hero": "杨戬",
+          "role": "打野",
+          "prob": 0.08420611172914505
+        }
+      ]
+    },
+    {
+      "step": 18,
+      "phase": "pick2",
+      "side": "blue",
+      "kind": "pick",
+      "hero_id": 193,
+      "hero": "铠",
+      "rank": 5,
+      "prob": 0.041726041585206985,
+      "top3": [
+        {
+          "hero_id": 533,
+          "hero": "阿古朵",
+          "role": "打野",
+          "prob": 0.08854101598262787
+        },
+        {
+          "hero_id": 503,
+          "hero": "狂铁",
+          "role": "对抗路",
+          "prob": 0.08515264838933945
+        },
+        {
+          "hero_id": 502,
+          "hero": "裴擒虎",
+          "role": "打野",
+          "prob": 0.05856766179203987
+        }
+      ]
+    },
+    {
+      "step": 19,
+      "phase": "pick2",
+      "side": "red",
+      "kind": "pick",
+      "hero_id": 130,
+      "hero": "宫本武藏",
+      "rank": 5,
+      "prob": 0.07084847241640091,
+      "top3": [
+        {
+          "hero_id": 502,
+          "hero": "裴擒虎",
+          "role": "打野",
+          "prob": 0.1906023472547531
+        },
+        {
+          "hero_id": 178,
+          "hero": "杨戬",
+          "role": "打野",
+          "prob": 0.10901608318090439
+        },
+        {
+          "hero_id": 163,
+          "hero": "橘右京",
+          "role": "打野",
+          "prob": 0.09022417664527893
+        }
+      ]
+    }
+  ]
+}

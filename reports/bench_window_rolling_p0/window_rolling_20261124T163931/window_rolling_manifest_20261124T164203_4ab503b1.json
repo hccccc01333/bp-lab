@@ -1,0 +1,75 @@
+{
+  "protocol": "docs/prereg_window_rolling.md (P0 correction 2026-11-24)",
+  "status": "DIAGNOSTIC_ONLY",
+  "created_at": "2026-11-24T08:40:48.696793+00:00",
+  "p0_fix": "recent_window_prior uses add-one smoothed counts from [as_of-60d, as_of) only; no full-corpus hero rates",
+  "invalidates": "reports/bench_window_rolling/manifest_20261122T064711_f88c7724.json",
+  "contract_status": "dataset_quality=degraded; audit item 1 blocked; see reports/version_integrity/certification_progress_20261121.md",
+  "scope": "A-layer agreement with reconstructed coach actions only; no win-rate claim",
+  "origins": [
+    {
+      "id": "O1",
+      "start": "2026-04-01",
+      "end": "2026-05-01",
+      "as_of": "2026-04-30"
+    },
+    {
+      "id": "O2",
+      "start": "2026-06-01",
+      "end": "2026-07-01",
+      "as_of": "2026-06-30"
+    },
+    {
+      "id": "O3",
+      "start": "2026-08-01",
+      "end": "2026-09-01",
+      "as_of": "2026-08-31"
+    },
+    {
+      "id": "O4",
+      "start": "2026-10-01",
+      "end": "2026-11-01",
+      "as_of": "2026-10-31"
+    }
+  ],
+  "algorithms": [
+    "meta_prior",
+    "meta_prior_lagged_91m",
+    "recent_window_prior"
+  ],
+  "baseline": "meta_prior_lagged_91m",
+  "seeds": [
+    42,
+    43,
+    44,
+    45
+  ],
+  "n_boot": 2000,
+  "sample": 100000,
+  "runs": {
+    "O1": {
+      "start": "2026-04-01",
+      "end": "2026-05-01",
+      "as_of": "2026-04-30",
+      "json": "reports/bench_window_rolling_p0/window_rolling_20261124T163931/O1/bench_20261124T164048_935db9e6.json"
+    },
+    "O2": {
+      "start": "2026-06-01",
+      "end": "2026-07-01",
+      "as_of": "2026-06-30",
+      "json": "reports/bench_window_rolling_p0/window_rolling_20261124T163931/O2/bench_20261124T164103_2528c671.json"
+    },
+    "O3": {
+      "start": "2026-08-01",
+      "end": "2026-09-01",
+      "as_of": "2026-08-31",
+      "json": "reports/bench_window_rolling_p0/window_rolling_20261124T163931/O3/bench_20261124T164121_71790329.json"
+    },
+    "O4": {
+      "start": "2026-10-01",
+      "end": "2026-11-01",
+      "as_of": "2026-10-31",
+      "json": "reports/bench_window_rolling_p0/window_rolling_20261124T163931/O4/bench_20261124T164140_37461ea1.json"
+    }
+  }
+}

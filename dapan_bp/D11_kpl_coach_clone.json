@@ -1,0 +1,20 @@
+{
+  "meta": {
+    "train_games": 887,
+    "test_games": 592,
+    "hero_universe": 115,
+    "split_date": "2026-07-02",
+    "task": "given visible ban/pick prefix, predict coach next pick",
+    "caveat": "KPL list order assumed = BP order; no explicit per-hand order field"
+  },
+  "baseline_popularity": {
+    "top1": 0.0508,
+    "top3": 0.1649,
+    "n_decisions": 5920
+  },
+  "model": {
+    "top1": 0.2019,
+    "top3": 0.3889,
+    "n_decisions": 5920
+  }
+}

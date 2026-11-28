@@ -1,0 +1,11 @@
+{
+  "data_version": "6e10a25bb60848a105ab28d443fb3345be4737f9edd00016f1e7b1f9c98ef9b9",
+  "rows": 183568,
+  "known_heroes": 127,
+  "unknown_heroes": 7,
+  "quarantined_heroes": 0,
+  "total_launch_date_exclusions": 0,
+  "rows_with_unverified_hero": 183568,
+  "quality": "degraded",
+  "note": "only launch-date-derived columns refreshed; revisions/watermarks/actions untouched"
+}

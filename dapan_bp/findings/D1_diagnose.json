@@ -1,0 +1,13 @@
+{
+  "coverage": {
+    "n_unique_picked_heroes": 133,
+    "n_covered_by_dapan_prior": 92,
+    "frac_pick_slots_with_prior": 0.814656334231806,
+    "n_covered_by_kpl_prior": 118
+  },
+  "label_sanity": {
+    "camp1_win_rate": 0.4969676549865229,
+    "target_won_mean": 0.6154364678126053,
+    "consistency_y_vs_account_perspective": 0.9858050056032872
+  }
+}

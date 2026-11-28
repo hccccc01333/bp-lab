@@ -1,0 +1,69 @@
+# Experiment BP-RW-REC-004 — frequency
+
+- **Verdict:** `supports_improvement`
+- **Status:** `ok`
+- **Primary metric:** top3
+- **Baseline:** A01_frequency (source: archived A01 predictions (reports\research_lab_v2\BP-A-REC-001\predictions.parquet))
+- **Paired delta:** 0.15565730565730568 CI [+0.0707, +0.2566], clusters=39
+- **Sign test:** {'positive': 17, 'negative': 3, 'ties': 19, 'p': 0.0025768280029296875, 'alternative': 'two-sided'}
+
+## DATA vs RESULTS separated
+
+- DATA: dataset `bp_dataset_v1`, split `forward_v1`, ruleset `kpl_global_bp`, validity `soft_tier_b`, candidate pool `full_legal_pool`, synthetic=False, cutoff `2026-10-27`.
+- PROTOCOL: origin `FINAL`, seed `42`, seeds_planned `[42]`, max_train_tasks `4000`, blind_test `False`, eval corpus `—`.
+- CORPUS: `data\processed\games.parquet`, games dropped by validity filter: 0, meta rates `lagged`, version audit stale slots 218.
+- CORPUS PROVENANCE: {'train_val': 'D:\\Projects\\KPLBPagentRL\\data\\processed\\games.parquet'}.
+- RESULTS: top3 `0.175`, NLL `9.231093308004883`, coverage `1.0`. Absolute values are only comparable inside this protocol.
+
+## Caveats
+
+- validity='soft_tier_b' requires per-decision adjustments; the rework-aware runner must materialise them from the variant sidecars and pass them to fit
+- meta_rate_mode=lagged: per-decision as-of rates, no full-corpus meta leak
+- audit_leakage deferred: no tasks supplied to preflight
+- meta_rate_mode=lagged: per-decision as-of pick/ban rates replace heroes.parquet full-corpus rates
+- validity=soft_tier_b: stale_game_rate=0.751, n_games_dropped=0
+- [train] 2020100101 g1: incomplete ban list
+- [train] 2020110601 g3: incomplete ban list
+- [train] 20210020104302 g1: incomplete ban list
+- [train] 2021073003 g3: incomplete ban list
+- [train] 2021080703 g1: incomplete ban list
+- [train] 2021081201 g1: incomplete ban list
+- [train] 2021092301 g1: incomplete ban list
+- [train] 2021100101 g2: incomplete ban list
+- [train] 2021102801 g2: incomplete ban list
+- [train] 2021110701 g1: incomplete ban list
+- [train] 2021110702 g1: incomplete ban list
+- [train] 2021112101 g3: incomplete ban list
+- [train] 2022020901 g1: incomplete ban list
+- [train] 2022021202 g2: incomplete ban list
+- [train] 2022022402 g1: incomplete ban list
+- [train] 2022022701 g3: incomplete ban list
+- [train] 2022030302 g1: incomplete ban list
+- [train] 2022041702 g1: incomplete ban list
+- [train] 2023031001 g3: incomplete ban list
+- [train] 2023042101 g1: incomplete ban list
+- [train] 2023050701 g4: incomplete ban list
+- [train] 2023072701 g2: incomplete ban list
+- [train] 2023073001 g2: incomplete ban list
+- [train] 2023101602 g1: incomplete ban list
+- [train] 2024081103 g2: incomplete ban list
+- [train] 2024082201 g3: incomplete ban list
+- [train] 2025040603 g2: incomplete ban list
+- [train] 2025071902 g2: incomplete ban list
+- [train] 2025101201 g4: incomplete ban list
+- [train] 2026042503 g3: incomplete ban list
+- [train] 2026042601 g4: incomplete ban list
+- [train] 2026062701 g4: incomplete ban list
+- [train] 2026071003 g4: incomplete ban list
+- [train] 2026073001 g5: incomplete ban list
+- [train] 2026081401 g5: incomplete ban list
+- [train] blind_game7=True but the offline corpus has no usable 3-3 game-7 records (only 2 game_no=7 rows, none blind); use --synthetic --blind-game7 to exercise the BlindPickState path.
+- [train] sampled 160/178530 decisions with seed=42
+- [val] blind_game7=True but the offline corpus has no usable 3-3 game-7 records (only 2 game_no=7 rows, none blind); use --synthetic --blind-game7 to exercise the BlindPickState path.
+- [val] sampled 160/780 decisions with seed=42
+- [test] blind_game7=True but the offline corpus has no usable 3-3 game-7 records (only 2 game_no=7 rows, none blind); use --synthetic --blind-game7 to exercise the BlindPickState path.
+- [test] sampled 160/3300 decisions with seed=42
+- [train] per-decision adjustments materialised: validity=soft_tier_b: adjustment=sample_weight materialised from base sidecars via stamped battle_id; the rework-aware runner passes it to fit() explicitly ({'n_tasks': 160, 'n_game_groups': 160, 'n_unique_key': 160, 'n_disambiguated_by_hero_overlap': 0, 'adjustment': 'sample_weight', 'family': 'base', 'weight_min': 0.7941176470588236, 'weight_max': 1.0, 'weight_mean': 0.9283088235294119}); the caller must pass these to fit()
+- [val] per-decision adjustments materialised: validity=soft_tier_b: adjustment=sample_weight materialised from base sidecars via stamped battle_id; the rework-aware runner passes it to fit() explicitly ({'n_tasks': 160, 'n_game_groups': 39, 'n_unique_key': 39, 'n_disambiguated_by_hero_overlap': 0, 'adjustment': 'sample_weight', 'family': 'base', 'weight_min': 1.0, 'weight_max': 1.0, 'weight_mean': 1.0}); the caller must pass these to fit()
+- [test] per-decision adjustments materialised: validity=soft_tier_b: adjustment=sample_weight materialised from base sidecars via stamped battle_id; the rework-aware runner passes it to fit() explicitly ({'n_tasks': 160, 'n_game_groups': 98, 'n_unique_key': 98, 'n_disambiguated_by_hero_overlap': 0, 'adjustment': 'sample_weight', 'family': 'base', 'weight_min': 1.0, 'weight_max': 1.0, 'weight_mean': 1.0}); the caller must pass these to fit()
+- validity=soft_tier_b: adjustment=sample_weight materialised from base sidecars via stamped battle_id; the rework-aware runner passes it to fit() explicitly

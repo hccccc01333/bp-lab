@@ -1,0 +1,72 @@
+{
+  "protocol": "docs/prereg_window_rolling.md (P0 correction 2026-11-24)",
+  "status": "SMOKE_PIPELINE_CHECK",
+  "p0_fix": "recent_window_prior uses add-one smoothed counts from [as_of-60d, as_of) only; no full-corpus hero rates",
+  "invalidates": null,
+  "created_at": "2026-11-24T08:57:27.620666+00:00",
+  "contract_status": "dataset_quality=degraded; audit item 1 blocked; see reports/version_integrity/certification_progress_20261121.md",
+  "scope": "A-layer agreement with reconstructed coach actions only; no win-rate claim",
+  "origins": [
+    {
+      "id": "O1",
+      "start": "2026-04-01",
+      "end": "2026-05-01",
+      "as_of": "2026-04-30"
+    },
+    {
+      "id": "O2",
+      "start": "2026-06-01",
+      "end": "2026-07-01",
+      "as_of": "2026-06-30"
+    },
+    {
+      "id": "O3",
+      "start": "2026-08-01",
+      "end": "2026-09-01",
+      "as_of": "2026-08-31"
+    },
+    {
+      "id": "O4",
+      "start": "2026-10-01",
+      "end": "2026-11-01",
+      "as_of": "2026-10-31"
+    }
+  ],
+  "algorithms": [
+    "meta_prior",
+    "meta_prior_lagged_91m",
+    "recent_window_prior"
+  ],
+  "baseline": "meta_prior_lagged_91m",
+  "seeds": [
+    42
+  ],
+  "n_boot": 100,
+  "sample": 100,
+  "runs": {
+    "O1": {
+      "start": "2026-04-01",
+      "end": "2026-05-01",
+      "as_of": "2026-04-30",
+      "json": "reports\\bench_window_rolling_p0_smoke\\O1\\bench_20261124T165727_daa0dedf.json"
+    },
+    "O2": {
+      "start": "2026-06-01",
+      "end": "2026-07-01",
+      "as_of": "2026-06-30",
+      "json": "reports\\bench_window_rolling_p0_smoke\\O2\\bench_20261124T165730_9d3ee813.json"
+    },
+    "O3": {
+      "start": "2026-08-01",
+      "end": "2026-09-01",
+      "as_of": "2026-08-31",
+      "json": "reports\\bench_window_rolling_p0_smoke\\O3\\bench_20261124T165732_a67fbd5d.json"
+    },
+    "O4": {
+      "start": "2026-10-01",
+      "end": "2026-11-01",
+      "as_of": "2026-10-31",
+      "json": "reports\\bench_window_rolling_p0_smoke\\O4\\bench_20261124T165734_d0927772.json"
+    }
+  }
+}

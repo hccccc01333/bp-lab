@@ -1,0 +1,46 @@
+﻿source_id,event,match_date,match,author,source_type,access_status,url,title,notes
+S001,2025挑战者杯（2026跨年决赛）,2026-01-02,WB vs RW侠,Xuannnn0333,community_analysis,text_read,https://bbs.hupu.com/636693154.html,BP马后炮：挑杯决赛复盘,2026-01-03发文；系列赛归属2025，按比赛日期纳入
+S002,2026KPL春季赛,2026-04-11,KSG vs 狼队,牵猫,community_analysis,text_read,https://m.hupu.com/bbs/638451533,春决英雄BP与局内分析,
+S003,2026挑战者杯,2026-05-23,狼队 vs AG,虎扑社区作者,community_analysis,text_read,https://voice.hupu.com/bbs/639596793,26年挑杯决赛MVP表现及分析,保留战术论点，不采集人身攻击及主观评分
+S004,2026KPL夏季赛,2026-09-12,TTG vs 狼队,越二越个性,community_analysis,text_read,https://bbs.hupu.com/642391971.html,体系被拆解：夏决复盘与年总前景,训练量、指挥权及队内情报均是作者推测，不能作已证实事实
+S005,2026KPL年度总决赛,2026-11-14,WB vs JDG,小俞一辈子比不过一诺,community_analysis,text_read,https://m.hupu.com/bbs/644008003.html,年总决赛阵容与FMVP分析,排除评分、动机猜测和人身评价
+S006,2026KPL年度总决赛,,年总淘汰赛,拂歌尘散,community_analysis,text_read,https://bbs.hupu.com/643829504.html,年总淘汰赛黑榜,2026-11-10发文；以战术执行诊断为主
+S007,2026KPL春季赛,2026-04-11,KSG vs 狼队,虎扑电竞,match_fact,metadata_read,https://bbs.hupu.com/638395253.html,KSG春季赛夺冠,
+S008,2026挑战者杯,2026-05-23,狼队 vs AG,央视网,match_fact,text_read,https://sports.cctv.cn/2026/05/24/ARTIkJcnbgr2uxkwnzh54Ar2260524.shtml,狼队逆转获挑战者杯冠军,
+S009,2026挑战者杯,2026-05-23,狼队 vs AG,虎扑电竞,match_fact,metadata_read,https://bbs.hupu.com/639494531-1.html,挑战者杯决赛逐局战报,
+S010,2026挑战者杯,,AG vs RW侠,虎扑电竞,match_fact,metadata_read,https://bbs.hupu.com/638815667.html,挑战者杯单败淘汰赛AG对RW逐局战报,
+S011,2026KPL夏季赛,2026-09-12,TTG vs 狼队,虎扑电竞,match_fact,metadata_read,https://bbs.hupu.com/642389806.html,夏决逐局战报,
+S012,2026KPL年度总决赛,2026-11-14,WB vs JDG,直播吧,match_fact,metadata_read,https://m2.zhibo8.com/news/web/game/2026-11-14/match2329642vnative.htm,年总决赛战报,
+S013,2026KPL年度总决赛,2026-11-14,WB vs JDG,体坛周报,match_fact,metadata_read,https://www.ttplus.cn/publish/app/data/2026/11/17/703327/os_news.html,年总决胜局镜像阵容,
+S014,2026EWC王者荣耀,2026-08-08,AG.AL vs KSG,直播吧,match_fact,text_read,https://news.zhibo8.com/game/2026-08-08/6a77508d887b9native.htm,EWC决赛进入巅峰对决前一局BP,
+S015,2026名古屋亚运会王者荣耀,2026-09-28,中国 vs 马来西亚,新华社,match_fact,metadata_read,https://www.xinhuanet.com/20260928/2df9dd7647954a11be938fd39cbc5cf2/c.html,亚运会决赛赛果,
+S016,2026挑战者杯,,,王者荣耀赛事官方,rules,metadata_read,https://www.sina.cn/news/detail/5285414178915690.html,挑战者杯天命英雄规则,规则与KPL联赛分开
+S017,跨赛事,,,KPL官方微博,schedule,text_read,https://www.sina.cn/news/detail/5251087873344425.html,2026赛事规划,
+S018,跨赛事,,,玩加电竞,schedule,text_read,https://m.wanplus.cn/kog/event,2026赛事目录,
+S019,2026KPL春季赛,2026-03-29,狼队 vs KSG,王者荣耀赛事,match_replay,metadata_only,https://www.huya.com/video/play/1102402788.html,春季赛第1局回放,未转录；作者身份按账号展示；比赛具体小局待对齐
+S020,2026挑战者杯,,狼队 vs LGD.NBW,王者荣耀赛事,match_replay,metadata_only,https://www.huya.com/video/play/1109350912.html,挑战者杯第3局回放,未转录；作者身份按账号展示；比赛具体小局待对齐
+S021,2026挑战者杯,,狼队 vs LGD.NBW,王者荣耀赛事,match_replay,metadata_only,https://www.huya.com/video/play/1109343152.html,挑战者杯第1局回放,未转录；作者身份按账号展示；比赛具体小局待对齐
+S022,2026挑战者杯,,狼队 vs Hero,王者荣耀赛事,match_replay,metadata_only,https://www.huya.com/video/play/1107612050.html,挑战者杯第3局回放,未转录；作者身份按账号展示；比赛具体小局待对齐
+S023,2026挑战者杯,2026-05-17,狼队 vs JDG,王者荣耀赛事,match_replay,metadata_only,https://www.huya.com/video/play/1109646956.html,挑战者杯第5局回放,未转录；作者身份按账号展示；比赛具体小局待对齐
+S024,2026挑战者杯,,狼队 vs AG,王者荣耀赛事,match_replay,metadata_only,https://www.huya.com/video/play/1108918288.html,挑战者杯第2局回放,未转录；作者身份按账号展示；比赛具体小局待对齐
+S025,2026KPL夏季赛,2026-07-10,,北笙,commentary,metadata_only,https://www.huya.com/video/play/1117229798.html,夏季赛直播解说,未转录；作者身份按账号展示；比赛具体小局待对齐
+S026,2026KPL夏季赛,2026-09-12,TTG vs 狼队,无畏王者荣耀,player_commentary,metadata_only,https://www.huya.com/video/play/1125811006.html,涵钟馗第一视角复盘,未转录；作者身份按账号展示；比赛具体小局待对齐
+S027,2026KPL年度总决赛,2026-11-14,WB vs JDG,北笙,commentary,metadata_only,https://www.huya.com/video/play/1132909042.html,决赛首局BP战术,未转录；作者身份按账号展示；比赛具体小局待对齐
+S028,2026KPL年度总决赛,2026-11-14,WB vs JDG,北笙,commentary,metadata_only,https://www.huya.com/video/play/1132909038.html,决赛解说合集（含BP分析）,未转录；作者身份按账号展示；比赛具体小局待对齐
+S029,2026KPL年度总决赛,2026-11-01,LGD vs KSG,北笙,commentary,metadata_only,https://www.huya.com/video/play/1131301104.html,LGD对KSG解说合集（含开局BP评价）,未转录；作者身份按账号展示；比赛具体小局待对齐
+S030,2026KPL年度总决赛,2026-11-05,LGD vs EDG.M,北笙,commentary,metadata_only,https://www.huya.com/video/play/1131810236.html,11月5日解说合集（含BP博弈）,未转录；作者身份按账号展示；比赛具体小局待对齐
+S031,2026KPL年度总决赛,2026-11-08,,狼队清清,player_commentary,metadata_only,https://www.huya.com/video/play/1132136920.html,观看BP复盘环节,未转录；作者身份按账号展示；比赛具体小局待对齐
+S032,2026KPL年度总决赛,2026-10-15,,北笙,commentary,metadata_only,https://www.huya.com/video/play/1129239536.html,总决赛BP选角分析,未转录；作者身份按账号展示；比赛具体小局待对齐
+S033,2026KPL年度总决赛,2026-10-15,,北笙,commentary,metadata_only,https://www.huya.com/video/play/1129230940.html,BP阶段选角分析,未转录；作者身份按账号展示；比赛具体小局待对齐
+S034,2026KPL年度总决赛,2026-11-14,WB vs JDG,,match_replay,prior_seed_not_reverified,https://www.bilibili.com/video/BV1Kzs36kErx/,完整比赛录像,上版链接；本轮未重新核验正文，不计已核验素材
+S035,2026KPL年度总决赛,2026-11-06,JDG vs WB,北笙,commentary,prior_seed_not_reverified,https://www.huya.com/video/play/1131903948.html,WB落败阵容问题,上版链接；本轮未重新核验正文，不计已核验素材
+S036,2026KPL年度总决赛,2026-11-06,JDG vs WB,北笙,commentary,prior_seed_not_reverified,https://www.huya.com/video/play/1131903968.html,阵容容错率,上版链接；本轮未重新核验正文，不计已核验素材
+S037,2026KPL年度总决赛,2026-11-06,JDG vs WB,北笙,commentary,prior_seed_not_reverified,https://www.huya.com/video/play/1131904018.html,五楼英雄选择,上版链接；本轮未重新核验正文，不计已核验素材
+S038,2026KPL年度总决赛,2026-11-08,TTG vs WB,清清,player_commentary,prior_seed_not_reverified,https://www.huya.com/video/play/1132175636.html,辅助禁用思路,上版链接；本轮未重新核验正文，不计已核验素材
+S039,2026KPL年度总决赛,2026-11-08,TTG vs WB,清清,player_commentary,prior_seed_not_reverified,https://www.huya.com/video/play/1132175734.html,BP复盘,上版链接；本轮未重新核验正文，不计已核验素材
+S040,2026KPL年度总决赛,2026-10-21,AG vs TES.A,,secondary_analysis,prior_seed_not_reverified,https://post.smzdm.com/p/a82p20x6/,突围赛战术复盘,上版链接；本轮未重新核验正文，不计已核验素材
+S041,2026KPL年度总决赛,2026-11-06,JDG vs WB,,match_report,prior_seed_not_reverified,https://m.zhibo8.cc/news/web/other/2026-11-06/match2329641vnative.htm,战报及BP,上版链接；本轮未重新核验正文，不计已核验素材
+S042,2026KPL年度总决赛,2026-11-08,TTG vs WB,,secondary_analysis,prior_seed_not_reverified,https://post.smzdm.com/p/a5rpk8v3/,败者组决赛复盘,上版链接；本轮未重新核验正文，不计已核验素材
+S043,2026KPL年度总决赛,2026-11-04,狼队 vs TTG,,secondary_analysis,prior_seed_not_reverified,https://post.smzdm.com/p/a264ervd/,淘汰赛复盘,上版链接；本轮未重新核验正文，不计已核验素材
+S044,2026KPL年度总决赛,2026-11-06,JDG vs WB,,match_replay,prior_seed_not_reverified,https://www.huya.com/video/play/1131891254.html,第5局比赛及分局合集,上版链接；本轮未重新核验正文，不计已核验素材
+S045,2026KPL年度总决赛,2026-11-14,WB vs JDG,狂魔哥解说,commentary,prior_seed_not_reverified,https://www.huya.com/video/play/1132853138.html,BP环节,上版链接；本轮未重新核验正文，不计已核验素材

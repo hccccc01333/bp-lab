@@ -1,0 +1,25 @@
+experiment_id: BP-A-REC-002
+task: coach_prediction
+algorithm: lightgbm
+dataset_version: bp_dataset_v1
+split_version: forward_v1
+ruleset: kpl_global_bp
+validity: rework_tier_b
+candidate_policy: full_legal_pool
+seed: 43
+primary_metric: top3
+baseline: A01_frequency
+max_train_tasks: 50000
+hyperparams:
+  n_estimators: 60
+  num_leaves: 15
+  learning_rate: 0.08
+experiment_key: A02
+config_source: research\experiments\configs\A02_lightgbm.yaml
+meta_rate_mode: lagged
+rolling_origin: FINAL
+seeds_planned:
+- 42
+- 43
+- 44
+a01_predictions_path: reports\research_lab_v3_final\BP-A-REC-001\seed_43\predictions.parquet

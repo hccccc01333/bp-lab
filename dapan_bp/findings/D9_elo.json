@@ -1,0 +1,511 @@
+{
+  "meta": {
+    "task": "D9 Audit4 Elo confound",
+    "fit": {
+      "intercept": -0.0027401718490988347,
+      "coef": 0.002848702345639587,
+      "auc_games": 0.6167,
+      "auc_team": 0.6167,
+      "mean_p": 0.4993,
+      "elo_diff_recent_mean": 0.0,
+      "n_games": 9857
+    },
+    "note": "KPL combos n>=30 (2025-26); dapan n>=40, true labels; Elo residual = wr - (Pwin_elo - base); adj_lift = raw_lift - (combo Elo adv - member Elo adv)"
+  },
+  "summary": {
+    "fit": {
+      "intercept": -0.0027401718490988347,
+      "coef": 0.002848702345639587,
+      "auc_games": 0.6167,
+      "auc_team": 0.6167,
+      "mean_p": 0.4993,
+      "elo_diff_recent_mean": 0.0,
+      "n_games": 9857
+    },
+    "kpl_n_pairs": 643,
+    "dapan_n_pairs": 235,
+    "top25_by_shrunk": {
+      "kpl_raw_wr": 0.6695,
+      "kpl_adj_wr": 0.6605,
+      "kpl_raw_shrunk": 0.6043,
+      "kpl_adj_shrunk": 0.5953,
+      "dapan_wr": 0.6403,
+      "dapan_shrunk": 0.589,
+      "kpl_mean_elo_adv": 0.009
+    },
+    "top25_by_lift": {
+      "kpl_raw_lift": 0.1533,
+      "kpl_adj_lift": 0.1447,
+      "dapan_lift": 0.1297,
+      "dapan_lift_d3_selection": 0.1239,
+      "dapan_lift_d3_selection_p_raw": 0.0026339402637407974,
+      "dapan_lift_d3_selection_p_adj": 0.02565942679162289,
+      "kpl_mean_elo_adv": 0.0109,
+      "dapan_lift_compare_p_raw": 0.0026339402637407974,
+      "dapan_lift_compare_p_adj": 0.0436020520360401
+    },
+    "elo_adv_all_pairs_mean": -0.0005,
+    "elo_adv_top_lift_mean": 0.0109,
+    "top_lift_adj_shrink_vs_raw_pp": -0.0086,
+    "gap_raw_ci": [
+      0.0077,
+      0.0386
+    ],
+    "gap_adj_ci": [
+      -0.0025,
+      0.0308
+    ]
+  },
+  "top_lift_rows": [
+    {
+      "ids": [
+        126,
+        157
+      ],
+      "label": "夏侯惇+不知火舞",
+      "n": 35,
+      "wins": 25,
+      "wr": 0.7143,
+      "shrunk": 0.6154,
+      "exp_wr": 0.5094,
+      "elo_adv": 0.0094,
+      "raw_lift": 0.2115,
+      "adj_wr": 0.7049,
+      "adj_shrunk": 0.606,
+      "adj_lift": 0.2002,
+      "member_ep": 0.4981
+    },
+    {
+      "ids": [
+        155,
+        163
+      ],
+      "label": "艾琳+橘右京",
+      "n": 30,
+      "wins": 22,
+      "wr": 0.7333,
+      "shrunk": 0.6167,
+      "exp_wr": 0.4878,
+      "elo_adv": -0.0122,
+      "raw_lift": 0.1957,
+      "adj_wr": 0.7456,
+      "adj_shrunk": 0.6289,
+      "adj_lift": 0.2054,
+      "member_ep": 0.4975
+    },
+    {
+      "ids": [
+        107,
+        503
+      ],
+      "label": "赵云+狂铁",
+      "n": 45,
+      "wins": 34,
+      "wr": 0.7556,
+      "shrunk": 0.6533,
+      "exp_wr": 0.5165,
+      "elo_adv": 0.0165,
+      "raw_lift": 0.1951,
+      "adj_wr": 0.7391,
+      "adj_shrunk": 0.6368,
+      "adj_lift": 0.1796,
+      "member_ep": 0.501
+    },
+    {
+      "ids": [
+        531,
+        537
+      ],
+      "label": "镜+司空震",
+      "n": 30,
+      "wins": 21,
+      "wr": 0.7,
+      "shrunk": 0.6,
+      "exp_wr": 0.5174,
+      "elo_adv": 0.0174,
+      "raw_lift": 0.1914,
+      "adj_wr": 0.6826,
+      "adj_shrunk": 0.5826,
+      "adj_lift": 0.1804,
+      "member_ep": 0.5064
+    },
+    {
+      "ids": [
+        531,
+        536
+      ],
+      "label": "镜+夏洛特",
+      "n": 51,
+      "wins": 35,
+      "wr": 0.6863,
+      "shrunk": 0.6173,
+      "exp_wr": 0.5415,
+      "elo_adv": 0.0415,
+      "raw_lift": 0.1769,
+      "adj_wr": 0.6448,
+      "adj_shrunk": 0.5758,
+      "adj_lift": 0.1433,
+      "member_ep": 0.5079
+    },
+    {
+      "ids": [
+        140,
+        171
+      ],
+      "label": "关羽+张飞",
+      "n": 47,
+      "wins": 33,
+      "wr": 0.7021,
+      "shrunk": 0.6234,
+      "exp_wr": 0.5028,
+      "elo_adv": 0.0028,
+      "raw_lift": 0.1725,
+      "adj_wr": 0.6993,
+      "adj_shrunk": 0.6205,
+      "adj_lift": 0.1716,
+      "member_ep": 0.5019
+    },
+    {
+      "ids": [
+        140,
+        179
+      ],
+      "label": "关羽+女娲",
+      "n": 56,
+      "wins": 40,
+      "wr": 0.7143,
+      "shrunk": 0.6395,
+      "exp_wr": 0.5274,
+      "elo_adv": 0.0274,
+      "raw_lift": 0.1703,
+      "adj_wr": 0.6869,
+      "adj_shrunk": 0.6121,
+      "adj_lift": 0.1431,
+      "member_ep": 0.5003
+    },
+    {
+      "ids": [
+        193,
+        521
+      ],
+      "label": "铠+海月",
+      "n": 50,
+      "wins": 34,
+      "wr": 0.68,
+      "shrunk": 0.6125,
+      "exp_wr": 0.4816,
+      "elo_adv": -0.0184,
+      "raw_lift": 0.1647,
+      "adj_wr": 0.6984,
+      "adj_shrunk": 0.6309,
+      "adj_lift": 0.1861,
+      "member_ep": 0.503
+    },
+    {
+      "ids": [
+        106,
+        120
+      ],
+      "label": "小乔+白起",
+      "n": 33,
+      "wins": 22,
+      "wr": 0.6667,
+      "shrunk": 0.5873,
+      "exp_wr": 0.5525,
+      "elo_adv": 0.0525,
+      "raw_lift": 0.1637,
+      "adj_wr": 0.6142,
+      "adj_shrunk": 0.5348,
+      "adj_lift": 0.1254,
+      "member_ep": 0.5141
+    },
+    {
+      "ids": [
+        110,
+        126
+      ],
+      "label": "嬴政+夏侯惇",
+      "n": 37,
+      "wins": 24,
+      "wr": 0.6486,
+      "shrunk": 0.5821,
+      "exp_wr": 0.5125,
+      "elo_adv": 0.0125,
+      "raw_lift": 0.162,
+      "adj_wr": 0.6361,
+      "adj_shrunk": 0.5695,
+      "adj_lift": 0.1566,
+      "member_ep": 0.5072
+    },
+    {
+      "ids": [
+        521,
+        531
+      ],
+      "label": "海月+镜",
+      "n": 36,
+      "wins": 25,
+      "wr": 0.6944,
+      "shrunk": 0.6061,
+      "exp_wr": 0.555,
+      "elo_adv": 0.055,
+      "raw_lift": 0.1573,
+      "adj_wr": 0.6394,
+      "adj_shrunk": 0.551,
+      "adj_lift": 0.1172,
+      "member_ep": 0.5149
+    },
+    {
+      "ids": [
+        517,
+        525
+      ],
+      "label": "大司命+鲁班大师",
+      "n": 32,
+      "wins": 21,
+      "wr": 0.6562,
+      "shrunk": 0.5806,
+      "exp_wr": 0.4763,
+      "elo_adv": -0.0237,
+      "raw_lift": 0.1432,
+      "adj_wr": 0.68,
+      "adj_shrunk": 0.6044,
+      "adj_lift": 0.164,
+      "member_ep": 0.4971
+    },
+    {
+      "ids": [
+        179,
+        517
+      ],
+      "label": "女娲+大司命",
+      "n": 50,
+      "wins": 33,
+      "wr": 0.66,
+      "shrunk": 0.6,
+      "exp_wr": 0.4822,
+      "elo_adv": -0.0178,
+      "raw_lift": 0.1409,
+      "adj_wr": 0.6778,
+      "adj_shrunk": 0.6178,
+      "adj_lift": 0.1597,
+      "member_ep": 0.5009
+    },
+    {
+      "ids": [
+        142,
+        509
+      ],
+      "label": "安琪拉+盾山",
+      "n": 42,
+      "wins": 27,
+      "wr": 0.6429,
+      "shrunk": 0.5833,
+      "exp_wr": 0.4763,
+      "elo_adv": -0.0237,
+      "raw_lift": 0.1409,
+      "adj_wr": 0.6666,
+      "adj_shrunk": 0.607,
+      "adj_lift": 0.157,
+      "member_ep": 0.4925
+    },
+    {
+      "ids": [
+        142,
+        519
+      ],
+      "label": "安琪拉+敖隐",
+      "n": 60,
+      "wins": 37,
+      "wr": 0.6167,
+      "shrunk": 0.5778,
+      "exp_wr": 0.4781,
+      "elo_adv": -0.0219,
+      "raw_lift": 0.1373,
+      "adj_wr": 0.6386,
+      "adj_shrunk": 0.5997,
+      "adj_lift": 0.1547,
+      "member_ep": 0.4955
+    },
+    {
+      "ids": [
+        174,
+        525
+      ],
+      "label": "虞姬+鲁班大师",
+      "n": 38,
+      "wins": 24,
+      "wr": 0.6316,
+      "shrunk": 0.5735,
+      "exp_wr": 0.5067,
+      "elo_adv": 0.0067,
+      "raw_lift": 0.1372,
+      "adj_wr": 0.6249,
+      "adj_shrunk": 0.5668,
+      "adj_lift": 0.1255,
+      "member_ep": 0.495
+    },
+    {
+      "ids": [
+        140,
+        509
+      ],
+      "label": "关羽+盾山",
+      "n": 50,
+      "wins": 34,
+      "wr": 0.68,
+      "shrunk": 0.6125,
+      "exp_wr": 0.5057,
+      "elo_adv": 0.0057,
+      "raw_lift": 0.1357,
+      "adj_wr": 0.6743,
+      "adj_shrunk": 0.6068,
+      "adj_lift": 0.1314,
+      "member_ep": 0.5014
+    },
+    {
+      "ids": [
+        519,
+        550
+      ],
+      "label": "敖隐+空空儿",
+      "n": 34,
+      "wins": 22,
+      "wr": 0.6471,
+      "shrunk": 0.5781,
+      "exp_wr": 0.5134,
+      "elo_adv": 0.0134,
+      "raw_lift": 0.1319,
+      "adj_wr": 0.6336,
+      "adj_shrunk": 0.5647,
+      "adj_lift": 0.1275,
+      "member_ep": 0.5091
+    },
+    {
+      "ids": [
+        128,
+        521
+      ],
+      "label": "曹操+海月",
+      "n": 77,
+      "wins": 51,
+      "wr": 0.6623,
+      "shrunk": 0.6168,
+      "exp_wr": 0.5254,
+      "elo_adv": 0.0254,
+      "raw_lift": 0.131,
+      "adj_wr": 0.6369,
+      "adj_shrunk": 0.5914,
+      "adj_lift": 0.111,
+      "member_ep": 0.5054
+    },
+    {
+      "ids": [
+        174,
+        312
+      ],
+      "label": "虞姬+沈梦溪",
+      "n": 31,
+      "wins": 19,
+      "wr": 0.6129,
+      "shrunk": 0.5574,
+      "exp_wr": 0.5085,
+      "elo_adv": 0.0085,
+      "raw_lift": 0.1306,
+      "adj_wr": 0.6044,
+      "adj_shrunk": 0.5488,
+      "adj_lift": 0.122,
+      "member_ep": 0.4999
+    },
+    {
+      "ids": [
+        156,
+        177
+      ],
+      "label": "张良+苍",
+      "n": 33,
+      "wins": 21,
+      "wr": 0.6364,
+      "shrunk": 0.5714,
+      "exp_wr": 0.5156,
+      "elo_adv": 0.0156,
+      "raw_lift": 0.1296,
+      "adj_wr": 0.6207,
+      "adj_shrunk": 0.5558,
+      "adj_lift": 0.1219,
+      "member_ep": 0.508
+    },
+    {
+      "ids": [
+        179,
+        550
+      ],
+      "label": "女娲+空空儿",
+      "n": 60,
+      "wins": 40,
+      "wr": 0.6667,
+      "shrunk": 0.6111,
+      "exp_wr": 0.5171,
+      "elo_adv": 0.0171,
+      "raw_lift": 0.1291,
+      "adj_wr": 0.6495,
+      "adj_shrunk": 0.594,
+      "adj_lift": 0.1169,
+      "member_ep": 0.5049
+    },
+    {
+      "ids": [
+        312,
+        502
+      ],
+      "label": "沈梦溪+裴擒虎",
+      "n": 69,
+      "wins": 44,
+      "wr": 0.6377,
+      "shrunk": 0.596,
+      "exp_wr": 0.5199,
+      "elo_adv": 0.0199,
+      "raw_lift": 0.1289,
+      "adj_wr": 0.6178,
+      "adj_shrunk": 0.5761,
+      "adj_lift": 0.1155,
+      "member_ep": 0.5065
+    },
+    {
+      "ids": [
+        163,
+        537
+      ],
+      "label": "橘右京+司空震",
+      "n": 30,
+      "wins": 19,
+      "wr": 0.6333,
+      "shrunk": 0.5667,
+      "exp_wr": 0.5362,
+      "elo_adv": 0.0362,
+      "raw_lift": 0.1281,
+      "adj_wr": 0.5971,
+      "adj_shrunk": 0.5304,
+      "adj_lift": 0.0906,
+      "member_ep": 0.4987
+    },
+    {
+      "ids": [
+        193,
+        558
+      ],
+      "label": "铠+影",
+      "n": 33,
+      "wins": 20,
+      "wr": 0.6061,
+      "shrunk": 0.5556,
+      "exp_wr": 0.5078,
+      "elo_adv": 0.0078,
+      "raw_lift": 0.1267,
+      "adj_wr": 0.5982,
+      "adj_shrunk": 0.5477,
+      "adj_lift": 0.1103,
+      "member_ep": 0.4915
+    }
+  ]
+}

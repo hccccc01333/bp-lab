@@ -1,0 +1,19 @@
+experiment_id: BP-A-REC-004
+task: coach_prediction
+algorithm: two_tower
+dataset_version: bp_dataset_v1
+split_version: forward_v1
+ruleset: kpl_global_bp
+validity: rework_tier_b
+candidate_policy: full_legal_pool
+seed: 42
+primary_metric: top3
+baseline: A01_frequency
+max_train_tasks: 4000
+hyperparams:
+  dim: 32
+  epochs: 12
+  lr: 0.05
+experiment_key: A04
+config_source: research\experiments\configs\A04_two_tower.yaml
+meta_rate_mode: lagged

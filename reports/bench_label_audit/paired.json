@@ -1,0 +1,347 @@
+{
+  "protocol": "prereg_s11_label_audit.md",
+  "algorithms": {
+    "uniform_legal": {
+      "n_decisions": 1760,
+      "mean_real": {
+        "top1": 0.007954545454545454,
+        "top3": 0.060227272727272727,
+        "nll": 4.729396100082363
+      },
+      "mean_recon": {
+        "top1": 0.00909090909090909,
+        "top3": 0.05909090909090909,
+        "nll": 4.727583176541517
+      },
+      "delta_recon_minus_real": {
+        "top1": {
+          "delta": 0.0010416666666666667,
+          "ci": [
+            0.0,
+            0.003125
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 8,
+          "sign": {
+            "positive": 1,
+            "negative": 0,
+            "ties": 7
+          }
+        },
+        "top3": {
+          "delta": -0.0015625,
+          "ci": [
+            -0.004687500000000001,
+            0.0
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 8,
+          "sign": {
+            "positive": 0,
+            "negative": 1,
+            "ties": 7
+          }
+        },
+        "nll": {
+          "delta": -0.0017960639393373955,
+          "ci": [
+            -0.003007137325615827,
+            -0.0006954335590102856
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 8,
+          "sign": {
+            "positive": 1,
+            "negative": 7,
+            "ties": 0
+          }
+        }
+      }
+    },
+    "meta_prior": {
+      "n_decisions": 1760,
+      "mean_real": {
+        "top1": 0.06477272727272727,
+        "top3": 0.14659090909090908,
+        "nll": 4.578544824896799
+      },
+      "mean_recon": {
+        "top1": 0.06477272727272727,
+        "top3": 0.13636363636363635,
+        "nll": 4.582513604286089
+      },
+      "delta_recon_minus_real": {
+        "top1": {
+          "delta": 0.0,
+          "ci": [
+            0.0,
+            0.0
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 8,
+          "sign": {
+            "positive": 0,
+            "negative": 0,
+            "ties": 8
+          }
+        },
+        "top3": {
+          "delta": -0.010937500000000001,
+          "ci": [
+            -0.018229166666666668,
+            -0.003125
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 8,
+          "sign": {
+            "positive": 1,
+            "negative": 6,
+            "ties": 1
+          }
+        },
+        "nll": {
+          "delta": 0.004215926898544444,
+          "ci": [
+            0.0023657943750480166,
+            0.005866995377788286
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 8,
+          "sign": {
+            "positive": 7,
+            "negative": 1,
+            "ties": 0
+          }
+        }
+      }
+    },
+    "recent_window_prior": {
+      "n_decisions": 1760,
+      "mean_real": {
+        "top1": 0.11818181818181818,
+        "top3": 0.2897727272727273,
+        "nll": 3.4935108650359545
+      },
+      "mean_recon": {
+        "top1": 0.11136363636363636,
+        "top3": 0.25113636363636366,
+        "nll": 3.618700525799307
+      },
+      "delta_recon_minus_real": {
+        "top1": {
+          "delta": -0.006770833333333332,
+          "ci": [
+            -0.024999999999999998,
+            0.011979166666666667
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 8,
+          "sign": {
+            "positive": 3,
+            "negative": 5,
+            "ties": 0
+          }
+        },
+        "top3": {
+          "delta": -0.03802083333333334,
+          "ci": [
+            -0.04791666666666666,
+            -0.028645833333333336
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 8,
+          "sign": {
+            "positive": 0,
+            "negative": 8,
+            "ties": 0
+          }
+        },
+        "nll": {
+          "delta": 0.12678628338804843,
+          "ci": [
+            0.11187465925271299,
+            0.14034555029481352
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 8,
+          "sign": {
+            "positive": 8,
+            "negative": 0,
+            "ties": 0
+          }
+        }
+      }
+    },
+    "masked_bc": {
+      "n_decisions": 1760,
+      "mean_real": {
+        "top1": 0.06931818181818182,
+        "top3": 0.11136363636363636,
+        "nll": 4.381986783376002
+      },
+      "mean_recon": {
+        "top1": 0.060227272727272727,
+        "top3": 0.09545454545454546,
+        "nll": 4.539457337509182
+      },
+      "delta_recon_minus_real": {
+        "top1": {
+          "delta": -0.0078125,
+          "ci": [
+            -0.015625,
+            2.168404344971009e-19
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 8,
+          "sign": {
+            "positive": 1,
+            "negative": 5,
+            "ties": 2
+          }
+        },
+        "top3": {
+          "delta": -0.014583333333333334,
+          "ci": [
+            -0.025,
+            -0.004680989583333427
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 8,
+          "sign": {
+            "positive": 1,
+            "negative": 6,
+            "ties": 1
+          }
+        },
+        "nll": {
+          "delta": 0.16144052628034938,
+          "ci": [
+            0.13947807382542365,
+            0.18469161604273032
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 8,
+          "sign": {
+            "positive": 8,
+            "negative": 0,
+            "ties": 0
+          }
+        }
+      }
+    },
+    "dron_opponent_embed": {
+      "n_decisions": 1760,
+      "mean_real": {
+        "top1": 0.08011363636363636,
+        "top3": 0.17329545454545456,
+        "nll": 4.209994789705665
+      },
+      "mean_recon": {
+        "top1": 0.06988636363636364,
+        "top3": 0.15170454545454545,
+        "nll": 4.273184458355867
+      },
+      "delta_recon_minus_real": {
+        "top1": {
+          "delta": -0.010416666666666668,
+          "ci": [
+            -0.019791666666666666,
+            -0.001041666666666667
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 8,
+          "sign": {
+            "positive": 2,
+            "negative": 6,
+            "ties": 0
+          }
+        },
+        "top3": {
+          "delta": -0.0203125,
+          "ci": [
+            -0.028645833333333332,
+            -0.012499999999999999
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 8,
+          "sign": {
+            "positive": 0,
+            "negative": 7,
+            "ties": 1
+          }
+        },
+        "nll": {
+          "delta": 0.06498108817960643,
+          "ci": [
+            0.056506208672611156,
+            0.07466125490988171
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 8,
+          "sign": {
+            "positive": 8,
+            "negative": 0,
+            "ties": 0
+          }
+        }
+      }
+    },
+    "seq_opponent_gru": {
+      "n_decisions": 1760,
+      "mean_real": {
+        "top1": 0.09318181818181819,
+        "top3": 0.20681818181818182,
+        "nll": 4.266502180155666
+      },
+      "mean_recon": {
+        "top1": 0.05965909090909091,
+        "top3": 0.1375,
+        "nll": 4.9943898134439655
+      },
+      "delta_recon_minus_real": {
+        "top1": {
+          "delta": -0.03515625,
+          "ci": [
+            -0.048697916666666674,
+            -0.021354166666666667
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 8,
+          "sign": {
+            "positive": 0,
+            "negative": 8,
+            "ties": 0
+          }
+        },
+        "top3": {
+          "delta": -0.07057291666666667,
+          "ci": [
+            -0.08359375,
+            -0.057291666666666664
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 8,
+          "sign": {
+            "positive": 0,
+            "negative": 8,
+            "ties": 0
+          }
+        },
+        "nll": {
+          "delta": 0.7325890520885276,
+          "ci": [
+            0.6814402713405606,
+            0.7803934793109196
+          ],
+          "ci_level": 0.95,
+          "n_clusters": 8,
+          "sign": {
+            "positive": 8,
+            "negative": 0,
+            "ties": 0
+          }
+        }
+      }
+    }
+  }
+}

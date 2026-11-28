@@ -1,0 +1,55 @@
+{
+  "sources_total": 45,
+  "sources_current_verified_metadata_or_text": 33,
+  "source_access": {
+    "text_read": 10,
+    "metadata_read": 8,
+    "metadata_only": 15,
+    "prior_seed_not_reverified": 12
+  },
+  "reasoning_source_count": 6,
+  "reasoning_candidates": 41,
+  "by_event": {
+    "2025挑战者杯（2026跨年决赛）": 11,
+    "2026KPL春季赛": 5,
+    "2026挑战者杯": 8,
+    "2026KPL夏季赛": 4,
+    "2026KPL年度总决赛": 13
+  },
+  "by_granularity": {
+    "decision_candidate": 31,
+    "game_analysis": 6,
+    "series_analysis": 4
+  },
+  "by_type": {
+    "anticipatory_counter": 2,
+    "counterfactual_candidate": 10,
+    "resource_tradeoff": 1,
+    "priority_tradeoff": 2,
+    "ban_budget": 1,
+    "combo_denial": 3,
+    "information_hiding": 1,
+    "pick_to_deny": 1,
+    "mechanism_boundary": 1,
+    "early_stability": 1,
+    "lane_stability": 1,
+    "lineup_gap": 2,
+    "mechanism_counter": 5,
+    "system_counter": 1,
+    "lane_priority": 1,
+    "blind_draft_tradeoff": 2,
+    "system_design": 1,
+    "cross_game_resource": 1,
+    "combo_dependency": 1,
+    "side_choice": 1,
+    "system_dependency": 1,
+    "execution_boundary": 1
+  },
+  "distinct_identified_games": 21,
+  "match_anchors": 7,
+  "transcription_queue": 15,
+  "confirmed_coach_intent": 0,
+  "official_step_aligned": 0,
+  "training_eligible": 0,
+  "benchmark_eligible": 0
+}

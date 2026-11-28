@@ -1,0 +1,224 @@
+{
+  "status": "DIAGNOSTIC",
+  "protocol": "docs\\PREREG_WUCE_NIANZONG_20261124.md",
+  "provenance": {
+    "git_commit": "c53f6b0a755848242908bf6dffe40829b664ed49",
+    "generated_at": "2026-11-25T00:34:38+0800",
+    "sha256": {
+      "docs\\PREREG_WUCE_NIANZONG_20261124.md": "3372e1ae1912e74af6830c7b871a3730b9fcf91b55a57b56c8f930217bc7f349",
+      "scripts\\wuce_nianzong_20261124.py": "4235d1f44d0ac6bb9ea8d545ab9227478ac613cae8a2df18608ef1caa06c1795",
+      "reports\\a05_ablation\\models\\full__fixed__fixed_8\\seed_42.pt": "cedfd35dbb7a6266cea3da14cb3a7911876f6dd552eb2c31eeebf848b0925166",
+      "runs\\selector_v29_ens_ban.pt": "e8d0ff24e1fa530a25a53867399c130315dad0bd902b98067fa834efcd1de744",
+      "runs\\selector_v29np_ens_pick.pt": "92893c2a632377a027578b7b9ce3968471c19e2155da09ed3f6015be583c8800",
+      "data\\models\\feature_spec_full.json": "0d0ac24a8939416cb0ddedf2111d77425e502aa177bded04f75440624dc60991",
+      "data\\processed\\games.parquet": "722e8932a735aa073b39a38fcbe680e93974e285697a49d398c74c7f13802ab8"
+    },
+    "python": "3.12.10",
+    "numpy": "2.5.3"
+  },
+  "n_paired": 3182,
+  "n_series": 41,
+  "n_boot": 4000,
+  "summary": {
+    "wuce_all_available": {
+      "subset": "wuce_all",
+      "n": 3182,
+      "wuce": {
+        "top1": 0.1967,
+        "top3": 0.3536
+      },
+      "v29np": {
+        "top1": 0.2593,
+        "top3": 0.478
+      },
+      "a05": {
+        "top1": 0.2329,
+        "top3": 0.4371
+      }
+    },
+    "ours_all": {
+      "subset": "all_states",
+      "n": 3300,
+      "wuce": {
+        "top1": 0.1897,
+        "top3": 0.3409
+      },
+      "v29np": {
+        "top1": 0.2582,
+        "top3": 0.4788
+      },
+      "a05": {
+        "top1": 0.2309,
+        "top3": 0.4361
+      }
+    },
+    "paired": {
+      "subset": "three_way_paired",
+      "n": 3182,
+      "wuce": {
+        "top1": 0.1967,
+        "top3": 0.3536
+      },
+      "v29np": {
+        "top1": 0.2593,
+        "top3": 0.478
+      },
+      "a05": {
+        "top1": 0.2329,
+        "top3": 0.4371
+      }
+    },
+    "wuce_empty": 118,
+    "by_phase": {
+      "ban": {
+        "subset": "ban",
+        "n": 1590,
+        "wuce": {
+          "top1": 0.2472,
+          "top3": 0.4245
+        },
+        "v29np": {
+          "top1": 0.2799,
+          "top3": 0.4855
+        },
+        "a05": {
+          "top1": 0.2314,
+          "top3": 0.4195
+        }
+      },
+      "pick": {
+        "subset": "pick",
+        "n": 1592,
+        "wuce": {
+          "top1": 0.1464,
+          "top3": 0.2827
+        },
+        "v29np": {
+          "top1": 0.2387,
+          "top3": 0.4705
+        },
+        "a05": {
+          "top1": 0.2343,
+          "top3": 0.4548
+        }
+      }
+    },
+    "by_bo": {
+      "5": {
+        "subset": "5",
+        "n": 2770,
+        "wuce": {
+          "top1": 0.1964,
+          "top3": 0.3527
+        },
+        "v29np": {
+          "top1": 0.2545,
+          "top3": 0.478
+        },
+        "a05": {
+          "top1": 0.2321,
+          "top3": 0.4318
+        }
+      },
+      "7": {
+        "subset": "7",
+        "n": 412,
+        "wuce": {
+          "top1": 0.199,
+          "top3": 0.3592
+        },
+        "v29np": {
+          "top1": 0.2913,
+          "top3": 0.4782
+        },
+        "a05": {
+          "top1": 0.2379,
+          "top3": 0.4733
+        }
+      }
+    },
+    "by_game": {
+      "g1": {
+        "subset": "g1",
+        "n": 798,
+        "wuce": {
+          "top1": 0.1779,
+          "top3": 0.3258
+        },
+        "v29np": {
+          "top1": 0.2444,
+          "top3": 0.4586
+        },
+        "a05": {
+          "top1": 0.2469,
+          "top3": 0.4511
+        }
+      },
+      "g2+": {
+        "subset": "g2+",
+        "n": 2384,
+        "wuce": {
+          "top1": 0.203,
+          "top3": 0.3628
+        },
+        "v29np": {
+          "top1": 0.2643,
+          "top3": 0.4845
+        },
+        "a05": {
+          "top1": 0.2282,
+          "top3": 0.4325
+        }
+      }
+    }
+  },
+  "contrasts_top3": [
+    {
+      "contrast": "v29np - wuce",
+      "delta": 0.1245,
+      "ci95": [
+        0.1037,
+        0.1463
+      ],
+      "p_boot": 0.0005,
+      "p_holm": 0.0015,
+      "significant": true,
+      "direction": "前者更优"
+    },
+    {
+      "contrast": "a05 - wuce",
+      "delta": 0.0836,
+      "ci95": [
+        0.0633,
+        0.1041
+      ],
+      "p_boot": 0.0005,
+      "p_holm": 0.0015,
+      "significant": true,
+      "direction": "前者更优"
+    },
+    {
+      "contrast": "a05 - v29np",
+      "delta": -0.0409,
+      "ci95": [
+        -0.0641,
+        -0.0178
+      ],
+      "p_boot": 0.001,
+      "p_holm": 0.0015,
+      "significant": true,
+      "direction": "后者更优"
+    }
+  ],
+  "caveats": [
+    "与教练动作一致率，不是胜率，也不是'AI 打败教练'",
+    "历史集合按 build_sequence 模板重建，块内顺序不可辨；三方同状态公平，但非真实时序回放",
+    "v29np 为 Top-15 union 受限池，A05 为全合法池∩124，无策为黑盒；三者数字仅分别与无策配对，不做池间能力横比",
+    "v29np 使用 unknown-player embedding；A05 单 seed；v29np checkpoint 训练语料 validity=unknown",
+    "dataset_quality=degraded（rolling_build_report.md），结果不得进入 ACTIVE 主结论或改部署",
+    "无策空候选/异常只进入各自可用全量，不进入配对集",
+    "【事后补充，非预注册】v9/v12 base 训练至 2026-10-27，覆盖本次 10-02～10-27 全部赛事；v29np 在本集上的成绩含 in-sample 成分，A05 训练截止 2026-09-01 为严格 OOS，无策训练口径未知——因此 A05−v29np 不能解读为公平的模型能力横比",
+    "A05 在 3,300 手上的 Top-3=0.4361 与 V4 文档记录的 FINAL Top-3 完全一致（两者是同一 2026-10 赛事），这是打分管线的交叉校验，不是独立新证据",
+    "报告阶段脚本在结果落盘后做过一次事后修订：仅修正对比判定措辞（负向显著不再误标为不显著）并补充上述 caveat；打分/联网阶段代码未改，故 dryrun/states/ours 中记录的脚本 SHA 与本报告不同"
+  ]
+}
