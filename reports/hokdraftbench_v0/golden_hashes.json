@@ -1,0 +1,36 @@
+{
+  "protocol_version": "kplbp-bench/0.1.0",
+  "status": "internal golden snapshot; data release TBD / 需确认",
+  "inputs": {
+    "games": {
+      "path": "data/processed/games.parquet",
+      "exists": true,
+      "sha256": "722e8932a735aa073b39a38fcbe680e93974e285697a49d398c74c7f13802ab8",
+      "bytes": 941305
+    },
+    "heroes": {
+      "path": "data/processed/heroes.parquet",
+      "exists": true,
+      "sha256": "ed6d367484bc0ad1eb49727995a45de0497565ec0fbbb012e9435c2aad07f403",
+      "bytes": 14030
+    },
+    "meta_prior_91m": {
+      "path": "data/processed/91m/meta_prior.npz",
+      "exists": true,
+      "sha256": "993960256e4ca156607711772255d34a59bba3cb19eaacf0a0789baf69578beb",
+      "bytes": 264739
+    },
+    "peak_bp": {
+      "path": "dapan_bp/data/processed/player_bp_peak.parquet",
+      "exists": true,
+      "sha256": "639d457a87f99dcc9d83c879bc99d5da3be24ed1e654ae6a06fd81297326f25e",
+      "bytes": 502190
+    },
+    "peak_bp_fresh": {
+      "path": "dapan_bp/data/processed/peak_bp_fresh.parquet",
+      "exists": true,
+      "sha256": "f18d05d6aa4602d3ba0674fe11e194cb3f0517c165ae2724e66ce459e2feb600",
+      "bytes": 233547
+    }
+  }
+}

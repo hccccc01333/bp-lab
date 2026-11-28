@@ -264,18 +264,41 @@ Missing fields yield `pending_reproduction`, not a score.
 
 ### 9.1 P1 内部基线进度 / P1 internal baseline status
 
-**T01 / T02 的内部基线已跑通**:`scripts/run_hokdraftbench_v0.py` 在现有 CPU harness
-(`src/kplbp/bench`) 上对齐本协议的时间留出、as-of lag ≥ 2 天与聚类 bootstrap 口径,
-产出逐次 JSON manifest、per-decision CSV 与汇总报告:
-[T01/T02 基线报告](HoKDraftBench_v0_baselines.md)。
+**T01 / T02 / T03 的内部基线均已跑通**:`scripts/run_hokdraftbench_deep.py` 在现有 CPU harness
+(`src/kplbp/bench`) 上对齐本协议的时间留出、as-of lag ≥ 2 天、4 seed、按 series 聚类
+bootstrap 与多重比较校正口径,产出逐次 JSON manifest、per-decision CSV、per-game CSV 与汇总报告:
+[T01/T02 基线报告](HoKDraftBench_v0_baselines.md);
+[T01–T03 + P2 深度报告](HoKDraftBench_v0_deep.md)。
 
 - 四个基线:`uniform_legal`、`meta_prior`、`recent_window_prior`、
   `coach_imitation_surrogate`(**非部署 selector**)。
+- **T03 为真正的自回归整局 rollout**(`--horizon full_series`,free-running,
+  每手用模型自己产生的局面)而非 teacher-forcing;序列级诊断包含完全匹配率、前缀长度、
+  非法动作数(必须为 0)、非法概率质量、候选覆盖率与 off-policy 比例。
+- T01/T02/T03 全部为 **4 seed (42/43/44/45)**、`--sample 0` 全手数、5000 次聚类 bootstrap;
+  配对差同时报告 Holm 多重比较判定。
+- P2 的 T04 跨版本、T05 跨联赛 LOTO、T10 职业→大盘迁移亦在同一 harness 下产出
+  (见深度报告),但数据授权状态仍为 `TBD / 需确认`。
+- 深度扩展:37 算法全谱系对照、泄漏/as-of 消融、T03 复利误差分解、学习类 surrogate rollout
+  分别见 [算法谱系](HoKDraftBench_v0_spectrum.md)、[消融](HoKDraftBench_v0_ablation.md)、
+  [复利误差](HoKDraftBench_v0_compounding.md)、[学习替身](HoKDraftBench_v0_learned_rollout.md);
+  golden hash 快照与提交 manifest 校验器已落地(`reports/hokdraftbench_v0/golden_hashes.json`、
+  `scripts/validate_hokdraftbench_submission.py`),缺字段 → `pending_reproduction`。
+- 进一步仪器自检:真顺序 2026-11 forward 语料上的 T03([forward](HoKDraftBench_v0_forward.md),
+  `order_source=true_bp_list_forward`,无重建伪影)、全 37 算法未来数据不变性审计
+  ([审计](HoKDraftBench_v0_future_invariance.md),0/37 标记)、聚类配对检验功效/MDE
+  ([功效](HoKDraftBench_v0_power.md))、T06 受限层服务器模拟与 T07/T08/T09 非计分闸门
+  ([受限/开放](HoKDraftBench_v0_restricted_open.md));
+  T03 序列指标聚类 CI 与 bootstrap 方法学对照([CI](HoKDraftBench_v0_sequence_ci.md))、
+  T10 peak 异常审计([异常](HoKDraftBench_v0_peak_anomalies.md))、
+  窗口稳健性([窗口](HoKDraftBench_v0_window_robust.md))与 lag 连续谱([lag](HoKDraftBench_v0_lag_spectrum.md))。
 - 结果仅为**内部行为保真度基线**;不代表公开数据集已发布、排行榜已上线或许可已确认。
-- T03 与 T04/T05/T10 的基线仍待数据授权与 split/golden hash 冻结后补齐。
+  序列完全匹配率对全部基线为 0 是**负结果**,不得包装为正向发现。
 
-Internal T01/T02 baselines are available via the linked report. They are behavioural-fidelity
-numbers only; no dataset release, leaderboard or licence has been granted.
+Internal T01/T02/T03 baselines are available via the linked reports. T03 is a true
+free-running autoregressive rollout with protocol §4.3 sequence diagnostics; all
+P1 tasks use 4 seeds and clustered bootstrap. Numbers are behavioural-fidelity only;
+no dataset release, leaderboard or licence has been granted.
 
 ---
 

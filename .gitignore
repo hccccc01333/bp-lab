@@ -81,6 +81,20 @@ reports/research_lab_v4_*/**/model_metadata.json
 reports/research_lab_v3_*/**/predictions.parquet
 reports/research_lab_v4_*/**/predictions.parquet
 reports/bench_window_rolling*/**/*per_decision.csv
+# deep benchmark raw runs (~320 MB); Markdown summaries and golden_hashes.json are kept
+reports/hokdraftbench_deep/
+reports/hokdraftbench_spectrum/
+reports/hokdraftbench_learned_rollout/
+reports/hokdraftbench_ablation/
+reports/hokdraftbench_compounding/
+reports/hokdraftbench_forward/
+reports/hokdraftbench_restricted_open/
+reports/future_invariance_audit/
+reports/hokdraftbench_peak_verify/
+reports/hokdraftbench_window_robust/
+reports/hokdraftbench_lag_spectrum/
+reports/hokdraftbench_sequence_ci/
+reports/hokdraftbench_peak_anomalies/
 
 # data-version sidecar metadata (local bookkeeping, not project files)
 *.data_version.json

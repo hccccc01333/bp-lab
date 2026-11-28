@@ -4,6 +4,7 @@
 > 状态 / Status: 内部基线运行,**不是公开排行榜,不代表数据集已发布**。
 > Internal baseline run; **not a public leaderboard, no dataset release claimed**.
 > 生成时间 / Generated: 2026-11-28T09:48:01.338310+00:00; harness protocol `kplbp-bench/0.1.0`; 本报告由 `scripts/run_hokdraftbench_v0.py` 生成。
+> 扩展运行 / Extended run: 本报告为早期 2-seed / 受限候选池快照;4-seed 全手数 T01/T02/T03 与 P2 稳健性结果见 [深度报告](HoKDraftBench_v0_deep.md)。
 
 ## 口径 / Scope
 

@@ -22,7 +22,7 @@
 
 **中文版 / Chinese**
 
-[中文版](#toc-4) · [0.0 最新扩展](#toc-5) · [0. 当前状态](#toc-6) · [1. 研究范式](#toc-7) · [2. 证据账本](#toc-8)
+[中文版](#toc-4) · [0.0 最新进展](#toc-5) · [0. 当前状态](#toc-6) · [1. 研究范式](#toc-7) · [2. 证据账本](#toc-8)
 [3. 价值闸门](#toc-9) · [4. 系统架构](#toc-10) · [5. 数据](#toc-11) · [6. 环境与模型](#toc-12) · [7. 实验复现](#toc-13)
 [8. 仓库结构](#toc-14) · [9. 研究边界](#toc-15)
 
@@ -256,7 +256,22 @@ v29np 36.9% vs 无策 22.2%（+14.7pp, CI [+11.5,+17.8]）——与 OOS 的 +12.
 
 <a id="toc-5"></a>
 
-## 0.0 最新扩展（2026-11-20，均无部署变更）
+## 0.0 最新进展（2026-11-28）
+
+- **研究成果**:[总览技术报告大纲 + 33 条证据映射](docs/papers/beyond_imitation_outline.md)
+  与 [HoKDraftBench v0 评测协议](docs/benchmark/HoKDraftBench_v0_protocol.md)。均为草案/内部结果,
+  **不代表数据集已发布或排行榜已上线**。
+- **Benchmark 闭环**:P1 = T01/T02/T03 四 seed 内部基线(T03 为真自回归整局 rollout,
+  序列完全匹配率 0 为诚实负结果);P2 = T04 跨版本 / T05 跨联赛 LOTO / T10 职业→大盘迁移。
+  含 37 算法全谱系、泄漏与 lag 消融、复利误差、未来数据不变性、功效/MDE、窗口稳健性与
+  T10 peak 异常审计(发现并修复 1520 行多玩家视角重复上报)。入口:
+  [深度评测报告](docs/benchmark/HoKDraftBench_v0_deep.md) 与 `scripts/run_hokdraftbench_deep.py`。
+  golden hash 快照 `reports/hokdraftbench_v0/golden_hashes.json`,提交校验器
+  `scripts/validate_hokdraftbench_submission.py`(缺字段 → `pending_reproduction`)。
+  全部数字为行为保真度,不是胜率;数据授权状态 `TBD / 需确认`,**不开放提交、无排行榜**。
+- **协作约定**:[AGENTS.md](AGENTS.md)——研究形成闭环后再推送,推送前确认,不再 force push。
+
+### 0.0a 上一批扩展（2026-11-20，均无部署变更）
 
 详见 [FINAL_WRAPUP.md](docs/FINAL_WRAPUP.md)：
 
@@ -802,6 +817,11 @@ KPLBPagentRL/
 <a id="toc-17"></a>
 
 ## 0. Current Status (Read This First)
+
+> **Latest research outputs (2026-11-28):** [overview outline + evidence map](docs/papers/beyond_imitation_outline.md),
+> [HoKDraftBench v0 protocol](docs/benchmark/HoKDraftBench_v0_protocol.md), and
+> [internal T01/T02 baselines](docs/benchmark/HoKDraftBench_v0_baselines.md).
+> These are drafts / internal results; no public dataset or leaderboard is claimed.
 
 ### 0.1 Deployed weights (the only valid setup after the 2026-11-18 rollback)
 
@@ -1394,9 +1414,32 @@ pick 阶段相同（1-2-2-1 / 1-2-1，红 5 康特位），区别只在 ban：
   十任务分层(公开行为保真度 / 受限评估 / 非计分开放问题)、统一切分与防泄漏规则、提交 schema 与路线图。
 - [T01/T02 内部基线结果](docs/benchmark/HoKDraftBench_v0_baselines.md) —
   按 v0 口径跑出的下一手 Ban/Pick 基线(四个 scorer、双 seed、聚类 bootstrap),**内部结果,非公开榜单**。
+- [深度评测报告](docs/benchmark/HoKDraftBench_v0_deep.md) —
+  T01/T02/T03(真自回归 rollout)4 seed 基线 + P2 T04/T05/T10 稳健性,含 Holm 校正与 worst-group 护栏。
+- [算法全谱系](docs/benchmark/HoKDraftBench_v0_spectrum.md) — 37 个已注册算法在同一决策集下的对照。
+- [T03 学习类替身](docs/benchmark/HoKDraftBench_v0_learned_rollout.md) —
+  `masked_bc` / `listnet_hero_id` / `behavior_transformer` 在 free-running rollout 下的对照。
+- [真顺序 forward T03](docs/benchmark/HoKDraftBench_v0_forward.md) —
+  2026-11 官方 `bp_list` 保序语料,无重建伪影。
+- [泄漏与 as-of 消融](docs/benchmark/HoKDraftBench_v0_ablation.md) /
+  [lag 连续谱](docs/benchmark/HoKDraftBench_v0_lag_spectrum.md) — 同期快照回写与 lag 谱的自检。
+- [T03 复利误差](docs/benchmark/HoKDraftBench_v0_compounding.md) /
+  [序列指标 CI](docs/benchmark/HoKDraftBench_v0_sequence_ci.md) — teacher vs free 分解与聚类 bootstrap CI。
+- [未来数据不变性审计](docs/benchmark/HoKDraftBench_v0_future_invariance.md) — 全 37 算法逐算法复核 as_of 纪律。
+- [功效与 MDE](docs/benchmark/HoKDraftBench_v0_power.md) — 聚类配对检验能分辨的最小效应。
+- [窗口稳健性](docs/benchmark/HoKDraftBench_v0_window_robust.md) — 6 个月窗口的结论泛化。
+- [T10 peak 异常审计](docs/benchmark/HoKDraftBench_v0_peak_anomalies.md) — 多玩家视角重复上报的发现与修复。
+- [受限层与开放问题仪器自检](docs/benchmark/HoKDraftBench_v0_restricted_open.md) —
+  T06 服务器模拟 + T07/T08/T09 非计分闸门。
 
-> 两者均为**草案**:大纲不是论文成稿,协议**不表示数据集已发布或排行榜已上线**;
-> 数据授权状态一律记为 `TBD / 需确认`。Both are drafts; no dataset or leaderboard is live.
+复现入口:`scripts/run_hokdraftbench_deep.py`(P1+P2 主运行)、
+`scripts/run_hokdraftbench_spectrum.py`(全谱系)、
+`scripts/validate_hokdraftbench_submission.py --freeze`(golden hash 快照,
+见 `reports/hokdraftbench_v0/golden_hashes.json`)。
+
+> 以上均为**草案与内部产物**:大纲不是论文成稿,协议**不表示数据集已发布或排行榜已上线**;
+> 数字仅为行为保真度,不是胜率或决策质量。数据授权状态一律记为 `TBD / 需确认`。
+> All are drafts / internal only; no dataset or leaderboard is live; all numbers are behavioural fidelity.
 
 - [目录规范](PROJECT_STRUCTURE.md) — 顶层目录职责与归档约定
 - [版本记录](CHANGELOG.md) — 研究里程碑摘要

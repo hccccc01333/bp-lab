@@ -13,6 +13,7 @@ from __future__ import annotations
 
 import argparse
 import copy
+import hashlib
 import json
 import time
 import uuid
@@ -25,7 +26,7 @@ import pandas as pd
 
 from kplbp.bench import PROTOCOL_VERSION
 from kplbp.bench import algorithms as algos
-from kplbp.bench import metrics, stats
+from kplbp.bench import metrics, rollout, stats
 
 # P1 algorithm modules register their scorers via @register on import.
 # Keep this list explicit so a broken optional module fails loudly rather
@@ -51,6 +52,7 @@ from kplbp.bench.tasks import (
     TaskSpec,
     build_synthetic_tasks,
 )
+from kplbp.bench.peak_tasks import PeakTaskBuilder
 from kplbp.paths import REPORTS_DIR
 
 
@@ -60,6 +62,8 @@ DEFAULT_OUT_DIR = REPORTS_DIR / "bench"
 def _parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     ap = argparse.ArgumentParser(description="Unified KPL Ban/Pick benchmark (CPU only)")
     ap.add_argument("--sample", type=int, default=200, help="maximum decisions per seed")
+    ap.add_argument("--max-games", type=int, default=None,
+                    help="cap games before building tasks (keeps all hands of included games)")
     ap.add_argument("--seeds", type=int, nargs="+", default=[42])
     ap.add_argument("--split", default="test", choices=tuple(DEFAULT_SPLIT_WINDOWS))
     ap.add_argument("--bo", type=int, default=0, help="0=any, or 3/5/7")
@@ -69,14 +73,27 @@ def _parse_args(argv: Sequence[str] | None = None) -> argparse.Namespace:
     ap.add_argument("--info-mode", default="full", choices=("full", "opponent_picks_hidden", "blind"))
     ap.add_argument("--horizon", default="single_hand", choices=("single_hand", "full_series"))
     ap.add_argument("--synthetic", action="store_true", help="use synthetic data for a pipeline check")
+    ap.add_argument("--peak", action="store_true",
+                    help="T10: build tasks from the ordered peak-rank BP parquet")
     ap.add_argument("--games-path", type=Path, default=None,
                     help="alternative games parquet (e.g. forward corpus with 2026-11 chronological BP)")
+    ap.add_argument("--date-from", default=None,
+                    help="explicit inclusive window start (robustness folds); overrides --split window")
+    ap.add_argument("--date-to", default=None,
+                    help="explicit exclusive window end (robustness folds); overrides --split window")
+    ap.add_argument("--order-source", default="reconstructed_from_sets",
+                    choices=("reconstructed_from_sets", "true_bp_list_forward"),
+                    help="provenance of per-hand order; use true_bp_list_forward for 2026-11 archive")
     ap.add_argument("--as-of-date", default=None,
                     help="freeze the prior at this date (forward OOS: 2026-11-01, no future games)")
     ap.add_argument("--train-cutoff", default=None,
                     help="freeze learned models at this date (forward OOS: 2026-09-01)")
     ap.add_argument("--league-id", default=None,
                     help="S8 condition axis: restrict the corpus to one competition id")
+    ap.add_argument("--team-id", default=None,
+                    help="T05 condition axis: restrict to games where this team played (either side)")
+    ap.add_argument("--train-exclude-league-id", default=None,
+                    help="T05 LOTO: exclude this league from the training view only")
     ap.add_argument("--phase", default="any", choices=("any", "ban", "pick"),
                     help="HoKDraftBench v0 task filter: ban=T01, pick=T02, any=both")
     ap.add_argument("--algorithms", nargs="+", default=None, help="subset of registered algorithms")
@@ -167,11 +184,21 @@ def main(argv: Sequence[str] | None = None) -> int:
     out_dir.mkdir(parents=True, exist_ok=True)
     paths = _unique_paths(out_dir)
 
-    builder = None if args.synthetic else TaskBuilder(games_path=args.games_path)
+    builder = None if args.synthetic else (
+        PeakTaskBuilder() if args.peak else TaskBuilder(games_path=args.games_path)
+    )
     if builder is not None and args.league_id:
         builder.games = builder.games[
             builder.games["league_id"].astype(str) == str(args.league_id)
         ].reset_index(drop=True)
+    if builder is not None and args.team_id:
+        tid = str(args.team_id)
+        team_cols = [c for c in ("blue_team_id", "red_team_id", "team1_id", "team2_id")
+                     if c in builder.games.columns]
+        mask = False
+        for c in team_cols:
+            mask = mask | (builder.games[c].astype(str) == tid)
+        builder.games = builder.games[mask].reset_index(drop=True)
     cutoff = "synthetic" if args.synthetic else (builder.data_cutoff if builder else "")
     train_cutoff = args.train_cutoff or {"train": "2025-01-01", "val": "2026-09-01",
                     "test": "2026-09-01", "forward": "2026-10-01"}[args.split]
@@ -183,6 +210,9 @@ def main(argv: Sequence[str] | None = None) -> int:
     runtime_by_seed: dict[str, float] = {}
     build_info: dict[str, Any] = {}
     ilp_status_counts: dict[str, int] = {}
+    rollout_events: list[dict[str, Any]] = []
+    rollout_sequences: list[dict[str, Any]] = []
+    rollout_diagnostics: dict[str, Any] = {}
 
     for seed in args.seeds:
         spec = TaskSpec(
@@ -194,8 +224,11 @@ def main(argv: Sequence[str] | None = None) -> int:
             info_mode=args.info_mode,
             horizon=args.horizon,
             split=args.split,
+            window=(args.date_from, args.date_to) if (args.date_from or args.date_to) else None,
+            order_source=args.order_source,
             as_of_date=args.as_of_date or DEFAULT_SPLIT_WINDOWS[args.split][1] or cutoff or "2026-12-01",
-            sample_limit=args.sample,
+            sample_limit=None if args.sample <= 0 else args.sample,
+            max_games=args.max_games,
             seed=seed,
             recent_window_days=args.recent_window_days,
         )
@@ -219,9 +252,22 @@ def main(argv: Sequence[str] | None = None) -> int:
                 "skip_reasons": built.skip_reasons,
             })
         # S5: shrink only the *training* view; evaluation tasks stay on the full corpus.
+        # T10: the peak builder supplies evaluation tasks, but learned priors
+        # must come from the *pro* corpus — that is the transfer under test.
         train_builder = builder
+        if args.peak and not args.synthetic:
+            train_builder = TaskBuilder(games_path=args.games_path)
+        if builder is not None and args.train_exclude_league_id:
+            # Rebuild from the FULL corpus: ``builder`` may already be filtered
+            # to the evaluation league by --league-id, and excluding that league
+            # from an already-filtered frame would leave an empty training view.
+            train_builder = TaskBuilder(games_path=args.games_path)
+            xid = str(args.train_exclude_league_id)
+            train_builder.games = train_builder.games[
+                train_builder.games["league_id"].astype(str) != xid
+            ].reset_index(drop=True)
         if builder is not None and args.train_fraction < 1.0:
-            train_builder = copy.copy(builder)
+            train_builder = copy.copy(train_builder)
             n_train = max(1, int(round(len(builder.games) * args.train_fraction)))
             train_builder.games = builder.games.sample(
                 n=n_train, random_state=seed
@@ -236,13 +282,27 @@ def main(argv: Sequence[str] | None = None) -> int:
         )
         ctx.listnet_temperature = args.listnet_temperature
         events: list[dict[str, Any]] = []
-        for task in built.tasks:
-            for name in algo_names:
-                t0 = time.perf_counter()
-                probs = algos.run_algorithm(name, task, ctx)
-                latency = (time.perf_counter() - t0) * 1000.0
-                m = metrics.score_decision(probs, task.legal_mask, task.expert_index, latency)
-                events.append(metrics.make_event(name, task, m))
+        if args.horizon == "full_series":
+            re, rs, rd = rollout.rollout_games(built.tasks, algo_names, ctx)
+            rollout_events.extend(re)
+            rollout_sequences.extend(rs)
+            rollout_diagnostics = rd
+            # Map rollout events onto the standard event schema so the usual
+            # summary / bootstrap path stays valid.
+            std_cols = (*metrics.EVENT_COLUMNS, *metrics.METRIC_COLUMNS)
+            events = [{k: e[k] for k in std_cols if k in e} for e in re]
+            seq_sum = rollout.sequence_summary(rollout.to_sequence_frame(rs))
+            for name, vals in seq_sum.items():
+                for metric_name, value in vals.items():
+                    per_seed_overall.setdefault(seed, {})[f"seq.{name}.{metric_name}"] = float(value)
+        else:
+            for task in built.tasks:
+                for name in algo_names:
+                    t0 = time.perf_counter()
+                    probs = algos.run_algorithm(name, task, ctx)
+                    latency = (time.perf_counter() - t0) * 1000.0
+                    m = metrics.score_decision(probs, task.legal_mask, task.expert_index, latency)
+                    events.append(metrics.make_event(name, task, m))
         for task in built.tasks:
             status = str(task.meta.get("ilp_status", "not_applicable"))
             key = status if status.startswith("greedy_fallback") else status
@@ -291,14 +351,50 @@ def main(argv: Sequence[str] | None = None) -> int:
     if not all_events:
         raise SystemExit("no decisions were produced; check --split / --sample / --synthetic")
 
+    if args.horizon == "full_series" and args.phase != "any":
+        raise SystemExit("full_series rollout requires --phase any (both ban and pick hands)")
+
     full_df = metrics.to_frame(all_events)
     full_summary = metrics.summarize(full_df)
     multi_seed = stats.multi_seed_summary(per_seed_overall)
     total_runtime = time.perf_counter() - t_start
+    task_id = (
+        "T03" if args.horizon == "full_series"
+        else {"ban": "T01", "pick": "T02", "any": None}[args.phase]
+    )
+    seq_summary = (
+        rollout.sequence_summary(rollout.to_sequence_frame(rollout_sequences))
+        if rollout_sequences else {}
+    )
+
+    # Protocol §7.1 version chain: code commit, config hash and data version.
+    # These are computed locally from repo-relative inputs; no path is emitted.
+    from kplbp.bench.submission import sha256_file
+    repo_root = Path(__file__).resolve().parents[3]  # src/kplbp/bench/runner.py -> repo root
+    cfg_hash = hashlib.sha256(
+        json.dumps(vars(args), sort_keys=True, default=str).encode("utf-8")
+    ).hexdigest()
+    try:
+        import subprocess
+        code_commit = subprocess.run(
+            ["git", "rev-parse", "HEAD"], cwd=repo_root,
+            capture_output=True, text=True, check=True, timeout=10,
+        ).stdout.strip()
+    except Exception:
+        code_commit = "unknown"
+    games_path = args.games_path or (repo_root / "data" / "processed" / "games.parquet")
+    data_version = sha256_file(games_path) if Path(games_path).exists() else "unknown"
 
     manifest = {
         "protocol_version": PROTOCOL_VERSION,
-        "hok_v0_task_id": {"ban": "T01", "pick": "T02", "any": None}[args.phase],
+        "version_chain": {
+            "code_commit": code_commit,
+            "config_hash": cfg_hash,
+            "data_version": data_version,
+            "contract_version": PROTOCOL_VERSION,
+        },
+        "hok_v0_task_id": task_id,
+        "horizon": args.horizon,
         "benchmark_scope": "HoKDraftBench v0 public behavioural-fidelity track; internal run, no public dataset or leaderboard",
         "created_at": datetime.now(timezone.utc).isoformat(),
         "data_cutoff": cutoff,
@@ -323,7 +419,11 @@ def main(argv: Sequence[str] | None = None) -> int:
             for n in algo_names for r in [registry[n]]
         ],
         "baseline": args.baseline,
-        "diagnostics": {"ilp_status_counts": ilp_status_counts},
+        "diagnostics": {
+            "ilp_status_counts": ilp_status_counts,
+            "rollout": rollout_diagnostics,
+        },
+        "sequence_summary": seq_summary,
         "negative_results": _negative_results(),
         "warnings": warnings,
         "runtime": {
@@ -337,11 +437,19 @@ def main(argv: Sequence[str] | None = None) -> int:
         "summary": full_summary,
         "multi_seed": multi_seed,
         "paired_comparisons": comparisons,
+        "sequence_summary": seq_summary,
     }
 
     paths["json"].write_text(json.dumps(report, ensure_ascii=False, indent=2, default=str), encoding="utf-8")
     metrics.write_csv(full_df, paths["per_decision"])
     metrics.write_csv(metrics.summary_frame(full_summary), paths["summary"])
+    if rollout_sequences:
+        rollout.write_frames(
+            rollout.to_event_frame(rollout_events),
+            rollout.to_sequence_frame(rollout_sequences),
+            out_dir,
+            paths["json"].stem.removeprefix("bench_"),
+        )
 
     print(f"[bench] protocol={PROTOCOL_VERSION} decisions={len(full_df) // len(algo_names)} "
           f"algorithms={len(algo_names)} seeds={args.seeds}")

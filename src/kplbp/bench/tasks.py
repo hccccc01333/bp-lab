@@ -86,8 +86,19 @@ class TaskSpec:
     info_mode: InfoMode = "full"
     horizon: Horizon = "single_hand"
     split: Split = "test"
+    #: Optional explicit (inclusive start, exclusive end) override of the
+    #: named split window.  Used by LOTO / forward-chain robustness runs
+    #: where the evaluation window is defined by a fold, not a calendar atom.
+    window: tuple[str | None, str | None] | None = None
+    #: Provenance of per-hand order.  ``reconstructed_from_sets`` is the legacy
+    #: KPL set-archive path; ``true_bp_list_forward`` marks the 2026-11 archive
+    #: whose converter preserved chronological bp_list order in per-side lists.
+    order_source: str = "reconstructed_from_sets"
     as_of_date: str = "2026-10-31"
     sample_limit: int | None = None
+    #: Cap the number of games before task construction so full-series
+    #: rollouts keep every hand of each included game.
+    max_games: int | None = None
     seed: int = 42
     snapshot_lag_days: int = SNAPSHOT_LAG_DAYS
     recent_window_days: int = 60
@@ -317,13 +328,16 @@ class TaskBuilder:
 
     # -- main entry point ----------------------------------------------------
     def build(self, spec: TaskSpec) -> BuildResult:
-        window = DEFAULT_SPLIT_WINDOWS[spec.split]
+        window = spec.window if spec.window is not None else DEFAULT_SPLIT_WINDOWS[spec.split]
         df = self.games[self.games["date_str"].map(lambda d: _in_window(d, window))].copy()
         if spec.bo:
             df = df[df["bo"] == spec.bo]
         if spec.ban_count:
             df = df[df["ban_count"] == spec.ban_count]
         df = df.sort_values(["date_str", "match_id", "game_no", "game_index"], kind="stable")
+        if spec.max_games is not None and spec.max_games > 0:
+            keep = set(df["match_id"].drop_duplicates().head(spec.max_games))
+            df = df[df["match_id"].isin(keep)]
 
         result = BuildResult(
             spec=spec, tasks=[], n_games_considered=len(df), data_cutoff=self.data_cutoff,
@@ -418,7 +432,7 @@ class TaskBuilder:
                             state=state.clone(),
                             meta={
                                 "global_bp": spec.global_bp,
-                                "order": "reconstructed_from_sets",
+                                "order": spec.order_source,
                                 "blind": False,
                             },
                         )
